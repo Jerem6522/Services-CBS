@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-25T22:28:06.850566+00:00",
+  "updatedAt": "2026-12-25T22:47:16.390106+00:00",
   "source": "perros-guirec.com",
   "items": [
     {
       "day": "Balade",
-      "title": "France, Côtes d'Armor (22), Perros-Guirec © Ile Rouzic - Les 7 Iles à Perros-Guirec | Côtes d'Armor (Bretagne) Balades n",
+      "title": "France, Côtes d'Armor (22), Perros-Guirec",
       "detail": "Perros-Guirec"
     },
     {
@@ -18,24 +18,9 @@
       "detail": "Perros-Guirec"
     },
     {
-      "day": "Balade",
-      "title": "France, Côtes d'Armor (22), Perros-Guirec © Ile Rouzic - Les 7 Iles à Perros-Guirec | Côtes d'Armor (Bretagne) Balades n",
-      "detail": "Perros-Guirec"
-    },
-    {
-      "day": "Balade",
-      "title": "Visite guidée, balade contée, Yann Quéré, OT PERROS-GUIREC © Visite guidée, balade contée, Yann Quéré, OT PERROS-GUIREC ",
-      "detail": "Perros-Guirec"
-    },
-    {
       "day": "Visite",
       "title": "Les visites guidées",
       "detail": "Perros-Guirec"
-    },
-    {
-      "day": "Concert",
-      "title": "Toutes les animations et événements sur la station de Perros-Guirec : spectacles, concerts, fest-noz, festivals, expos, ",
-      "detail": "Tourisme Préparer mon séjour Sortir et bouger Animations Tout l’agenda Les animations Bretagne Côte de Granit Rose"
     },
     {
       "day": "Spectacle",
@@ -48,8 +33,13 @@
       "detail": "Perros-Guirec"
     },
     {
+      "day": "Concert",
+      "title": "Concerts méditatifs et immersifs à Perros-Guirec avec Yin Yang Sounds",
+      "detail": "Perros-Guirec"
+    },
+    {
       "day": "Exposition",
-      "title": "OT - Exposition eglise Saint-Jacques - Perros-Guirec - Côte de Granit Rose - Côte d'Armor - Bretagne © OT - Exposition e",
+      "title": "OT - Exposition eglise Saint-Jacques - Perros-Guirec - Côte de Granit Rose - Côte d'Armor - Bretagne",
       "detail": "Perros-Guirec"
     },
     {
@@ -58,8 +48,8 @@
       "detail": "Perros-Guirec"
     },
     {
-      "day": "Exposition",
-      "title": "Expositions du moment",
+      "day": "Conférence",
+      "title": "Cycle de conférence : Carnets sur le Macareux",
       "detail": "Perros-Guirec"
     }
   ]
