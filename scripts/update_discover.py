@@ -23,6 +23,7 @@ USER_AGENT = (
 )
 
 SKIP_WORDS = (
+    "aller au contenu",
     "je séjourne",
     "j’habite",
     "j'habite",
@@ -54,6 +55,9 @@ SKIP_WORDS = (
     "tout l'agenda",
     "webcams séjours marées météo agenda",
     "randonnée et découverte nature",
+    "côtes d'armor",
+    "côte de granit rose",
+    "bretagne",
 )
 
 PRICE_PATTERN = re.compile(r"À\s+partir\s+de\s+\d+(?:[.,]\d+)?\s*€", re.I)
@@ -98,9 +102,11 @@ def clean_text(text: str, max_len: int) -> str:
 
 def is_skipped(text: str) -> bool:
     lowered = text.lower().strip()
-    if lowered in SKIP_WORDS:
+    if any(word in lowered for word in SKIP_WORDS):
         return True
-    return any(word in lowered for word in SKIP_WORDS if len(word) > 12)
+    if "(22)" in lowered or "centre-ville" in lowered:
+        return True
+    return False
 
 
 def parse_events(html: str) -> list[dict[str, str]]:
@@ -132,32 +138,25 @@ def parse_events(html: str) -> list[dict[str, str]]:
             clean_text(part, 110)
             for part in re.split(r"\s*\|\s*|\s{2,}|\n", text_no_copyright)
         ]
-        parts = [p for p in parts if p and len(p) >= 3 and not is_skipped(p)]
+        parts = [p for p in parts if p and len(p) >= 6 and not is_skipped(p)]
         if not parts:
             continue
 
-        title = max(parts, key=len)
-        title = clean_text(title, 110)
-        if not title or len(title) < 6 or is_skipped(title):
+        title = clean_text(parts[0], 110)
+        if not title or len(title) < 8 or is_skipped(title):
             continue
 
-        category = "Animation"
-        for part in parts:
-            if part != title and len(part) <= 30:
-                category = part.capitalize()
-                break
-
-        key = f"{category.lower()}|{title.lower()}"
+        day_label = "Agenda"
+        key = f"{day_label.lower()}|{title.lower()}"
         if key in seen_keys:
             continue
         seen_keys.add(key)
 
-        detail_parts = [part for part in (category, price) if part]
-        detail = " · ".join(detail_parts) if detail_parts else "Perros-Guirec"
+        detail = price if price else "Perros-Guirec"
 
         items.append(
             {
-                "day": category,
+                "day": day_label,
                 "title": title,
                 "detail": detail,
             }
