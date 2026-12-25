@@ -1,8 +1,11 @@
 from datetime import datetime, timezone
+import json
 from pathlib import Path
 import re
 from urllib.error import URLError
+from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 from urllib.request import Request, urlopen
+
 from bs4 import BeautifulSoup
 
 EVENTS_URL = (
@@ -45,12 +48,19 @@ SKIP_WORDS = (
     "tous vos loisirs",
     "richesses du patrimoine",
     "bien être",
+    "toutes les animations et événements",
+    "préparer mon séjour",
+    "tout l’agenda",
+    "tout l'agenda",
 )
 
 DATE_PATTERN = re.compile(
     r"\b(?:Le\s+)?(?:Lundi|Mardi|Mercredi|Jeudi|Vendredi|Samedi|Dimanche)\s+\d{1,2}\s+"
     r"(?:Janvier|Février|Mars|Avril|Mai|Juin|Juillet|Août|Septembre|Octobre|Novembre|Décembre)"
-    r"(?:\s+à\s+\d{1,2}:\d{2})?|\bDu\s+\d{1,2}\s+\w+\s+au\s+\d{1,2}\s+\w+\b",
+    r"(?:\s+\d{4})?(?:\s+à\s+\d{1,2}[:h]\d{0,2})?"
+    r"|\b\d{1,2}\s+(?:janv\.?|févr\.?|mars|avr\.?|mai|juin|juil\.?|août|sept\.?|oct\.?|nov\.?|déc\.?|janvier|février|avril|juillet|septembre|octobre|novembre|décembre)\b"
+    r"|\b\d{1,2}/\d{1,2}(?:/\d{2,4})?\b"
+    r"|\bDu\s+\d{1,2}(?:\s+\w+)?\s+au\s+\d{1,2}(?:\s+\w+)?\b",
     re.I,
 )
 
@@ -85,9 +95,23 @@ def fetch_html(url: str) -> str:
         return ""
 
 
-def clean_detail(text: str) -> str:
-    cleaned = re.sub(r"\s+", " ", text).strip()
-    return cleaned[:160]
+def build_listpage_url(base_url: str, page_num: int) -> str:
+    parts = urlsplit(base_url)
+    query = [
+        (k, v)
+        for k, v in parse_qsl(parts.query, keep_blank_values=True)
+        if k != "listpage"
+    ]
+    if page_num > 1:
+        query.append(("listpage", str(page_num)))
+    return urlunsplit((parts.scheme, parts.netloc, parts.path, urlencode(query), ""))
+
+
+def clean_text(text: str, max_len: int) -> str:
+    cleaned = re.sub(r"\s+", " ", text).strip(" -|·•")
+    if len(cleaned) > max_len:
+        cleaned = cleaned[:max_len].rsplit(" ", 1)[0].strip(" -|·•")
+    return cleaned
 
 
 def is_skipped(text: str) -> bool:
@@ -118,7 +142,7 @@ def parse_events(html: str) -> list[dict[str, str]]:
 
         heading = node.find(["h1", "h2", "h3", "h4", "strong"])
         title_source = heading.get_text(" ", strip=True) if heading else raw_text
-        title = re.sub(r"\s+", " ", title_source).strip()
+        title = clean_text(title_source.split("©", 1)[0], 110)
         if not title or len(title) < 4 or is_skipped(title):
             continue
 
@@ -132,19 +156,64 @@ def parse_events(html: str) -> list[dict[str, str]]:
             if date_match
             else (cat_match or "Semaine")
         )
-        detail = clean_detail(raw_text.replace(title, "", 1).strip(" -|·•"))
+        detail = clean_text(raw_text.replace(title_source, "", 1), 160)
         if not detail:
             detail = "Perros-Guirec"
 
         items.append(
             {
                 "day": day_label,
-                "title": title[:120],
+                "title": title,
                 "detail": detail,
             }
         )
 
     return items
+
+
+def fetch_paginated_events(start_url: str, max_pages: int = 3) -> list[dict[str, str]]:
+    all_items: list[dict[str, str]] = []
+    seen_titles: set[str] = set()
+
+    for page_num in range(1, max_pages + 1):
+        page_url = build_listpage_url(start_url, page_num)
+        html = fetch_html(page_url)
+        print(f"Page {page_num} ({page_url}) : {len(html)} caractères")
+        if not html:
+            continue
+
+        page_items = parse_events(html)
+        added = 0
+        for item in page_items:
+            key = item["title"].lower()
+            if key not in seen_titles:
+                seen_titles.add(key)
+                all_items.append(item)
+                added += 1
+        print(f"  -> Page {page_num} : {len(page_items)} brut(s), {added} nouveau(x)")
+
+    return all_items
+
+
+def select_weekly_schedule(
+    items: list[dict[str, str]],
+    max_days: int = 7,
+    max_per_day: int = 2,
+) -> list[dict[str, str]]:
+    grouped: dict[str, list[dict[str, str]]] = {}
+
+    for item in items:
+        day_key = item["day"].strip() or "Semaine"
+        if day_key not in grouped and len(grouped) >= max_days:
+            continue
+        day_list = grouped.setdefault(day_key, [])
+        if len(day_list) < max_per_day:
+            day_list.append(item)
+
+    selected: list[dict[str, str]] = []
+    for day_entries in grouped.values():
+        selected.extend(day_entries)
+    return selected
 
 
 def parse_tides(html: str) -> list[dict[str, str]]:
@@ -171,8 +240,6 @@ def parse_tides(html: str) -> list[dict[str, str]]:
 
 
 def write_payload(path: Path, payload: dict) -> None:
-    import json
-
     path.write_text(
         json.dumps(payload, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
@@ -183,10 +250,11 @@ def main() -> None:
     repo_root = Path(__file__).resolve().parent.parent
     now_iso = datetime.now(timezone.utc).isoformat()
 
-    events_html = fetch_html(EVENTS_URL)
-    print(f"HTML événements reçu : {len(events_html)} caractères")
-    event_items = parse_events(events_html)
-    print(f"Nombre d'événements trouvés : {len(event_items)}")
+    raw_events = fetch_paginated_events(EVENTS_URL, max_pages=3)
+    print(f"Total événements uniques récupérés : {len(raw_events)}")
+
+    event_items = select_weekly_schedule(raw_events, max_days=7, max_per_day=2)
+    print(f"Événements retenus (max 2/jour sur 7 jours) : {len(event_items)}")
 
     if event_items:
         write_payload(
@@ -213,12 +281,3 @@ def main() -> None:
                 "updatedAt": now_iso,
                 "source": "perros-guirec.com",
                 "items": tide_items,
-            },
-        )
-        print("marees.json mis à jour.")
-    else:
-        print("Avertissement marées : aucune donnée détectée, marees.json inchangé.")
-
-
-if __name__ == "__main__":
-    main()
