@@ -2,7 +2,7 @@ from datetime import datetime, timezone
 import json
 from pathlib import Path
 import re
-from urllib.error import URLError
+from urllib.error import HTTPError, URLError
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 from urllib.request import Request, urlopen
 
@@ -14,7 +14,7 @@ EVENTS_URL = (
 )
 TIDES_URL = (
     "https://www.perros-guirec.com/accueil/preparer-mon-sejour/"
-    "sortir-et-bouger/marees-et-coefficients/"
+    "sortir-et-bouger/marees/"
 )
 
 USER_AGENT = (
@@ -52,16 +52,8 @@ SKIP_WORDS = (
     "préparer mon séjour",
     "tout l’agenda",
     "tout l'agenda",
-)
-
-DATE_PATTERN = re.compile(
-    r"\b(?:Le\s+)?(?:Lundi|Mardi|Mercredi|Jeudi|Vendredi|Samedi|Dimanche)\s+\d{1,2}\s+"
-    r"(?:Janvier|Février|Mars|Avril|Mai|Juin|Juillet|Août|Septembre|Octobre|Novembre|Décembre)"
-    r"(?:\s+\d{4})?(?:\s+à\s+\d{1,2}[:h]\d{0,2})?"
-    r"|\b\d{1,2}\s+(?:janv\.?|févr\.?|mars|avr\.?|mai|juin|juil\.?|août|sept\.?|oct\.?|nov\.?|déc\.?|janvier|février|avril|juillet|septembre|octobre|novembre|décembre)\b"
-    r"|\b\d{1,2}/\d{1,2}(?:/\d{2,4})?\b"
-    r"|\bDu\s+\d{1,2}(?:\s+\w+)?\s+au\s+\d{1,2}(?:\s+\w+)?\b",
-    re.I,
+    "webcams séjours marées météo agenda",
+    "randonnée et découverte nature",
 )
 
 PRICE_PATTERN = re.compile(r"À\s+partir\s+de\s+\d+(?:[.,]\d+)?\s*€", re.I)
@@ -80,7 +72,7 @@ def fetch_html(url: str) -> str:
             raw = resp.read()
             charset = resp.headers.get_content_charset() or "utf-8"
             return raw.decode(charset, errors="replace")
-    except (URLError, TimeoutError, OSError) as exc:
+    except (HTTPError, URLError, TimeoutError, OSError) as exc:
         print(f"Avertissement fetch_html ({url}) : {exc}")
         return ""
 
@@ -105,8 +97,10 @@ def clean_text(text: str, max_len: int) -> str:
 
 
 def is_skipped(text: str) -> bool:
-    lowered = text.lower()
-    return any(word in lowered for word in SKIP_WORDS)
+    lowered = text.lower().strip()
+    if lowered in SKIP_WORDS:
+        return True
+    return any(word in lowered for word in SKIP_WORDS if len(word) > 12)
 
 
 def parse_events(html: str) -> list[dict[str, str]]:
@@ -114,14 +108,6 @@ def parse_events(html: str) -> list[dict[str, str]]:
         return []
 
     soup = BeautifulSoup(html, "html.parser")
-
-    sample_texts = [
-        re.sub(r"\s+", " ", el.get_text(" ", strip=True)).strip()
-        for el in soup.find_all(["article", "li", "div"])
-    ]
-    sample_texts = [t for t in sample_texts if 20 <= len(t) <= 220 and not is_skipped(t)]
-    print("Exemples de textes courts :", sample_texts[:5])
-
     candidates = soup.find_all(["article", "li", "div", "a"])
     items: list[dict[str, str]] = []
     seen_keys: set[str] = set()
@@ -133,49 +119,35 @@ def parse_events(html: str) -> list[dict[str, str]]:
         if is_skipped(raw_text):
             continue
 
-        dates = DATE_PATTERN.findall(raw_text)
-        if len(dates) != 1:
-            continue
+        text_no_copyright = raw_text.split("©", 1)[0].strip()
+        text_no_copyright = text_no_copyright.replace("(s'ouvre dans un nouvel onglet)", "")
+        text_no_copyright = re.sub(r"\bTarif plein\b", "", text_no_copyright, flags=re.I)
 
-        day_label = re.sub(r"\s+", " ", dates[0]).strip()
-        rest = raw_text.replace(dates[0], "", 1)
-        rest = rest.replace("(s'ouvre dans un nouvel onglet)", "")
-        rest = re.sub(r"\bTarif plein\b", "", rest, flags=re.I)
-
-        price_match = PRICE_PATTERN.search(rest)
+        price_match = PRICE_PATTERN.search(text_no_copyright)
         price = price_match.group(0).strip() if price_match else ""
         if price_match:
-            rest = rest.replace(price_match.group(0), "")
+            text_no_copyright = text_no_copyright.replace(price_match.group(0), "")
 
-        lines = [
-            clean_text(s.split("©", 1)[0], 110)
-            for s in re.split(r"\s{2,}|\n", node.get_text("\n", strip=True))
+        parts = [
+            clean_text(part, 110)
+            for part in re.split(r"\s*\|\s*|\s{2,}|\n", text_no_copyright)
         ]
-        lines = [
-            line
-            for line in lines
-            if line
-            and line != day_label
-            and "(s'ouvre dans un nouvel onglet)" not in line.lower()
-            and "tarif plein" not in line.lower()
-            and not PRICE_PATTERN.search(line)
-        ]
-
-        category = ""
-        title = ""
-        for line in lines:
-            if not category and line.isupper() and len(line) <= 25:
-                category = line.capitalize()
-            elif not title:
-                title = line
-                break
-
-        if not title:
-            title = clean_text(rest, 110)
-        if not title or len(title) < 4 or is_skipped(title):
+        parts = [p for p in parts if p and len(p) >= 3 and not is_skipped(p)]
+        if not parts:
             continue
 
-        key = f"{day_label.lower()}|{title.lower()}"
+        title = max(parts, key=len)
+        title = clean_text(title, 110)
+        if not title or len(title) < 6 or is_skipped(title):
+            continue
+
+        category = "Animation"
+        for part in parts:
+            if part != title and len(part) <= 30:
+                category = part.capitalize()
+                break
+
+        key = f"{category.lower()}|{title.lower()}"
         if key in seen_keys:
             continue
         seen_keys.add(key)
@@ -185,7 +157,7 @@ def parse_events(html: str) -> list[dict[str, str]]:
 
         items.append(
             {
-                "day": day_label,
+                "day": category,
                 "title": title,
                 "detail": detail,
             }
