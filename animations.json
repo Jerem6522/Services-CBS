@@ -1,0 +1,26 @@
+{
+  "updatedAt": "2026-12-25T08:00:00+01:00",
+  "source": "perros-guirec.com",
+  "items": [
+    {
+      "day": "Lun 28",
+      "title": "Balade commentée autour de Ploumanac'h",
+      "detail": "10h00 · Départ plage de Saint-Guirec"
+    },
+    {
+      "day": "Mar 29",
+      "title": "Marché du terroir et créateurs",
+      "detail": "09h00 – 13h00 · Centre-ville Perros-Guirec"
+    },
+    {
+      "day": "Mer 30",
+      "title": "Atelier découverte de l'estran",
+      "detail": "14h30 · Selon marée basse"
+    },
+    {
+      "day": "Jeu 31",
+      "title": "Soirée musicale sur le port",
+      "detail": "19h00 · Quais de Perros-Guirec"
+    }
+  ]
+}

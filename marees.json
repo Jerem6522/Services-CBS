@@ -1,0 +1,13 @@
+{
+  "updatedAt": "2026-12-25T08:00:00+01:00",
+  "port": "Ploumanac'h (maree.info/67)",
+  "rows": [
+    { "day": "Lun 28", "high": "09h12 · 21h38", "low": "03h04 · 15h29", "coef": 74 },
+    { "day": "Mar 29", "high": "10h01 · 22h26", "low": "03h52 · 16h18", "coef": 81 },
+    { "day": "Mer 30", "high": "10h48 · 23h12", "low": "04h40 · 17h05", "coef": 86 },
+    { "day": "Jeu 31", "high": "11h34 · 23h57", "low": "05h26 · 17h51", "coef": 89 },
+    { "day": "Ven 01", "high": "12h19", "low": "06h11 · 18h36", "coef": 90 },
+    { "day": "Sam 02", "high": "00h42 · 13h04", "low": "06h56 · 19h22", "coef": 88 },
+    { "day": "Dim 03", "high": "01h27 · 13h50", "low": "07h42 · 20h09", "coef": 84 }
+  ]
+}
