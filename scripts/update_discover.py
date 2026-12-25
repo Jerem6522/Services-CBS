@@ -7,7 +7,7 @@ from bs4 import BeautifulSoup
 
 ROOT = Path(__file__).resolve().parent.parent
 TIDES_URL = "https://maree.info/67"
-EVENTS_URL = "https://www.perros-guirec.com/accueil/preparer-mon-sejour/sorganiser/office-de-tourisme/"
+EVENTS_URL = "https://www.perros-guirec.com/accueil/preparer-mon-sejour/sortir-et-bouger/animations/agenda/"
 HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; CastelBeauSiteUpdater/1.0)"}
 
 
