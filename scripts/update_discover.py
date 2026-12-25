@@ -64,17 +64,7 @@ DATE_PATTERN = re.compile(
     re.I,
 )
 
-CATEGORIES = (
-    "Atelier",
-    "Balade",
-    "Concert",
-    "Conférence",
-    "Exposition",
-    "Festival",
-    "Marché",
-    "Spectacle",
-    "Visite",
-)
+PRICE_PATTERN = re.compile(r"À\s+partir\s+de\s+\d+(?:[.,]\d+)?\s*€", re.I)
 
 
 def fetch_html(url: str) -> str:
@@ -126,39 +116,64 @@ def parse_events(html: str) -> list[dict[str, str]]:
     soup = BeautifulSoup(html, "html.parser")
     candidates = soup.find_all(["article", "li", "div", "a"])
     items: list[dict[str, str]] = []
-    seen_titles: set[str] = set()
+    seen_keys: set[str] = set()
 
     for node in candidates:
         raw_text = re.sub(r"\s+", " ", node.get_text(" ", strip=True)).strip()
-        if not raw_text or len(raw_text) < 8 or len(raw_text) > 500:
+        if not raw_text or len(raw_text) < 15 or len(raw_text) > 400:
             continue
         if is_skipped(raw_text):
             continue
 
-        date_match = DATE_PATTERN.search(raw_text)
-        cat_match = next((c for c in CATEGORIES if c.lower() in raw_text.lower()), None)
-        if not date_match and not cat_match:
+        dates = DATE_PATTERN.findall(raw_text)
+        if len(dates) != 1:
             continue
 
-        heading = node.find(["h1", "h2", "h3", "h4", "strong"])
-        title_source = heading.get_text(" ", strip=True) if heading else raw_text
-        title = clean_text(title_source.split("©", 1)[0], 110)
+        day_label = re.sub(r"\s+", " ", dates[0]).strip()
+        rest = raw_text.replace(dates[0], "", 1)
+        rest = rest.replace("(s'ouvre dans un nouvel onglet)", "")
+        rest = re.sub(r"\bTarif plein\b", "", rest, flags=re.I)
+
+        price_match = PRICE_PATTERN.search(rest)
+        price = price_match.group(0).strip() if price_match else ""
+        if price_match:
+            rest = rest.replace(price_match.group(0), "")
+
+        lines = [
+            clean_text(s.split("©", 1)[0], 110)
+            for s in re.split(r"\s{2,}|\n", node.get_text("\n", strip=True))
+        ]
+        lines = [
+            line
+            for line in lines
+            if line
+            and line != day_label
+            and "(s'ouvre dans un nouvel onglet)" not in line.lower()
+            and "tarif plein" not in line.lower()
+            and not PRICE_PATTERN.search(line)
+        ]
+
+        category = ""
+        title = ""
+        for line in lines:
+            if not category and line.isupper() and len(line) <= 25:
+                category = line.capitalize()
+            elif not title:
+                title = line
+                break
+
+        if not title:
+            title = clean_text(rest, 110)
         if not title or len(title) < 4 or is_skipped(title):
             continue
 
-        key = title.lower()
-        if key in seen_titles:
+        key = f"{day_label.lower()}|{title.lower()}"
+        if key in seen_keys:
             continue
-        seen_titles.add(key)
+        seen_keys.add(key)
 
-        day_label = (
-            re.sub(r"\s+", " ", date_match.group(0)).strip()
-            if date_match
-            else (cat_match or "Semaine")
-        )
-        detail = clean_text(raw_text.replace(title_source, "", 1), 160)
-        if not detail:
-            detail = "Perros-Guirec"
+        detail_parts = [part for part in (category, price) if part]
+        detail = " · ".join(detail_parts) if detail_parts else "Perros-Guirec"
 
         items.append(
             {
@@ -173,7 +188,7 @@ def parse_events(html: str) -> list[dict[str, str]]:
 
 def fetch_paginated_events(start_url: str, max_pages: int = 3) -> list[dict[str, str]]:
     all_items: list[dict[str, str]] = []
-    seen_titles: set[str] = set()
+    seen_keys: set[str] = set()
 
     for page_num in range(1, max_pages + 1):
         page_url = build_listpage_url(start_url, page_num)
@@ -185,9 +200,9 @@ def fetch_paginated_events(start_url: str, max_pages: int = 3) -> list[dict[str,
         page_items = parse_events(html)
         added = 0
         for item in page_items:
-            key = item["title"].lower()
-            if key not in seen_titles:
-                seen_titles.add(key)
+            key = f"{item['day'].lower()}|{item['title'].lower()}"
+            if key not in seen_keys:
+                seen_keys.add(key)
                 all_items.append(item)
                 added += 1
         print(f"  -> Page {page_num} : {len(page_items)} brut(s), {added} nouveau(x)")
