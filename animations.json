@@ -1,26 +1,41 @@
 {
-  "updatedAt": "2026-12-25T08:00:00+01:00",
+  "updatedAt": "2026-12-25T20:42:41.019752+00:00",
   "source": "perros-guirec.com",
   "items": [
     {
-      "day": "Lun 28",
-      "title": "Balade commentée autour de Ploumanac'h",
-      "detail": "10h00 · Départ plage de Saint-Guirec"
+      "day": "Semaine",
+      "title": "Je séjourne à Perros-Guirec",
+      "detail": "Perros-Guirec / Ploumanac'h"
     },
     {
-      "day": "Mar 29",
-      "title": "Marché du terroir et créateurs",
-      "detail": "09h00 – 13h00 · Centre-ville Perros-Guirec"
+      "day": "Semaine",
+      "title": "J’habite à Perros-Guirec",
+      "detail": "Perros-Guirec / Ploumanac'h"
     },
     {
-      "day": "Mer 30",
-      "title": "Atelier découverte de l'estran",
-      "detail": "14h30 · Selon marée basse"
+      "day": "Mer",
+      "title": "Explorer",
+      "detail": "Coucher de soleil | Ploumanac'h entre amis | Perros-Guirec | Côtes d'Armor (Bretagne) © Coucher de soleil | Pl"
     },
     {
-      "day": "Jeu 31",
-      "title": "Soirée musicale sur le port",
-      "detail": "19h00 · Quais de Perros-Guirec"
+      "day": "Semaine",
+      "title": "Roz Marine Bassin 9 © Roz Marine Bassin 9 Destination Thalasso et Spas",
+      "detail": "Perros-Guirec / Ploumanac'h"
+    },
+    {
+      "day": "Semaine",
+      "title": "Séjourner",
+      "detail": "Hébergements Hôtels Campings Locations de vacances Résidences de tourisme Chambres d'hôtes Hébergements collec"
+    },
+    {
+      "day": "Semaine",
+      "title": "Hébergements",
+      "detail": "Hôtels Campings Locations de vacances Résidences de tourisme Chambres d'hôtes Hébergements collectifs Hébergem"
+    },
+    {
+      "day": "Semaine",
+      "title": "Locations de vacances",
+      "detail": "Perros-Guirec / Ploumanac'h"
     }
   ]
 }
