@@ -10,11 +10,33 @@ TIDES_URL = "https://maree.info/67"
 EVENTS_URL = "https://www.perros-guirec.com/accueil/preparer-mon-sejour/sortir-et-bouger/animations/agenda/"
 HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; CastelBeauSiteUpdater/1.0)"}
 
+SKIP_WORDS = (
+    "je séjourne",
+    "j’habite",
+    "j'habite",
+    "séjourner",
+    "hébergements",
+    "locations de vacances",
+    "chambres d'hôtes",
+    "campings",
+    "résidences de tourisme",
+    "explorer",
+    "destination thalasso",
+)
+
 
 def fetch_html(url: str) -> str:
     req = Request(url, headers=HEADERS)
     with urlopen(req, timeout=20) as resp:
         return resp.read().decode("utf-8", errors="replace")
+
+
+def clean_detail(text: str, limit: int = 110) -> str:
+    text = re.sub(r"\s+", " ", text).strip(" ·|-")
+    if len(text) <= limit:
+        return text or "Perros-Guirec / Ploumanac'h"
+    cut = text[:limit].rsplit(" ", 1)[0]
+    return (cut or text[:limit]).rstrip(" ·|-") + "…"
 
 
 def parse_tides(html: str) -> list[dict]:
@@ -48,19 +70,31 @@ def parse_events(html: str) -> list[dict]:
     for card in soup.select("article, .event, .card, li"):
         title_el = card.find(["h2", "h3", "h4", "a"])
         text = re.sub(r"\s+", " ", card.get_text(" ", strip=True))
-        if not title_el or len(text) < 15:
+        if not title_el or len(text) < 20:
             continue
         title = re.sub(r"\s+", " ", title_el.get_text(" ", strip=True))
-        if len(title) < 4 or len(title) > 120:
+        low_title = title.lower()
+        low_text = text.lower()
+        if (
+            len(title) < 5
+            or len(title) > 100
+            or any(w in low_title for w in SKIP_WORDS)
+            or any(w in low_text for w in ("chambres d'hôtes", "résidences de tourisme"))
+        ):
             continue
-        day_match = re.search(r"\b(Lun|Mar|Mer|Jeu|Ven|Sam|Dim)\b(?:\s+\d{1,2})?", text, re.I)
+        day_match = re.search(
+            r"\b(Lun|Mar|Mer|Jeu|Ven|Sam|Dim)(?:di)?(?:\s+\d{1,2})?\b",
+            text,
+            re.I,
+        )
         day = day_match.group(0).capitalize() if day_match else "Semaine"
-        detail = text.replace(title, "", 1).strip(" ·|-")[:110]
+        raw_detail = text.replace(title, "", 1)
+        detail = clean_detail(raw_detail)
         if not any(it["title"] == title for it in items):
             items.append({
                 "day": day,
                 "title": title,
-                "detail": detail or "Perros-Guirec / Ploumanac'h",
+                "detail": detail,
             })
         if len(items) == 7:
             break
