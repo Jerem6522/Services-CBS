@@ -1,46 +1,16 @@
 {
-  "updatedAt": "2026-12-25T23:09:38.543911+00:00",
+  "updatedAt": "2026-12-25T23:14:19.744632+00:00",
   "source": "perros-guirec.com",
   "items": [
     {
-      "day": "Animation",
-      "title": "Aller au contenu principal",
-      "detail": "Animation"
+      "day": "Agenda",
+      "title": "Balades nautiques & Initiation à la voile",
+      "detail": "Perros-Guirec"
     },
     {
-      "day": "Animation",
-      "title": "Je séjourne à Perros-Guirec",
-      "detail": "Animation"
-    },
-    {
-      "day": "Côtes d'armor (bretagne)",
-      "title": "Plage de Trestraou - Perros-Guirec",
-      "detail": "Côtes d'armor (bretagne)"
-    },
-    {
-      "day": "Vélo",
-      "title": "Côtes d'Armor (Bretagne)",
-      "detail": "Vélo"
-    },
-    {
-      "day": "Coucher de soleil",
-      "title": "Maison du Littoral",
-      "detail": "Coucher de soleil"
-    },
-    {
-      "day": "Eglise saint jacques",
-      "title": "Côtes d'Armor (Bretagne)",
-      "detail": "Eglise saint jacques"
-    },
-    {
-      "day": "Ot - nox, commerce",
-      "title": "centre-ville, Perros-Guirec, Côtes d'Armor, (22), Bretagne",
-      "detail": "Ot - nox, commerce"
-    },
-    {
-      "day": "Côte de granit rose",
-      "title": "Les rochers de Ploumanac'h",
-      "detail": "Côte de granit rose"
+      "day": "Agenda",
+      "title": "Escale en bord de mer",
+      "detail": "Perros-Guirec"
     }
   ]
 }
