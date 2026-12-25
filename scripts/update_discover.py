@@ -281,3 +281,12 @@ def main() -> None:
                 "updatedAt": now_iso,
                 "source": "perros-guirec.com",
                 "items": tide_items,
+            },
+        )
+        print("marees.json mis à jour.")
+    else:
+        print("Avertissement marées : aucune donnée détectée, marees.json inchangé.")
+
+
+if __name__ == "__main__":
+    main()
