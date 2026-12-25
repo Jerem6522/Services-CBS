@@ -114,6 +114,14 @@ def parse_events(html: str) -> list[dict[str, str]]:
         return []
 
     soup = BeautifulSoup(html, "html.parser")
+
+    sample_texts = [
+        re.sub(r"\s+", " ", el.get_text(" ", strip=True)).strip()
+        for el in soup.find_all(["article", "li", "div"])
+    ]
+    sample_texts = [t for t in sample_texts if 20 <= len(t) <= 220 and not is_skipped(t)]
+    print("Exemples de textes courts :", sample_texts[:5])
+
     candidates = soup.find_all(["article", "li", "div", "a"])
     items: list[dict[str, str]] = []
     seen_keys: set[str] = set()
