@@ -1,56 +1,46 @@
 {
-  "updatedAt": "2026-12-25T22:47:16.390106+00:00",
+  "updatedAt": "2026-12-25T23:09:38.543911+00:00",
   "source": "perros-guirec.com",
   "items": [
     {
-      "day": "Balade",
-      "title": "France, Côtes d'Armor (22), Perros-Guirec",
-      "detail": "Perros-Guirec"
+      "day": "Animation",
+      "title": "Aller au contenu principal",
+      "detail": "Animation"
     },
     {
-      "day": "Balade",
-      "title": "Balades nautiques & Initiation à la voile",
-      "detail": "Perros-Guirec"
+      "day": "Animation",
+      "title": "Je séjourne à Perros-Guirec",
+      "detail": "Animation"
     },
     {
-      "day": "Marché",
-      "title": "Les marchés",
-      "detail": "Perros-Guirec"
+      "day": "Côtes d'armor (bretagne)",
+      "title": "Plage de Trestraou - Perros-Guirec",
+      "detail": "Côtes d'armor (bretagne)"
     },
     {
-      "day": "Visite",
-      "title": "Les visites guidées",
-      "detail": "Perros-Guirec"
+      "day": "Vélo",
+      "title": "Côtes d'Armor (Bretagne)",
+      "detail": "Vélo"
     },
     {
-      "day": "Spectacle",
-      "title": "Mickaël Sabuco - Spectacle d'humour - au Café Breton",
-      "detail": "Perros-Guirec"
+      "day": "Coucher de soleil",
+      "title": "Maison du Littoral",
+      "detail": "Coucher de soleil"
     },
     {
-      "day": "Concert",
-      "title": "Apéro concert - au Pub Le Britannia",
-      "detail": "Perros-Guirec"
+      "day": "Eglise saint jacques",
+      "title": "Côtes d'Armor (Bretagne)",
+      "detail": "Eglise saint jacques"
     },
     {
-      "day": "Concert",
-      "title": "Concerts méditatifs et immersifs à Perros-Guirec avec Yin Yang Sounds",
-      "detail": "Perros-Guirec"
+      "day": "Ot - nox, commerce",
+      "title": "centre-ville, Perros-Guirec, Côtes d'Armor, (22), Bretagne",
+      "detail": "Ot - nox, commerce"
     },
     {
-      "day": "Exposition",
-      "title": "OT - Exposition eglise Saint-Jacques - Perros-Guirec - Côte de Granit Rose - Côte d'Armor - Bretagne",
-      "detail": "Perros-Guirec"
-    },
-    {
-      "day": "Exposition",
-      "title": "Expositions du moment Lire la suite",
-      "detail": "Perros-Guirec"
-    },
-    {
-      "day": "Conférence",
-      "title": "Cycle de conférence : Carnets sur le Macareux",
-      "detail": "Perros-Guirec"
+      "day": "Côte de granit rose",
+      "title": "Les rochers de Ploumanac'h",
+      "detail": "Côte de granit rose"
     }
   ]
 }
