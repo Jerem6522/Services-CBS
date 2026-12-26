@@ -1,0 +1,150 @@
+{
+  "markets": [
+    {
+      "dayKey": "mon",
+      "label": "Trégastel — Sainte-Anne",
+      "hours": "08h00 – 13h00"
+    },
+    {
+      "dayKey": "wed",
+      "label": "Perros-Guirec — Port / La Rade",
+      "hours": "07h00 – 14h00"
+    },
+    {
+      "dayKey": "fri",
+      "label": "Perros-Guirec — Centre-ville",
+      "hours": "07h00 – 14h00"
+    },
+    {
+      "dayKey": "sun",
+      "label": "La Clarté — Place de la Chapelle",
+      "hours": "07h00 – 14h00"
+    }
+  ],
+  "days": {
+    "mon": {
+      "fr": "Lundi",
+      "en": "Monday",
+      "it": "Lunedì",
+      "es": "Lunes",
+      "de": "Montag"
+    },
+    "wed": {
+      "fr": "Mercredi",
+      "en": "Wednesday",
+      "it": "Mercoledì",
+      "es": "Miércoles",
+      "de": "Mittwoch"
+    },
+    "fri": {
+      "fr": "Vendredi",
+      "en": "Friday",
+      "it": "Venerdì",
+      "es": "Viernes",
+      "de": "Freitag"
+    },
+    "sun": {
+      "fr": "Dimanche",
+      "en": "Sunday",
+      "it": "Domenica",
+      "es": "Domingo",
+      "de": "Sonntag"
+    }
+  },
+  "rainyDay": [
+    {
+      "name": "Forum de Trégastel",
+      "place": "Trégastel",
+      "desc": "Espace aqualudique d'eau de mer",
+      "phone": "02 96 15 30 44"
+    },
+    {
+      "name": "Aquarium marin",
+      "place": "Trégastel",
+      "desc": "Découvrez la faune des mers bretonnes",
+      "phone": "02 96 23 48 58"
+    },
+    {
+      "name": "Centre aqualudique Ti Dour",
+      "place": "Lannion",
+      "desc": "Espace d'activités aqualudiques et bassin sportif",
+      "phone": "02 96 05 60 60"
+    },
+    {
+      "name": "Bowling & Laser Game L'Éclipse",
+      "place": "Lannion",
+      "desc": "Bowling, laser game, jeux enfants & vidéo",
+      "phone": "02 96 14 14 74"
+    },
+    {
+      "name": "Planétarium de Bretagne",
+      "place": "Pleumeur-Bodou",
+      "desc": "Spectacles astronomiques et scientifiques (Parc du Radôme)",
+      "phone": "02 96 15 80 32"
+    },
+    {
+      "name": "Cité des Télécoms",
+      "place": "Pleumeur-Bodou",
+      "desc": "Histoire des télécommunications (Parc du Radôme)",
+      "phone": "02 96 46 63 80"
+    },
+    {
+      "name": "Vivons perchés",
+      "place": "Pleumeur-Bodou",
+      "desc": "Accrobranche, parcours aventure en forêt",
+      "phone": "06 22 53 46 45"
+    },
+    {
+      "name": "Écocentre",
+      "place": "Pleumeur-Bodou",
+      "desc": "Parc ludique familial dédié à l'écologie",
+      "phone": "06 40 56 84 46"
+    },
+    {
+      "name": "Centre de Découverte du Son",
+      "place": "Cavan",
+      "desc": "Parc de loisirs pour s'amuser avec les sons",
+      "phone": "02 96 54 61 99"
+    },
+    {
+      "name": "Armoripark",
+      "place": "Bégard",
+      "desc": "Toboggans, tyrolienne, parcours filet",
+      "phone": "02 96 45 36 36"
+    },
+    {
+      "name": "Distillerie Warenghem",
+      "place": "Lannion",
+      "desc": "Élaboration du Whisky Breton Armorik",
+      "phone": "02 96 37 00 08"
+    },
+    {
+      "name": "Golf de Saint-Samson",
+      "place": "Pleumeur-Bodou",
+      "desc": "Parcours 18 trous",
+      "phone": "02 96 23 87 34"
+    },
+    {
+      "name": "Brasserie Philomenn",
+      "place": "Tréguier",
+      "desc": "Découverte de la brasserie et dégustation",
+      "phone": "02 96 92 24 52"
+    }
+  ],
+  "historyAndRse": {
+    "history": {
+      "fr": "Construit au début du XXe siècle sur la plage de Saint-Guirec (à 150 m du port de Ploumanac'h), le Castel Beau Site a d'abord été une pension de famille avant de devenir un hôtel 4 étoiles emblématique de la Côte de Granit Rose. Membre de H8 Collection et de Small Luxury Hotels of the World (SLH), il marie boiseries d'origine et confort contemporain.",
+      "en": "Built in the early 20th century on Saint-Guirec Beach (150 m from Ploumanac'h harbour), Castel Beau Site began as a family guesthouse before becoming an iconic 4-star hotel on the Pink Granite Coast. A member of H8 Collection and Small Luxury Hotels of the World (SLH), it blends original woodwork with contemporary comfort.",
+      "it": "Costruito all'inizio del XX secolo sulla spiaggia di Saint-Guirec, il Castel Beau Site è un hotel 4 stelle membro di H8 Collection e Small Luxury Hotels of the World.",
+      "es": "Construido a principios del siglo XX en la playa de Saint-Guirec, el Castel Beau Site es un hotel de 4 estrellas miembro de H8 Collection y Small Luxury Hotels of the World.",
+      "de": "Das Anfang des 20. Jahrhunderts am Strand von Saint-Guirec erbaute Castel Beau Site ist ein 4-Sterne-Hotel und Mitglied von H8 Collection sowie Small Luxury Hotels of the World."
+    },
+    "rse": {
+      "fr": "Labellisé Clef Verte et partenaire Marque Bretagne & Betterfly, l'hôtel s'engage pour un tourisme durable : gestion responsable des ressources, achats de produits locaux et de saison, réduction des déchets et sensibilisation des équipes et des voyageurs.",
+      "en": "Green Key certified and partner of Marque Bretagne & Betterfly, the hotel is committed to sustainable hospitality: responsible resource management, local seasonal sourcing, waste reduction, and guest & team awareness.",
+      "it": "Certificato Clef Verte (Green Key), l'hotel si impegna per un turismo sostenibile con prodotti locali, gestione delle risorse e riduzione dei rifiuti.",
+      "es": "Certificado con la Llave Verde (Green Key), el hotel apuesta por un turismo sostenible: recursos responsables, productos locales y reducción de residuos.",
+      "de": "Zertifiziert mit dem Green Key (Clef Verte), setzt sich das Hotel für nachhaltigen Tourismus mit regionalen Produkten und verantwortungsvollem Ressourcenmanagement ein."
+    }
+  }
+}

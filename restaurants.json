@@ -1,0 +1,245 @@
+{
+  "updated": "2026",
+  "categories": [
+    {
+      "id": "michelin",
+      "title": {
+        "fr": "1 Étoile Michelin",
+        "en": "1 Michelin Star",
+        "it": "1 Stella Michelin",
+        "es": "1 Estrella Michelin",
+        "de": "1 Michelin-Stern"
+      },
+      "items": [
+        {
+          "name": "L'Anthocyane",
+          "location": "Centre-ville, Lannion",
+          "phone": "02 96 38 30 49",
+          "closed": "Fermé lundi, mardi, dimanche soir"
+        },
+        {
+          "name": "Le Manoir de Lan Kerellec",
+          "location": "Trébeurden",
+          "phone": "02 96 15 00 00",
+          "closed": "Fermé lundi, mardi, mercredi midi"
+        }
+      ]
+    },
+    {
+      "id": "gastro",
+      "title": {
+        "fr": "Gastronomique",
+        "en": "Gastronomic",
+        "it": "Gastronomico",
+        "es": "Gastronómico",
+        "de": "Gastronomisch"
+      },
+      "items": [
+        {
+          "name": "La Cotriade",
+          "location": "Hôtel du Parc, Ploumanac'h",
+          "phone": "02 96 91 40 80",
+          "closed": "Fermé lundi et mardi"
+        },
+        {
+          "name": "Vivace",
+          "location": "Trébeurden",
+          "phone": "02 96 47 15 52",
+          "closed": "Fermé lundi, mardi et dimanche"
+        },
+        {
+          "name": "Balafenn",
+          "location": "La Clarté",
+          "phone": "02 56 39 21 15",
+          "closed": "Fermé mardi, mercredi et dimanche"
+        }
+      ]
+    },
+    {
+      "id": "creperie",
+      "title": {
+        "fr": "Crêperie",
+        "en": "Crêperie",
+        "it": "Crêperie",
+        "es": "Crepería",
+        "de": "Crêperie"
+      },
+      "items": [
+        {
+          "name": "Les Flots",
+          "location": "Port de Perros-Guirec",
+          "phone": "02 96 23 04 83",
+          "closed": "Fermé mardi et mercredi"
+        },
+        {
+          "name": "Les Vieux Gréements",
+          "location": "Port de Perros-Guirec",
+          "phone": "02 96 91 14 99",
+          "closed": "Fermé lundi, mardi hors saison"
+        },
+        {
+          "name": "Gwinizh Du",
+          "location": "Perros-Guirec",
+          "phone": "06 82 75 38 34",
+          "closed": "Fermé lundi, mardi et dimanche"
+        },
+        {
+          "name": "Nomad Crêperie",
+          "location": "Trégastel",
+          "phone": "02 96 48 08 44",
+          "closed": "Fermé lundi soir, mardi"
+        }
+      ]
+    },
+    {
+      "id": "traditionnel",
+      "title": {
+        "fr": "Traditionnel ou convivial",
+        "en": "Traditional or convivial",
+        "it": "Tradizionale o conviviale",
+        "es": "Tradicional o acogedor",
+        "de": "Traditionell & gemütlich"
+      },
+      "items": [
+        {
+          "name": "Le Men Ruz",
+          "location": "Ancien Duplex, port Ploumanac'h",
+          "phone": "06 95 22 00 67",
+          "closed": "Fermé lundi et mardi"
+        },
+        {
+          "name": "L'Atelier",
+          "location": "Avant pont à marée, Ploumanac'h",
+          "phone": "02 96 48 19 28",
+          "closed": "Fermé mardi et mercredi"
+        },
+        {
+          "name": "Le Ker Louis",
+          "location": "Ploumanac'h",
+          "phone": "02 96 91 69 07",
+          "closed": "Fermé mercredi et jeudi"
+        },
+        {
+          "name": "Auberge de la Vieille Église",
+          "location": "Trégastel",
+          "phone": "02 96 23 88 31",
+          "closed": "Fermé lundi et mardi"
+        },
+        {
+          "name": "Le Bistrot de la Rade",
+          "location": "Port de Perros-Guirec",
+          "phone": "02 96 23 11 86",
+          "closed": "Fermé lundi"
+        },
+        {
+          "name": "Le Jardin des Mômes",
+          "location": "Trébeurden",
+          "phone": "02 96 37 87 82",
+          "closed": "Fermé lundi, mardi et mercredi"
+        },
+        {
+          "name": "La Table des Rochers",
+          "location": "Port de Ploumanac'h",
+          "phone": "02 96 46 50 08",
+          "closed": "Fermé mercredi, jeudi et vendredi"
+        },
+        {
+          "name": "Les Bassans",
+          "location": "Perros-Guirec",
+          "phone": "02 96 23 25 42",
+          "closed": ""
+        },
+        {
+          "name": "La Suite",
+          "location": "Trestraou, Perros-Guirec",
+          "phone": "02 96 49 09 34",
+          "closed": ""
+        },
+        {
+          "name": "Antan",
+          "location": "Trébeurden",
+          "phone": "06 08 23 24 92",
+          "closed": "Fermé dimanche, lundi et mardi midi"
+        },
+        {
+          "name": "Le Plongeoir",
+          "location": "Trébeurden",
+          "phone": "02 96 21 46 65",
+          "closed": ""
+        },
+        {
+          "name": "Fleur de Sel",
+          "location": "Perros-Guirec",
+          "phone": "06 77 23 01 04",
+          "closed": "Fermé lundi et dimanche"
+        }
+      ]
+    },
+    {
+      "id": "seafood",
+      "title": {
+        "fr": "Fruits de mer",
+        "en": "Seafood",
+        "it": "Frutti di mare",
+        "es": "Mariscos",
+        "de": "Meeresfrüchte"
+      },
+      "items": [
+        {
+          "name": "Le Coste Mor",
+          "location": "Ploumanac'h",
+          "phone": "02 96 91 65 55",
+          "closed": ""
+        },
+        {
+          "name": "La Marée",
+          "location": "Port de Perros-Guirec",
+          "phone": "02 96 23 34 13",
+          "closed": ""
+        }
+      ]
+    },
+    {
+      "id": "world",
+      "title": {
+        "fr": "Cuisine du monde",
+        "en": "International cuisine",
+        "it": "Cucina internazionale",
+        "es": "Cocina internacional",
+        "de": "Internationale Küche"
+      },
+      "items": [
+        {
+          "name": "Latitude 48",
+          "location": "Perros-Guirec",
+          "phone": "09 81 15 25 01",
+          "closed": "Fermé lundi midi et dimanche"
+        }
+      ]
+    },
+    {
+      "id": "takeaway",
+      "title": {
+        "fr": "À emporter",
+        "en": "Take-away",
+        "it": "Da asporto",
+        "es": "Para llevar",
+        "de": "Zum Mitnehmen"
+      },
+      "items": [
+        {
+          "name": "Pizza : Basilico",
+          "location": "Perros-Guirec",
+          "phone": "02 96 14 17 54",
+          "closed": "Fermé lundi et dimanche"
+        },
+        {
+          "name": "Sushi : Bao Sushis",
+          "location": "Perros-Guirec",
+          "phone": "02 96 15 90 06",
+          "closed": ""
+        }
+      ]
+    }
+  ]
+}
