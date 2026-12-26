@@ -28,6 +28,9 @@ jobs:
         run: |
           python3 -m json.tool restaurants.json > /dev/null
           python3 -m json.tool decouvrir.json > /dev/null
+          for f in animations.json marees.json; do
+            if [ -f "$f" ]; then python3 -m json.tool "$f" > /dev/null; fi
+          done
           echo "JSON validation OK"
 
       - name: Setup Pages
