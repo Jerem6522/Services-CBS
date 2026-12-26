@@ -2,7 +2,12 @@
   "markets": [
     {
       "dayKey": "mon",
-      "label": "Trégastel — Sainte-Anne",
+      "label": "Trégastel — Place Sainte-Anne",
+      "hours": "08h00 – 13h00"
+    },
+    {
+      "dayKey": "tue",
+      "label": "Trébeurden & Paimpol",
       "hours": "08h00 – 13h00"
     },
     {
@@ -11,9 +16,19 @@
       "hours": "07h00 – 14h00"
     },
     {
+      "dayKey": "thu",
+      "label": "Lannion — Centre-ville",
+      "hours": "08h00 – 13h00"
+    },
+    {
       "dayKey": "fri",
-      "label": "Perros-Guirec — Centre-ville",
+      "label": "Perros-Guirec — Place des Halles",
       "hours": "07h00 – 14h00"
+    },
+    {
+      "dayKey": "sat",
+      "label": "Guingamp — Centre-ville",
+      "hours": "08h00 – 13h00"
     },
     {
       "dayKey": "sun",
@@ -29,6 +44,13 @@
       "es": "Lunes",
       "de": "Montag"
     },
+    "tue": {
+      "fr": "Mardi",
+      "en": "Tuesday",
+      "it": "Martedì",
+      "es": "Martes",
+      "de": "Dienstag"
+    },
     "wed": {
       "fr": "Mercredi",
       "en": "Wednesday",
@@ -36,12 +58,26 @@
       "es": "Miércoles",
       "de": "Mittwoch"
     },
+    "thu": {
+      "fr": "Jeudi",
+      "en": "Thursday",
+      "it": "Giovedì",
+      "es": "Jueves",
+      "de": "Donnerstag"
+    },
     "fri": {
       "fr": "Vendredi",
       "en": "Friday",
       "it": "Venerdì",
       "es": "Viernes",
       "de": "Freitag"
+    },
+    "sat": {
+      "fr": "Samedi",
+      "en": "Saturday",
+      "it": "Sabato",
+      "es": "Sábado",
+      "de": "Samstag"
     },
     "sun": {
       "fr": "Dimanche",
