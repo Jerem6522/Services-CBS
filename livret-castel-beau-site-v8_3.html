@@ -294,6 +294,10 @@ footer strong{font-family:Marcellus,serif;color:var(--ink);font-size:15px;displa
 .clef-badge{display:inline-flex;align-items:center;gap:8px;background:var(--sea-soft);color:var(--sea);font-weight:600;font-size:13.5px;padding:7px 14px;border-radius:999px}
 :root[data-theme=dark] .clef-badge{color:#e6f2f6}
 
+
+.walk-tile-link{cursor:pointer;transition:border-color .16s ease,transform .16s ease}
+.walk-tile-link:hover{border-color:var(--coral);transform:translateY(-2px)}
+
 </style>
 </head>
 <body>
@@ -545,28 +549,24 @@ footer strong{font-family:Marcellus,serif;color:var(--ink);font-size:15px;displa
       <h3 style="font-size:20px;margin:16px 0 10px" data-i="walksTitle">À découvrir à pied</h3>
       <div class="walk-grid" id="walksGrid"></div>
 
-      <div class="card sub-link-card" style="margin-top:14px" onclick="cbsOpenSubPage('rainy')">
-        <div class="sub-link-head">
-          <h3 data-i="rainyTitle">Quoi faire quand il pleut</h3>
-          <span class="sub-link-cta" data-i="seeActivitiesPage">Voir la page des choses à faire →</span>
+      <div class="walk-grid" style="margin-top:12px">
+        <div class="walk-card walk-tile-link" role="button" tabindex="0" onclick="cbsOpenSubPage('rainy')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();cbsOpenSubPage('rainy');}">
+          <div class="km" data-i="rainyTag">Pluie</div>
+          <h4 data-i="rainyTitle">Quoi faire quand il pleut</h4>
+          <p data-i="rainyTileDesc">Aquarium, musées, bowling et sorties couvertes autour de Ploumanac'h.</p>
         </div>
-        <ul class="ev-list" id="rainyList"></ul>
-      </div>
 
-      <div class="card sub-link-card" onclick="cbsOpenSubPage('history')">
-        <div class="sub-link-head">
-          <h3 data-i="historyTitle">Histoire du Castel Beau Site</h3>
-          <span class="sub-link-cta" data-i="seeHistoryPage">Photos &amp; histoire →</span>
+        <div class="walk-card walk-tile-link" role="button" tabindex="0" onclick="cbsOpenSubPage('history')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();cbsOpenSubPage('history');}">
+          <div class="km" data-i="historyTag">Patrimoine</div>
+          <h4 data-i="historyTitle">Histoire du Castel Beau Site</h4>
+          <p data-i="historyTileDesc">Photos, origines Belle Époque et charme face à Saint-Guirec.</p>
         </div>
-        <p id="cbsHistoryText" style="margin:0;color:var(--mute);font-size:14.5px"></p>
-      </div>
 
-      <div class="card sub-link-card" onclick="cbsOpenSubPage('rse')">
-        <div class="sub-link-head">
-          <h3 data-i="rseTitle">Engagement RSE &amp; Label Clef Verte</h3>
-          <span class="sub-link-cta" data-i="seeRsePage">Page Clef Verte &amp; RSE →</span>
+        <div class="walk-card walk-tile-link" role="button" tabindex="0" onclick="cbsOpenSubPage('rse')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();cbsOpenSubPage('rse');}">
+          <div class="km">🌿 Clef Verte</div>
+          <h4 data-i="rseTitle">Engagement RSE</h4>
+          <p data-i="rseTileDesc">Label Clef Verte, gestion durable, produits locaux et réduction des déchets.</p>
         </div>
-        <p id="cbsRseText" style="margin:0;color:var(--mute);font-size:14.5px"></p>
       </div>
     </section>
 
