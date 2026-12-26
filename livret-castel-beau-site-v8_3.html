@@ -36,6 +36,7 @@ body{
 h1,h2,h3,h4{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.15;margin:0}
 a{color:inherit;text-decoration:none}
 
+/* App Shell */
 .app{
   max-width:760px;
   min-height:100dvh;
@@ -46,6 +47,7 @@ a{color:inherit;text-decoration:none}
   position:relative;
 }
 
+/* Header */
 header{position:relative;background:var(--sea);color:#fff;overflow:hidden;border-radius:0 0 26px 26px}
 .top-bar{
   position:absolute;inset:0 0 auto 0;z-index:3;
@@ -80,6 +82,7 @@ header svg{display:block;width:100%;height:auto;max-height:230px;min-height:175p
 }
 .room-badge .edit-ico{font-size:12px;opacity:.85}
 
+/* Main Tab Views */
 main{padding:18px 16px 8px}
 .view{display:none;animation:fade .22s ease}
 .view.active{display:block}
@@ -88,6 +91,7 @@ main{padding:18px 16px 8px}
 .sec-title{font-size:clamp(24px,4.5vw,30px);margin:4px 0 14px}
 .sec-sub{color:var(--mute);font-size:14px;margin:-8px 0 16px}
 
+/* Quick Grid */
 .quick-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:20px}
 @media(min-width:600px){.quick-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .qcard{
@@ -108,6 +112,7 @@ main{padding:18px 16px 8px}
 .qcard small{display:block;font-size:12.5px;color:var(--mute);margin-top:2px}
 .qcard.primary small{color:#ffe5dd}
 
+/* Cards & Info Tiles */
 .card{
   background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
   padding:16px;margin-bottom:12px;box-shadow:var(--shadow);
@@ -124,12 +129,14 @@ main{padding:18px 16px 8px}
 .tile .val{font-family:Marcellus,serif;font-size:21px;color:var(--ink)}
 .tile .sub{font-size:12.5px;color:var(--mute)}
 
+/* Code copy box */
 .code-box{
   display:flex;align-items:center;justify-content:space-between;gap:12px;
   background:var(--rose);border-radius:14px;padding:12px 16px;margin-top:8px;
 }
 .code-box strong{font-family:Marcellus,serif;font-size:22px;letter-spacing:.08em}
 
+/* Buttons */
 .btn{
   display:inline-flex;align-items:center;justify-content:center;gap:8px;
   min-height:42px;padding:0 18px;border-radius:999px;
@@ -144,6 +151,7 @@ main{padding:18px 16px 8px}
 .btn.sm{min-height:34px;padding:0 12px;font-size:13px}
 .btn-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 
+/* Accordions */
 .acc{border:1px solid var(--line);border-radius:16px;background:var(--card);margin-bottom:10px;overflow:hidden}
 .acc summary{
   list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;
@@ -155,6 +163,7 @@ main{padding:18px 16px 8px}
 .acc-body{padding:0 16px 15px;color:var(--mute);font-size:14.5px;border-top:1px solid var(--line);padding-top:12px}
 .acc-body strong{color:var(--ink)}
 
+/* Hours list */
 .hours-list{display:grid;gap:8px}
 .h-row{
   display:flex;justify-content:space-between;align-items:baseline;gap:12px;
@@ -163,6 +172,7 @@ main{padding:18px 16px 8px}
 .h-row:last-child{border-bottom:0;padding-bottom:0}
 .h-row span:last-child{font-weight:600;color:var(--ink);white-space:nowrap}
 
+/* Tables & Lists */
 .table-wrap{overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-size:14px}
 th{text-align:left;font-weight:600;color:var(--mute);padding:8px 6px;border-bottom:1px solid var(--line)}
@@ -184,6 +194,7 @@ td{padding:9px 6px;border-bottom:1px solid var(--line)}
 .walk-card h4{font-size:17px;margin:4px 0}
 .walk-card p{margin:0;color:var(--mute);font-size:13.5px}
 
+/* Request Form */
 .form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .form-grid .full{grid-column:1/-1}
 label{display:grid;gap:4px;font-size:13.5px;font-weight:500}
@@ -197,6 +208,7 @@ textarea{min-height:92px;resize:vertical}
 .recap.err{background:#fdecec;color:#8f1d1d}
 .recap pre{white-space:pre-wrap;font:14px/1.5 Jost,sans-serif;margin:8px 0}
 
+/* Bottom Navigation */
 .bottom-nav{
   position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:760px;z-index:20;
   display:grid;grid-template-columns:repeat(5,1fr);
@@ -212,6 +224,7 @@ textarea{min-height:92px;resize:vertical}
 .nav-btn .n-ico{font-size:18px;line-height:1}
 .nav-btn.active{color:var(--coral);font-weight:600}
 
+/* Toast */
 .toast{
   position:fixed;bottom:86px;left:50%;transform:translateX(-50%) translateY(16px);
   background:var(--sea);color:#fff;padding:10px 18px;border-radius:999px;font-size:13.5px;
@@ -222,6 +235,7 @@ textarea{min-height:92px;resize:vertical}
 footer{text-align:center;padding:18px 16px 8px;color:var(--mute);font-size:12.5px}
 footer strong{font-family:Marcellus,serif;color:var(--ink);font-size:15px;display:block;margin-bottom:2px}
 
+/* Room Modal */
 #roomModalBackdrop{
   position:fixed;inset:0;z-index:9999;
   background:rgba(12,28,38,.65);backdrop-filter:blur(6px);
@@ -267,6 +281,12 @@ footer strong{font-family:Marcellus,serif;color:var(--ink);font-size:15px;displa
 .resto-row{padding:7px 0;border-bottom:1px dashed var(--line);font-size:14px}
 .resto-row:last-child{border-bottom:0}
 
+
+.sub-link-card{cursor:pointer;transition:border-color .16s ease,transform .16s ease}
+.sub-link-card:hover{border-color:var(--coral);transform:translateY(-1px)}
+.sub-link-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.sub-link-head h3{margin-bottom:0}
+.sub-link-cta{font-size:13px;font-weight:600;color:var(--coral)}
 .photo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
 .photo-tile{margin:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg)}
 .photo-tile svg{display:block;width:100%;height:auto}
@@ -274,12 +294,15 @@ footer strong{font-family:Marcellus,serif;color:var(--ink);font-size:15px;displa
 .clef-badge{display:inline-flex;align-items:center;gap:8px;background:var(--sea-soft);color:var(--sea);font-weight:600;font-size:13.5px;padding:7px 14px;border-radius:999px}
 :root[data-theme=dark] .clef-badge{color:#e6f2f6}
 
+
 .walk-tile-link{cursor:pointer;transition:border-color .16s ease,transform .16s ease}
 .walk-tile-link:hover{border-color:var(--coral);transform:translateY(-2px)}
+
 </style>
 </head>
 <body>
 <div class="app">
+
   <header>
     <div class="top-bar">
       <span class="logo">Castel Beau Site</span>
@@ -303,13 +326,14 @@ footer strong{font-family:Marcellus,serif;color:var(--ink);font-size:15px;displa
       <path d="M0 212 C60 170 120 175 170 198 C210 175 260 180 300 210 L300 300 H0Z" fill="#c98a78"/>
       <path d="M620 220 C660 180 720 178 760 200 C790 194 800 204 800 212 V300 H600Z" fill="#b97b6b"/>
       <path d="M250 245 C330 222 430 222 520 240 C600 254 700 250 800 254 V300 H0 V254 C80 254 170 258 250 245Z" fill="#f3e2d3"/>
+      <g stroke="#fff" stroke-width="2" fill="none" opacity=".55"><path d="M60 170 q20 -6 40 0"/><path d="M360 166 q24 -6 48 0"/><path d="M520 182 q20 -6 40 0"/></g>
     </svg>
     <div class="hero-body">
       <div>
         <h1 data-i="welcome">Bienvenue</h1>
         <p data-i="subtitle">Tout l'hôtel sur votre téléphone, face à la plage de Saint-Guirec.</p>
       </div>
-      <button type="button" class="room-badge missing" id="openRoomModalBtn" onclick="cbsOpenRoomModal()">
+      <button type="button" class="room-badge missing" id="openRoomModalBtn" onclick="cbsOpenRoomModal()" aria-label="Renseigner le numéro de chambre">
         <span data-i="roomLbl">Chambre</span>
         <strong id="roomBadgeDisplay" data-i="roomToFill">À remplir</strong>
         <span class="edit-ico">✎</span>
@@ -318,6 +342,7 @@ footer strong{font-family:Marcellus,serif;color:var(--ink);font-size:15px;displa
   </header>
 
   <main>
+    <!-- HOME VIEW -->
     <section class="view active" id="view-home">
       <div class="quick-grid">
         <button class="qcard primary" data-go="demande" data-preset="table">
@@ -337,12 +362,14 @@ footer strong{font-family:Marcellus,serif;color:var(--ink);font-size:15px;displa
           <div><strong data-i="qDiscover">Découvrir</strong><small data-i="qDiscoverSub">Marées, marchés, balades</small></div>
         </button>
       </div>
+
       <h2 class="sec-title" data-i="essentialsTitle">L'essentiel en un coup d'œil</h2>
       <div class="info-grid">
         <div class="tile"><span class="lbl" data-i="checkInOutLbl">Arrivée / Départ</span><span class="val">16h · 11h</span><span class="sub" data-i="lateCoSub">Départ tardif sur demande</span></div>
         <div class="tile"><span class="lbl">Wi-Fi</span><span class="val" data-i="free">Gratuit</span><span class="sub" data-i="wifiNoPwd">Aucun mot de passe</span></div>
         <div class="tile"><span class="lbl" data-i="receptionLbl">Réception</span><span class="val">24h/24</span><span class="sub">7j/7 · +33 2 96 91 40 87</span></div>
       </div>
+
       <div class="card">
         <h3 data-i="nightAccessTitle">Accès après minuit</h3>
         <p style="margin:0;color:var(--mute);font-size:14px" data-i="nightAccessDesc">Les portes principales ferment à 00h00. Utilisez le code de la porte côté parking :</p>
@@ -351,143 +378,309 @@ footer strong{font-family:Marcellus,serif;color:var(--ink);font-size:15px;displa
           <button class="btn sm" data-copy="147A" data-i="copyBtn">Copier</button>
         </div>
       </div>
+
+      <div class="card" style="display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap">
+        <div>
+          <h3 style="margin-bottom:4px" data-i="callRecTitle">Contacter la réception</h3>
+          <div style="font-weight:600;font-size:15px;color:var(--ink)">+33 2 96 91 40 87</div>
+          <p style="margin:2px 0 0;color:var(--mute);font-size:13.5px" data-i="callRecDesc">Appeler ou composer le 9 à partir du téléphone à disposition dans votre chambre</p>
+        </div>
+        <a class="btn coral" href="tel:+33296914087" data-i="callBtn">Appeler</a>
+      </div>
     </section>
 
+    <!-- SERVICES VIEW -->
     <section class="view" id="view-services">
       <h2 class="sec-title" data-i="srvTitle">Services de l'hôtel</h2>
+      <p class="sec-sub" data-i="srvSub">Chambres face à la Côte de Granit Rose · Réception 24h/24, 7j/7.</p>
+
       <details class="acc" open>
         <summary data-i="srvReception">Horaires &amp; contact de la réception</summary>
-        <div class="acc-body">Ouverte 24h/24 et 7j/7. Téléphone : +33 2 96 91 40 87 (ou composez le 9).</div>
+        <div class="acc-body">
+          <p style="margin:0 0 8px"><strong data-i="srvReceptionText">Ouverte 24h/24 et 7j/7.</strong> <span data-i="srvDoors">Les portes principales sont fermées à partir de 00h00.</span></p>
+          <p style="margin:0 0 8px;font-size:13.5px" data-i="callRecDesc">Appeler ou composer le 9 à partir du téléphone à disposition dans votre chambre</p>
+          <div class="code-box">
+            <span><small style="display:block;color:var(--mute);font-size:12px" data-i="doorParkingLbl">Porte côté parking</small><strong>147A</strong></span>
+            <button class="btn sm" data-copy="147A" data-i="copyBtn">Copier</button>
+          </div>
+          <div class="btn-row">
+            <a class="btn coral sm" href="tel:+33296914087">+33 2 96 91 40 87</a>
+            <button class="btn ghost sm" data-go="demande" data-preset="autre" data-i="askBtn">Faire une demande</button>
+          </div>
+        </div>
+      </details>
+
+      <details class="acc">
+        <summary data-i="srvRoomService">Room service</summary>
+        <div class="acc-body" data-i="srvRoomServiceText">Disponible aux horaires du restaurant et du bar. Contactez la réception pour commander.</div>
+      </details>
+
+      <details class="acc">
+        <summary data-i="srvLuggage">Consigne des bagages</summary>
+        <div class="acc-body" data-i="srvLuggageText">Gratuite à la réception avant votre arrivée (16h) et après votre départ (11h).</div>
+      </details>
+
+      <details class="acc">
+        <summary data-i="srvWakeup">Service de réveil</summary>
+        <div class="acc-body">
+          <p style="margin:0 0 8px" data-i="srvWakeupText">Programmez votre réveil auprès de la réception ou via le formulaire.</p>
+          <button class="btn ghost sm" data-go="demande" data-preset="reveil" data-i="askBtn">Faire une demande</button>
+        </div>
+      </details>
+
+      <details class="acc">
+        <summary data-i="srvLaundry">Blanchisserie</summary>
+        <div class="acc-body" data-i="srvLaundryText">Service disponible, dans votre placard se trouve un sac dédié et une feuille à remplir avec les effets à nettoyer. Sac à remettre en réception avant 10h00 pour être délivré le lendemain.</div>
+      </details>
+
+      <details class="acc">
+        <summary data-i="srvPillows">Oreillers &amp; couvertures supplémentaires</summary>
+        <div class="acc-body">
+          <p style="margin:0 0 8px" data-i="srvPillowsText">Disponibles sur simple demande pour un confort optimal.</p>
+          <button class="btn ghost sm" data-go="demande" data-preset="menage" data-i="askBtn">Faire une demande</button>
+        </div>
+      </details>
+
+      <details class="acc">
+        <summary data-i="srvParking">Informations sur le parking</summary>
+        <div class="acc-body" data-i="srvParkingText">Parking privé sur réservation : 10 € / nuit (15 € d'avril à octobre).</div>
+      </details>
+
+      <details class="acc">
+        <summary data-i="srvPets">Politique concernant les animaux</summary>
+        <div class="acc-body" data-i="srvPetsText">Les animaux de compagnie sont les bienvenus : supplément 25 €.</div>
+      </details>
+
+      <details class="acc">
+        <summary data-i="srvCheckout">Check-out : horaires &amp; départ tardif</summary>
+        <div class="acc-body" data-i="srvCheckoutText">Départ avant 11h00. Départ tardif 50 € selon disponibilités.</div>
       </details>
     </section>
 
+    <!-- RESTAURANT & BAR VIEW -->
     <section class="view" id="view-resto">
       <h2 class="sec-title">Restaurant &amp; Bar</h2>
+      <p class="sec-sub" data-i="restoSub">La Table de mon Père &amp; Castel Bar, face à l'océan.</p>
+
       <div class="card">
         <h3 data-i="hoursTitle">Horaires d'ouverture</h3>
         <div class="hours-list">
-          <div class="h-row"><span>Petit-déjeuner</span><span>07h00 – 10h30</span></div>
-          <div class="h-row"><span>Déjeuner</span><span>12h00 – 14h00</span></div>
-          <div class="h-row"><span>Goûter</span><span>15h00 – 17h30</span></div>
-          <div class="h-row"><span>Dîner</span><span>19h30 – 21h00</span></div>
+          <div class="h-row"><span data-i="hBreakfast">Petit-déjeuner (buffet)</span><span>07h00 – 10h30</span></div>
+          <div class="h-row"><span data-i="hBistro">Restaurant bistronomique</span><span>12h00 – 14h00</span></div>
+          <div class="h-row"><span data-i="hSnack">Planches (fromages, charcuteries, huîtres)</span><span>11h00 – 21h00</span></div>
+          <div class="h-row"><span data-i="hGouter">Goûter du chef pâtissier</span><span>15h00 – 17h30</span></div>
+          <div class="h-row"><span data-i="hGastro">Restaurant gastronomique</span><span>19h30 – 21h00</span></div>
+        </div>
+        <p style="margin:10px 0 0;font-size:13px;color:var(--mute)" data-i="snackNote">Planches de charcuterie, fromage et huîtres disponibles sans réservation. Petit-déjeuner : 27 € (15 € pour les moins de 13 ans).</p>
+        <div class="btn-row">
+          <a class="btn coral" id="btnBookResto" href="https://bookings.zenchef.com/results?rid=366089&pid=1001" target="_blank" rel="noopener noreferrer" data-i="qTable">Réserver une table</a>
         </div>
       </div>
-      <details class="acc" id="restaurants2026Acc" open>
+
+      <details class="acc">
+        <summary data-i="menuDinner">Carte du dîner</summary>
+        <div class="acc-body">
+          <p style="margin:0 0 8px" data-i="menuDinnerText">Cuisine de produits de la mer et de la terre bretonne par le chef Nicolas Le Luyer pour le dîner.</p>
+          <a class="btn ghost sm" href="https://cdn.prod.website-files.com/6a6a309a8e5a4629851d027f/6b040e752c23264460b093ef_aCarte%20restaurant%20%20-%20FR.pdf" target="_blank" rel="noopener noreferrer" data-i="openPdfDinner">Consulter la carte du dîner (PDF)</a>
+        </div>
+      </details>
+
+      <details class="acc">
+        <summary data-i="menuLunch">Carte du déjeuner</summary>
+        <div class="acc-body">
+          <p style="margin:0 0 8px" data-i="menuLunchText">Propositions du midi face à l'océan à La Table de mon Père.</p>
+          <a class="btn ghost sm" href="https://cdn.prod.website-files.com/6a6a309a8e5a4629851d027f/6b1c0e90f6a64e847b37e49a_iCarte%20de%CC%81jeuner%20FR.pdf" target="_blank" rel="noopener noreferrer" data-i="openPdfLunch">Consulter la carte du déjeuner (PDF)</a>
+        </div>
+      </details>
+
+      <details class="acc">
+        <summary data-i="menuBar">Carte du bar</summary>
+        <div class="acc-body">
+          <p style="margin:0 0 8px" data-i="menuBarText">Cocktails signature, vins, champagnes, bières bretonnes et boissons chaudes face à la mer.</p>
+          <a class="btn ghost sm" href="https://cdn.prod.website-files.com/6a6a309a8e5a4629851d027f/6ada2b95a82a5a1633d6900a_bar2026.pdf" target="_blank" rel="noopener noreferrer" data-i="openPdfBar">Consulter la carte du bar (PDF)</a>
+        </div>
+      </details>
+
+      <details class="acc">
+        <summary data-i="menuSnack">Carte du snacking &amp; goûter</summary>
+        <div class="acc-body" data-i="menuSnackText">Planches de fromages, charcuteries et huîtres de 11h00 à 21h00 (sans réservation). Goûter du chef pâtissier de 15h00 à 17h30.</div>
+      </details>
+
+      <details class="acc">
+        <summary data-i="chefSuggestions">Suggestions du chef</summary>
+        <div class="acc-body" data-i="chefSuggestionsText">Selon l'arrivage du jour et la saison. Demandez les suggestions du moment à notre équipe.</div>
+      </details>
+    
+      <details class="acc" id="restaurants2026Acc">
         <summary data-i="resto2026Title">Liste de restaurant que nous recommandons</summary>
         <div class="acc-body">
           <div id="restaurants2026List"></div>
           <div class="btn-row">
-            <button type="button" class="btn ghost sm" onclick="cbsOpenSubPage('restaurants')">Ouvrir la page des restaurants recommandés</button>
+            <button type="button" class="btn ghost sm" onclick="cbsOpenSubPage('restaurants')" data-i="openRestoPage">Ouvrir la page des restaurants recommandés</button>
           </div>
         </div>
       </details>
     </section>
 
+    <!-- DISCOVER VIEW -->
     <section class="view" id="view-decouvrir">
       <h2 class="sec-title" data-i="discTitle">Découvrir Ploumanac'h</h2>
+
       <div class="card">
         <h3 data-i="marketsTitle">Marchés aux alentours</h3>
         <ul class="market-list" id="marketsList"></ul>
       </div>
+
       <div class="card">
         <h3 data-i="tidesTitle">Marées à Ploumanac'h</h3>
         <div class="table-wrap">
           <table>
-            <thead><tr><th>Jour</th><th>Pleine mer</th><th>Basse mer</th><th>Coef.</th></tr></thead>
+            <thead><tr><th data-i="thDay">Jour</th><th data-i="thHigh">Pleine mer</th><th data-i="thLow">Basse mer</th><th>Coef.</th></tr></thead>
             <tbody id="tidesBody"></tbody>
           </table>
         </div>
       </div>
+
       <div class="card">
         <h3 data-i="eventsTitle">Animations de la semaine</h3>
         <ul class="ev-list" id="eventsList"></ul>
       </div>
+
       <h3 style="font-size:20px;margin:16px 0 10px" data-i="walksTitle">À découvrir à pied</h3>
       <div class="walk-grid" id="walksGrid"></div>
+
       <div class="walk-grid" style="margin-top:12px">
         <div class="walk-card walk-tile-link" role="button" tabindex="0" onclick="cbsOpenSubPage('rainy')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();cbsOpenSubPage('rainy');}">
-          <div class="km">Pluie</div>
+          <div class="km" data-i="rainyTag">Pluie</div>
           <h4 data-i="rainyTitle">Quoi faire quand il pleut</h4>
-          <p>Aquarium, musées, bowling et sorties couvertes autour de Ploumanac'h.</p>
+          <p data-i="rainyTileDesc">Aquarium, musées, bowling et sorties couvertes autour de Ploumanac'h.</p>
         </div>
+
         <div class="walk-card walk-tile-link" role="button" tabindex="0" onclick="cbsOpenSubPage('history')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();cbsOpenSubPage('history');}">
-          <div class="km">Patrimoine</div>
+          <div class="km" data-i="historyTag">Patrimoine</div>
           <h4 data-i="historyTitle">Histoire du Castel Beau Site</h4>
-          <p>Photos, origines Belle Époque et charme face à Saint-Guirec.</p>
+          <p data-i="historyTileDesc">Photos, origines Belle Époque et charme face à Saint-Guirec.</p>
         </div>
+
         <div class="walk-card walk-tile-link" role="button" tabindex="0" onclick="cbsOpenSubPage('rse')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();cbsOpenSubPage('rse');}">
           <div class="km">🌿 Clef Verte</div>
           <h4 data-i="rseTitle">Engagement RSE</h4>
-          <p>Label Clef Verte, gestion durable, produits locaux et réduction des déchets.</p>
+          <p data-i="rseTileDesc">Label Clef Verte, gestion durable, produits locaux et réduction des déchets.</p>
         </div>
       </div>
     </section>
 
+    <!-- REQUEST VIEW -->
     <section class="view" id="view-demande">
       <h2 class="sec-title" data-i="reqTitle">Une demande ?</h2>
+      <p class="sec-sub" data-i="reqSub">Envoyée directement à la réception (sur l'app et par e-mail) sans ouvrir votre messagerie.</p>
       <div class="card">
         <form id="reqForm" class="form-grid">
-          <label class="full"><span>Votre demande</span>
+          <label class="full"><span data-i="fType">Votre demande</span>
             <select id="fTypeSel">
-              <option value="table">Table – La Table de mon Père</option>
-              <option value="menage">Serviettes, oreiller, couverture</option>
-              <option value="reveil">Service de réveil</option>
-              <option value="autre">Autre demande</option>
+              <option value="table" data-i="optTable">Table – La Table de mon Père (réservation en ligne)</option>
+              <option value="gouter" data-i="optGouter">Goûter au Castel Bar</option>
+              <option value="menage" data-i="optMenage">Serviettes, oreiller, couverture</option>
+              <option value="reveil" data-i="optReveil">Service de réveil</option>
+              <option value="taxi" data-i="optTaxi">Taxi (sous réserve de disponibilité)</option>
+              <option value="sept" data-i="optSept">Excursion aux Sept-Îles (sous réserve de disponibilité)</option>
+              <option value="autre" data-i="optAutre">Autre demande</option>
             </select>
           </label>
-          <label><span>Chambre</span><input id="fRoom" type="text" inputmode="numeric" maxlength="3" placeholder="ex. 110"></label>
-          <label><span>Personnes</span><input id="fPax" type="number" min="1" max="12" value="2"></label>
-          <label class="full"><button class="btn coral" type="submit" style="width:100%">Envoyer ma demande</button></label>
+          <label><span data-i="fRoom">Chambre</span><input id="fRoom" type="text" inputmode="numeric" maxlength="3" placeholder="ex. 110" oninput="cbsSyncFromFormRoom(this.value)"></label>
+          <label><span data-i="fGuests">Personnes</span><input id="fPax" type="number" min="1" max="12" value="2"></label>
+          <label><span data-i="fDate">Jour</span><input id="fDate" type="date"></label>
+          <label><span data-i="fTime">Heure</span><input id="fTime" type="time" value="19:30"></label>
+          <label class="full"><span data-i="fMsg">Précisions</span><textarea id="fMsg" placeholder="Allergies, horaire souhaité…"></textarea></label>
+          <div class="full" id="gouterNotice" style="display:none;background:var(--rose);padding:12px 14px;border-radius:14px;font-size:14px">
+            <strong data-i="gouterInfoTitle">Goûter au Castel Bar</strong><br>
+            <span data-i="gouterInfoDesc">Disponible au bar de 15h00 à 17h30 sans réservation (aucune requête à envoyer).</span>
+          </div>
+          <div class="full" id="tableRedirectNotice" style="display:none;background:var(--sea-soft);padding:12px 14px;border-radius:14px;font-size:14px">
+            <p style="margin:0 0 8px" data-i="tableRedirectDesc">La réservation de table s'effectue directement via le module en ligne de La Table de mon Père.</p>
+            <a class="btn coral sm" id="btnInlineRestoLink" href="https://bookings.zenchef.com/results?rid=366089&pid=1001" target="_blank" rel="noopener noreferrer" data-i="qTable">Réserver une table</a>
+          </div>
+          <div class="full"><button class="btn coral" type="submit" id="btnSendReq" style="width:100%" data-i="fSubmit">Envoyer ma demande</button></div>
         </form>
-        <div class="recap" id="recapBox"><strong>Demande enregistrée :</strong><pre id="recapText"></pre></div>
+        <div class="recap" id="recapBox">
+          <strong id="recapHeading" data-i="recapSentTitle">Demande transmise à la réception :</strong>
+          <pre id="recapText"></pre>
+        </div>
       </div>
     </section>
 
+
+    <!-- SUB-PAGE: RESTAURANTS RECOMMANDÉS -->
     <section class="view" id="view-sub-restaurants">
       <div class="btn-row" style="margin-top:0;margin-bottom:12px">
-        <button type="button" class="btn ghost sm" data-go="resto">← Retour Table</button>
+        <button type="button" class="btn ghost sm" data-go="resto" data-i="backToResto">← Retour Table</button>
       </div>
-      <h2 class="sec-title">Liste de restaurant que nous recommandons</h2>
+      <h2 class="sec-title" data-i="resto2026Title">Liste de restaurant que nous recommandons</h2>
+      <p class="sec-sub" data-i="restoPageSub">Sélection 2026 de la Côte de Granit Rose (téléphones cliquables et jours de fermeture).</p>
       <div class="card" id="restaurantsPageList"></div>
     </section>
 
+    <!-- SUB-PAGE: CHOSES À FAIRE (PLUIE & ACTIVITÉS) -->
     <section class="view" id="view-sub-rainy">
       <div class="btn-row" style="margin-top:0;margin-bottom:12px">
-        <button type="button" class="btn ghost sm" data-go="decouvrir">← Retour Découvrir</button>
+        <button type="button" class="btn ghost sm" data-go="decouvrir" data-i="backToDiscover">← Retour Découvrir</button>
       </div>
-      <h2 class="sec-title">Choses à faire &amp; activités (jour de pluie)</h2>
+      <h2 class="sec-title" data-i="rainyPageTitle">Choses à faire &amp; activités (jour de pluie)</h2>
+      <p class="sec-sub" data-i="rainyPageSub">Idées de sorties couvertes, musées, aquariums et découvertes autour de Ploumanac'h.</p>
       <div class="card"><ul class="ev-list" id="rainyPageList"></ul></div>
     </section>
 
+    <!-- SUB-PAGE: HISTOIRE & PHOTOS DU CASTEL -->
     <section class="view" id="view-sub-history">
       <div class="btn-row" style="margin-top:0;margin-bottom:12px">
-        <button type="button" class="btn ghost sm" data-go="decouvrir">← Retour Découvrir</button>
+        <button type="button" class="btn ghost sm" data-go="decouvrir" data-i="backToDiscover">← Retour Découvrir</button>
       </div>
-      <h2 class="sec-title">Histoire du Castel Beau Site</h2>
+      <h2 class="sec-title" data-i="historyTitle">Histoire du Castel Beau Site</h2>
       <div class="card">
         <p id="cbsHistoryPageText" style="margin:0 0 14px;color:var(--mute);font-size:15px"></p>
         <div class="photo-grid">
           <figure class="photo-tile">
             <svg viewBox="0 0 600 340" role="img" aria-label="Façade historique face à Saint-Guirec">
-              <rect width="600" height="340" fill="#0f3b4c"/>
+              <defs><linearGradient id="hSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f3b4c"/><stop offset="1" stop-color="#4f8fa3"/></linearGradient></defs>
+              <rect width="600" height="340" fill="url(#hSky)"/>
               <rect x="90" y="95" width="420" height="165" rx="8" fill="#fbf8f5"/>
               <path d="M70 102 L300 45 L530 102 Z" fill="#c4513b"/>
+              <rect x="130" y="125" width="52" height="72" rx="4" fill="#0f3b4c"/>
+              <rect x="215" y="125" width="52" height="72" rx="4" fill="#0f3b4c"/>
+              <rect x="333" y="125" width="52" height="72" rx="4" fill="#0f3b4c"/>
+              <rect x="418" y="125" width="52" height="72" rx="4" fill="#0f3b4c"/>
               <rect y="260" width="600" height="80" fill="#efd3c8"/>
             </svg>
             <figcaption>Façade Belle Époque face à la plage de Saint-Guirec</figcaption>
+          </figure>
+          <figure class="photo-tile">
+            <svg viewBox="0 0 600 340" role="img" aria-label="Rochers de granit rose et chapelle">
+              <defs><linearGradient id="rSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6c9b4"/><stop offset="1" stop-color="#0f3b4c"/></linearGradient></defs>
+              <rect width="600" height="340" fill="url(#rSky)"/>
+              <path d="M0 245 Q200 220 600 250 V340 H0Z" fill="#0f3b4c"/>
+              <path d="M40 280 C90 190 190 185 250 275 Z" fill="#c98a78"/>
+              <path d="M360 285 C430 175 540 170 600 265 V340 H360Z" fill="#b97b6b"/>
+            </svg>
+            <figcaption>Granit rose &amp; oratoire de Saint-Guirec à 100 m</figcaption>
           </figure>
         </div>
       </div>
     </section>
 
+    <!-- SUB-PAGE: ENGAGEMENT RSE & LABEL CLEF VERTE -->
     <section class="view" id="view-sub-rse">
       <div class="btn-row" style="margin-top:0;margin-bottom:12px">
-        <button type="button" class="btn ghost sm" data-go="decouvrir">← Retour Découvrir</button>
+        <button type="button" class="btn ghost sm" data-go="decouvrir" data-i="backToDiscover">← Retour Découvrir</button>
       </div>
-      <h2 class="sec-title">Engagement RSE &amp; Label Clef Verte</h2>
+      <h2 class="sec-title" data-i="rsePageTitle">Engagement RSE &amp; Label Clef Verte</h2>
       <div class="card">
         <div class="clef-badge">🌿 Label Clef Verte (Green Key) · H8 Collection · SLH</div>
         <p id="cbsRsePageText" style="margin:12px 0;color:var(--mute);font-size:15px"></p>
+        <ul class="ev-list">
+          <li class="ev-item"><span class="day-tag">Eau &amp; Énergie</span><span>Pilotage des consommations, équipements sobres et sensibilisation des voyageurs.</span></li>
+          <li class="ev-item"><span class="day-tag">Terroir</span><span>Approvisionnement local, circuits courts et pêche bretonne de saison.</span></li>
+          <li class="ev-item"><span class="day-tag">Déchets</span><span>Tri sélectif, réduction du plastique à usage unique et partenaires engagés (Betterfly, Marque Bretagne).</span></li>
+        </ul>
       </div>
     </section>
 
@@ -498,26 +691,37 @@ footer strong{font-family:Marcellus,serif;color:var(--ink);font-size:15px;displa
   </main>
 
   <nav class="bottom-nav" aria-label="Navigation">
-    <button class="nav-btn active" data-go="home"><span class="n-ico">⌂</span><span>Accueil</span></button>
-    <button class="nav-btn" data-go="services"><span class="n-ico">🛎</span><span>Services</span></button>
-    <button class="nav-btn" data-go="resto"><span class="n-ico">🍷</span><span>Table</span></button>
-    <button class="nav-btn" data-go="decouvrir"><span class="n-ico">🌊</span><span>Découvrir</span></button>
-    <button class="nav-btn" data-go="demande"><span class="n-ico">✉</span><span>Demande</span></button>
+    <button class="nav-btn active" data-go="home"><span class="n-ico">⌂</span><span data-i="navHome">Accueil</span></button>
+    <button class="nav-btn" data-go="services"><span class="n-ico">🛎</span><span data-i="navSrv">Services</span></button>
+    <button class="nav-btn" data-go="resto"><span class="n-ico">🍷</span><span data-i="navResto">Table</span></button>
+    <button class="nav-btn" data-go="decouvrir"><span class="n-ico">🌊</span><span data-i="navDisc">Découvrir</span></button>
+    <button class="nav-btn" data-go="demande"><span class="n-ico">✉</span><span data-i="navReq">Demande</span></button>
   </nav>
 </div>
 
+<!-- ROOM NUMBER MODAL AT STARTUP (INLINE HANDLERS FOR 100% RELIABILITY) -->
 <div id="roomModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="roomModalTitle">
   <div class="room-modal">
-    <h2 id="roomModalTitle">Votre numéro de chambre</h2>
-    <p>Indiquez votre chambre (101–111, 201–211 ou 301–311) pour pré-remplir vos demandes.</p>
+    <div class="modal-lang-row">
+      <span class="modal-lang-lbl" data-i="modalLangLbl">Langue</span>
+      <div class="modal-lang-pill" role="group" aria-label="Modal language">
+        <button type="button" data-lang="fr" aria-pressed="true">FR</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        <button type="button" data-lang="it" aria-pressed="false">IT</button>
+        <button type="button" data-lang="es" aria-pressed="false">ES</button>
+        <button type="button" data-lang="de" aria-pressed="false">DE</button>
+      </div>
+    </div>
+    <h2 id="roomModalTitle" data-i="modalRoomTitle">Votre numéro de chambre</h2>
+    <p data-i="modalRoomDesc">Indiquez votre chambre (101–111, 201–211 ou 301–311) pour pré-remplir vos demandes et faciliter le service.</p>
     <label>
-      <span>Chambre</span>
+      <span data-i="fRoom">Chambre</span>
       <input id="modalRoomInput" type="text" inputmode="numeric" maxlength="3" placeholder="ex. 110" autocomplete="off" onkeydown="if(event.key==='Enter'){event.preventDefault();cbsConfirmRoom();}">
     </label>
-    <div id="roomErrorMsg" style="display:none;color:#b91c1c;font-size:13px;margin-top:6px;font-weight:500">Chambres disponibles : 101 à 111, 201 à 211 ou 301 à 311.</div>
+    <div id="roomErrorMsg" data-i="roomErrorMsg" style="display:none;color:#b91c1c;font-size:13px;margin-top:6px;font-weight:500">Chambres disponibles : 101 à 111, 201 à 211 ou 301 à 311.</div>
     <div class="modal-actions">
-      <button type="button" class="btn coral" onclick="cbsConfirmRoom()">Valider ma chambre</button>
-      <button type="button" class="modal-skip" onclick="cbsSkipRoom()">Continuer sans numéro pour l'instant</button>
+      <button type="button" class="btn coral" id="confirmRoomBtn" onclick="cbsConfirmRoom()" data-i="modalConfirmBtn">Valider ma chambre</button>
+      <button type="button" class="modal-skip" id="skipRoomBtn" onclick="cbsSkipRoom()" data-i="modalSkipBtn">Continuer sans numéro pour l'instant</button>
     </div>
   </div>
 </div>
@@ -530,52 +734,461 @@ var CBS_VALID_ROOMS = {
   201:1,202:1,203:1,204:1,205:1,206:1,207:1,208:1,209:1,210:1,211:1,
   301:1,302:1,303:1,304:1,305:1,306:1,307:1,308:1,309:1,310:1,311:1
 };
+
 function cbsIsValidRoom(val) {
   var v = String(val || '').replace(/[^0-9]/g, '').slice(0, 3);
   return Boolean(CBS_VALID_ROOMS[v]);
 }
+
 function cbsApplyRoomValue(raw) {
   var cleaned = String(raw || '').replace(/[^0-9]/g, '').slice(0, 3);
   var fRoomEl = document.getElementById('fRoom');
   var modalInp = document.getElementById('modalRoomInput');
   var badgeEl = document.getElementById('roomBadgeDisplay');
   var openBtn = document.getElementById('openRoomModalBtn');
+
   if (fRoomEl) fRoomEl.value = cleaned;
   if (modalInp) modalInp.value = cleaned;
+
   if (cleaned) {
-    if (badgeEl) badgeEl.textContent = cleaned;
+    if (badgeEl) {
+      badgeEl.textContent = cleaned;
+      badgeEl.removeAttribute('data-i');
+    }
     if (openBtn) openBtn.classList.remove('missing');
   } else {
-    if (badgeEl) badgeEl.textContent = 'À remplir';
+    if (badgeEl) {
+      badgeEl.setAttribute('data-i', 'roomToFill');
+      badgeEl.textContent = (window.I18N && window.lang && window.I18N[window.lang] && window.I18N[window.lang].roomToFill) || 'À remplir';
+    }
     if (openBtn) openBtn.classList.add('missing');
   }
 }
+
 function cbsOpenRoomModal() {
-  var b = document.getElementById('roomModalBackdrop');
-  if (b) b.style.display = 'flex';
+  var backdrop = document.getElementById('roomModalBackdrop');
+  var modalInp = document.getElementById('modalRoomInput');
+  var errEl = document.getElementById('roomErrorMsg');
+  var fRoomEl = document.getElementById('fRoom');
+  if (errEl) errEl.style.display = 'none';
+  if (modalInp) modalInp.value = fRoomEl ? fRoomEl.value : '';
+  if (backdrop) backdrop.style.display = 'flex';
+  if (modalInp) setTimeout(function() { try { modalInp.focus(); } catch(e) {} }, 30);
 }
+
 function cbsCloseRoomModal() {
-  var b = document.getElementById('roomModalBackdrop');
-  if (b) b.style.display = 'none';
+  var backdrop = document.getElementById('roomModalBackdrop');
+  var errEl = document.getElementById('roomErrorMsg');
+  if (errEl) errEl.style.display = 'none';
+  if (backdrop) backdrop.style.display = 'none';
 }
+
 function cbsConfirmRoom() {
-  var inp = document.getElementById('modalRoomInput');
-  var err = document.getElementById('roomErrorMsg');
-  var val = String(inp ? inp.value : '').replace(/[^0-9]/g, '').slice(0, 3);
-  if (!val) { cbsApplyRoomValue(''); cbsCloseRoomModal(); return; }
-  if (!cbsIsValidRoom(val)) { if (err) err.style.display = 'block'; return; }
-  if (err) err.style.display = 'none';
+  var modalInp = document.getElementById('modalRoomInput');
+  var errEl = document.getElementById('roomErrorMsg');
+  var val = String(modalInp ? modalInp.value : '').replace(/[^0-9]/g, '').slice(0, 3);
+  if (!val) {
+    cbsApplyRoomValue('');
+    cbsCloseRoomModal();
+    return;
+  }
+  if (!cbsIsValidRoom(val)) {
+    if (errEl) errEl.style.display = 'block';
+    if (modalInp) try { modalInp.focus(); } catch(e) {}
+    return;
+  }
   cbsApplyRoomValue(val);
   cbsCloseRoomModal();
 }
-function cbsSkipRoom() { cbsApplyRoomValue(''); cbsCloseRoomModal(); }
+
+function cbsSkipRoom() {
+  cbsApplyRoomValue('');
+  cbsCloseRoomModal();
+}
+
+function cbsSyncFromFormRoom(val) {
+  var cleaned = String(val || '').replace(/[^0-9]/g, '').slice(0, 3);
+  var fRoomEl = document.getElementById('fRoom');
+  if (fRoomEl && fRoomEl.value !== cleaned) fRoomEl.value = cleaned;
+  if (!cleaned || cbsIsValidRoom(cleaned)) {
+    cbsApplyRoomValue(cleaned);
+  }
+}
+
+const DISPATCH_CONFIG = {
+  webhookUrl: "https://script.google.com/macros/s/AKfycbzNYANDsauwzOOx4q9Wy5-x5hyYoZyRXPr6aZIwSfSsd3fQwgoa1GM72aM-016AQtrB/exec",
+  hotelEmail: "infos@castelbeausite.com"
+};
+
+const I18N = {
+  fr: {
+    welcome:"Bienvenue", subtitle:"Tout l'hôtel sur votre téléphone, face à la plage de Saint-Guirec.", roomLbl:"Chambre", modalLangLbl:"Langue",
+    roomToFill:"À remplir", modalRoomTitle:"Votre numéro de chambre",
+    modalRoomDesc:"Indiquez votre chambre (101–111, 201–211 ou 301–311) pour pré-remplir vos demandes et faciliter le service.",
+    modalConfirmBtn:"Valider ma chambre", modalSkipBtn:"Continuer sans numéro pour l'instant",
+    roomErrorMsg:"Chambres disponibles : 101 à 111, 201 à 211 ou 301 à 311.",
+    qTable:"Réserver une table", qServices:"Services de l'hôtel", qServicesSub:"Réception, linge, parking",
+    qResto:"Restaurant & Bar", qRestoSub:"Horaires, goûter, planches", qDiscover:"Découvrir", qDiscoverSub:"Marées, marchés, balades",
+    essentialsTitle:"L'essentiel en un coup d'œil", checkInOutLbl:"Arrivée / Départ", lateCoSub:"Départ tardif sur demande",
+    free:"Gratuit", wifiNoPwd:"Aucun mot de passe", receptionLbl:"Réception",
+    nightAccessTitle:"Accès après minuit", nightAccessDesc:"Les portes principales ferment à 00h00. Utilisez le code de la porte côté parking :",
+    doorParkingLbl:"Porte côté parking", copyBtn:"Copier", copied:"Copié !",
+    callRecTitle:"Contacter la réception",
+    callRecDesc:"Appeler ou composer le 9 à partir du téléphone à disposition dans votre chambre",
+    callBtn:"Appeler",
+    srvTitle:"Services de l'hôtel", srvSub:"Chambres face à la Côte de Granit Rose · Réception 24h/24, 7j/7.",
+    srvReception:"Horaires & contact de la réception", srvReceptionText:"Ouverte 24h/24 et 7j/7.", srvDoors:"Les portes principales ferment à 00h00.",
+    askBtn:"Faire une demande", srvRoomService:"Room service", srvRoomServiceText:"Disponible aux horaires du restaurant et du bar. Contactez la réception pour commander.",
+    srvLuggage:"Consigne des bagages", srvLuggageText:"Gratuite à la réception avant votre arrivée (16h) et après votre départ (11h).",
+    srvWakeup:"Service de réveil", srvWakeupText:"Programmez votre réveil auprès de la réception ou via le formulaire.",
+    srvLaundry:"Blanchisserie", srvLaundryText:"Service disponible, dans votre placard se trouve un sac dédié et une feuille à remplir avec les effets à nettoyer. Sac à remettre en réception avant 10h00 pour être délivré le lendemain.",
+    srvPillows:"Oreillers & couvertures supplémentaires", srvPillowsText:"Disponibles sur simple demande pour un confort optimal.",
+    srvParking:"Informations sur le parking", srvParkingText:"Parking privé sur réservation : 10 € / nuit (15 € d'avril à octobre).",
+    srvPets:"Politique concernant les animaux", srvPetsText:"Les animaux de compagnie sont les bienvenus : supplément 25 €.",
+    srvCheckout:"Check-out : horaires & départ tardif", srvCheckoutText:"Départ avant 11h00. Départ tardif 50 € selon disponibilités.",
+    restoSub:"La Table de mon Père & Castel Bar, face à l'océan.", hoursTitle:"Horaires d'ouverture",
+    hBreakfast:"Petit-déjeuner (buffet)", hBistro:"Restaurant bistronomique", hSnack:"Planches (fromages, charcuteries, huîtres)",
+    hGouter:"Goûter du chef pâtissier", hGastro:"Restaurant gastronomique",
+    snackNote:"Planches disponibles sans réservation. Petit-déjeuner : 27 € (15 € < 13 ans).",
+    menuDinner:"Carte du dîner", menuDinnerText:"Cuisine bretonne terre & mer par le chef Nicolas Le Luyer pour le dîner.", openPdfDinner:"Consulter la carte du dîner (PDF)",
+    menuLunch:"Carte du déjeuner", menuLunchText:"Propositions du midi face à l'océan à La Table de mon Père.", openPdfLunch:"Consulter la carte du déjeuner (PDF)",
+    menuBar:"Carte du bar", menuBarText:"Cocktails, vins, champagnes, bières bretonnes et boissons chaudes face à la mer.", openPdfBar:"Consulter la carte du bar (PDF)",
+    optTable:"Table – La Table de mon Père (réservation en ligne)", optGouter:"Goûter au Castel Bar",
+    optMenage:"Serviettes, oreiller, couverture", optReveil:"Service de réveil",
+    optTaxi:"Taxi (sous réserve de disponibilité)", optSept:"Excursion aux Sept-Îles (sous réserve de disponibilité)", optAutre:"Autre demande",
+    gouterInfoTitle:"Goûter au Castel Bar", gouterInfoDesc:"Disponible au bar de 15h00 à 17h30 sans réservation (aucune requête à envoyer).",
+    tableRedirectDesc:"La réservation de table s'effectue directement via le lien de réservation en ligne de La Table de mon Père.",
+    menuSnack:"Carte du snacking & goûter", menuSnackText:"Planches 11h00 – 21h00 (sans réservation). Goûter 15h00 – 17h30.",
+    chefSuggestions:"Suggestions du chef", chefSuggestionsText:"Selon la pêche du jour et la saison.",
+    discTitle:"Découvrir Ploumanac'h", marketsTitle:"Marchés aux alentours", tidesTitle:"Marées à Ploumanac'h",
+    thDay:"Jour", thHigh:"Pleine mer", thLow:"Basse mer", eventsTitle:"Animations de la semaine", walksTitle:"À découvrir à pied",
+    reqTitle:"Une demande ?", reqSub:"Envoyée directement à la réception (sur l'app et par e-mail) sans ouvrir votre messagerie.",
+    fType:"Votre demande", fRoom:"Chambre", fGuests:"Personnes", fDate:"Jour", fTime:"Heure", fMsg:"Précisions",
+    fSubmit:"Envoyer ma demande", sending:"Envoi en cours…",
+    recapSentTitle:"Demande transmise à la réception :", sentToast:"Demande envoyée !",
+    errNoEndpoint:"L'adresse d'envoi automatique (webhookUrl) n'est pas encore configurée dans le fichier.",
+    errSend:"L'envoi automatique a rencontré un problème. Veuillez réessayer ou appeler la réception (+33 2 96 91 40 87).",
+    navHome:"Accueil", navSrv:"Services", navResto:"Table", navDisc:"Découvrir", navReq:"Demande"
+  },
+  en: {
+    welcome:"Welcome", subtitle:"The whole hotel on your phone, facing Saint-Guirec beach.", roomLbl:"Room", modalLangLbl:"Language",
+    roomToFill:"To fill", modalRoomTitle:"Your room number",
+    modalRoomDesc:"Enter your room (101–111, 201–211 or 301–311) to pre-fill requests.",
+    modalConfirmBtn:"Confirm room", modalSkipBtn:"Continue without room number for now",
+    roomErrorMsg:"Available rooms: 101 to 111, 201 to 211, or 301 to 311.",
+    qTable:"Book a table", qServices:"Hotel services", qServicesSub:"Reception, laundry, parking",
+    qResto:"Restaurant & Bar", qRestoSub:"Hours, tea time, boards", qDiscover:"Explore", qDiscoverSub:"Tides, markets, walks",
+    essentialsTitle:"At a glance", checkInOutLbl:"Check-in / Check-out", lateCoSub:"Late check-out on request",
+    free:"Free", wifiNoPwd:"No password required", receptionLbl:"Reception",
+    nightAccessTitle:"Access after midnight", nightAccessDesc:"Main doors close at 12:00 AM. Use the parking-side door code:",
+    doorParkingLbl:"Parking-side door", copyBtn:"Copy", copied:"Copied!",
+    callRecTitle:"Contact reception",
+    callRecDesc:"Call or dial 9 from the in-room telephone",
+    callBtn:"Call",
+    srvTitle:"Hotel services", srvSub:"Rooms facing the Pink Granite Coast · Reception 24/7.",
+    srvReception:"Reception hours & contact", srvReceptionText:"Open 24/7.", srvDoors:"Main doors close at midnight.",
+    askBtn:"Make a request", srvRoomService:"Room service", srvRoomServiceText:"Available during restaurant and bar hours. Contact reception to order.",
+    srvLuggage:"Luggage storage", srvLuggageText:"Free at reception before check-in (4pm) and after check-out (11am).",
+    srvWakeup:"Wake-up service", srvWakeupText:"Schedule your wake-up call at reception or via the form.",
+    srvLaundry:"Laundry service", srvLaundryText:"Available on request at reception.",
+    srvPillows:"Extra pillows & blankets", srvPillowsText:"Available on request for extra comfort.",
+    srvParking:"Parking information", srvParkingText:"Private parking by reservation: €10 / night (€15 April to October).",
+    srvPets:"Pet policy", srvPetsText:"Pets are welcome for an extra charge.",
+    srvCheckout:"Check-out & late departure", srvCheckoutText:"Check-out before 11:00 AM. Late check-out subject to availability.",
+    restoSub:"La Table de mon Père & Castel Bar, facing the ocean.", hoursTitle:"Opening hours",
+    hBreakfast:"Breakfast (buffet)", hBistro:"Bistronomic restaurant", hSnack:"Boards (cheese, charcuterie, oysters)",
+    hGouter:"Afternoon tea", hGastro:"Gourmet restaurant",
+    snackNote:"Boards available without reservation. Breakfast: €27 (€15 under 13).",
+    menuResto:"Restaurant menu", menuRestoText:"Breton sea & land cuisine by Chef Nicolas Le Luyer. Full menu on site.",
+    menuBar:"Bar menu", menuBarText:"Cocktails, wines, champagnes, Breton beers & hot drinks facing the sea.",
+    menuSnack:"Snacking & tea time", menuSnackText:"Boards 11:00 AM – 9:00 PM (no booking). Afternoon tea 3:00 PM – 5:30 PM.",
+    chefSuggestions:"Chef's suggestions", chefSuggestionsText:"Depending on the daily catch and season.",
+    discTitle:"Explore Ploumanac'h", marketsTitle:"Nearby markets", tidesTitle:"Tides at Ploumanac'h",
+    thDay:"Day", thHigh:"High tide", thLow:"Low tide", eventsTitle:"This week's events", walksTitle:"Explore on foot",
+    reqTitle:"Any request?", reqSub:"Sent directly to reception (app & email) without opening your mail app.",
+    fType:"Your request", fRoom:"Room", fGuests:"Guests", fDate:"Date", fTime:"Time", fMsg:"Details",
+    fSubmit:"Send my request", sending:"Sending…",
+    recapSentTitle:"Request sent to reception:", sentToast:"Request sent!",
+    errNoEndpoint:"Automatic dispatch endpoint (webhookUrl) is not configured yet.",
+    errSend:"Automatic sending failed. Please try again or call reception (+33 2 96 91 40 87).",
+    navHome:"Home", navSrv:"Services", navResto:"Dining", navDisc:"Explore", navReq:"Request"
+  },
+  it: {
+    welcome:"Benvenuti", subtitle:"Tutto l'hotel sul tuo telefono, davanti alla spiaggia di Saint-Guirec.", roomLbl:"Camera", modalLangLbl:"Lingua",
+    roomToFill:"Da compilare", modalRoomTitle:"Il tuo numero di camera",
+    modalRoomDesc:"Indica la tua camera (101–111, 201–211 o 301–311) per precompilare le richieste.",
+    modalConfirmBtn:"Conferma camera", modalSkipBtn:"Continua senza numero per ora",
+    roomErrorMsg:"Camere disponibili: da 101 a 111, da 201 a 211 o da 301 a 311.",
+    qTable:"Prenota un tavolo", qServices:"Servizi dell'hotel", qServicesSub:"Reception, lavanderia, parcheggio",
+    qResto:"Ristorante & Bar", qRestoSub:"Orari, merenda, taglieri", qDiscover:"Scoprire", qDiscoverSub:"Maree, mercati, passeggiate",
+    essentialsTitle:"In breve", checkInOutLbl:"Arrivo / Partenza", lateCoSub:"Late check-out su richiesta",
+    free:"Gratuito", wifiNoPwd:"Nessuna password", receptionLbl:"Reception",
+    nightAccessTitle:"Accesso dopo mezzanotte", nightAccessDesc:"Le porte principali chiudono alle 00:00. Usa il codice della porta lato parcheggio:",
+    doorParkingLbl:"Porta lato parcheggio", copyBtn:"Copia", copied:"Copiato!",
+    callRecTitle:"Contatta la reception",
+    callRecDesc:"Chiamare o comporre il 9 dal telefono disponibile in camera",
+    callBtn:"Chiama",
+    srvTitle:"Servizi dell'hotel", srvSub:"Camere sulla Costa di Granito Rosa · Reception 24/7.",
+    srvReception:"Orari e contatti reception", srvReceptionText:"Aperta 24 ore su 24, 7 giorni su 7.", srvDoors:"Porte principali chiuse alle 00:00.",
+    askBtn:"Fai una richiesta", srvRoomService:"Servizio in camera", srvRoomServiceText:"Disponibile negli orari di ristorante e bar.",
+    srvLuggage:"Deposito bagagli", srvLuggageText:"Gratuito prima del check-in (16:00) e dopo il check-out (11:00).",
+    srvWakeup:"Servizio sveglia", srvWakeupText:"Richiedi la sveglia in reception o tramite il modulo.",
+    srvLaundry:"Lavanderia", srvLaundryText:"Servizio disponibile su richiesta alla reception.",
+    srvPillows:"Cuscini e coperte extra", srvPillowsText:"Disponibili su richiesta.",
+    srvParking:"Parcheggio", srvParkingText:"Parcheggio privato su prenotazione: 10 € / notte (15 € da aprile a ottobre).",
+    srvPets:"Animali domestici", srvPetsText:"Animali benvenuti con supplemento.",
+    srvCheckout:"Check-out e partenza posticipata", srvCheckoutText:"Check-out entro le 11:00. Late check-out secondo disponibilità.",
+    restoSub:"La Table de mon Père & Castel Bar, vista oceano.", hoursTitle:"Orari di apertura",
+    hBreakfast:"Colazione (buffet)", hBistro:"Ristorante bistronomico", hSnack:"Taglieri (formaggi, salumi, ostriche)",
+    hGouter:"Merenda dello chef pasticcere", hGastro:"Ristorante gastronomico",
+    snackNote:"Taglieri senza prenotazione. Colazione: 27 € (15 € < 13 anni).",
+    menuResto:"Menu del ristorante", menuRestoText:"Cucina bretone di mare e di terra dello chef Nicolas Le Luyer.",
+    menuBar:"Menu del bar", menuBarText:"Cocktail, vini, champagne e birre bretoni vista mare.",
+    menuSnack:"Snacking & merenda", menuSnackText:"Taglieri 11:00 – 21:00 (senza prenotazione). Merenda 15:00 – 17:30.",
+    chefSuggestions:"Proposte dello chef", chefSuggestionsText:"In base al pescato del giorno e alla stagione.",
+    discTitle:"Scoprire Ploumanac'h", marketsTitle:"Mercati nei dintorni", tidesTitle:"Maree a Ploumanac'h",
+    thDay:"Giorno", thHigh:"Alta marea", thLow:"Bassa marea", eventsTitle:"Eventi della settimana", walksTitle:"Da scoprire a piedi",
+    reqTitle:"Hai una richiesta?", reqSub:"Inviata direttamente alla reception (app ed email) senza aprire la posta.",
+    fType:"La tua richiesta", fRoom:"Camera", fGuests:"Persone", fDate:"Data", fTime:"Ora", fMsg:"Dettagli",
+    fSubmit:"Invia richiesta", sending:"Invio in corso…",
+    recapSentTitle:"Richiesta inviata alla reception:", sentToast:"Richiesta inviata!",
+    errNoEndpoint:"L'indirizzo di invio automatico (webhookUrl) non è ancora configurato.",
+    errSend:"Invio automatico non riuscito. Riprova o chiama la reception (+33 2 96 91 40 87).",
+    navHome:"Home", navSrv:"Servizi", navResto:"Tavola", navDisc:"Scopri", navReq:"Richiesta"
+  },
+  es: {
+    welcome:"Bienvenidos", subtitle:"Todo el hotel en tu teléfono, frente a la playa de Saint-Guirec.", roomLbl:"Habitación", modalLangLbl:"Idioma",
+    roomToFill:"Por rellenar", modalRoomTitle:"Tu número de habitación",
+    modalRoomDesc:"Indica tu habitación (101–111, 201–211 o 301–311) para autocompletar peticiones.",
+    modalConfirmBtn:"Confirmar habitación", modalSkipBtn:"Continua sin número por ahora",
+    roomErrorMsg:"Habitaciones disponibles: 101 a 111, 201 a 211 o 301 a 311.",
+    qTable:"Reservar mesa", qServices:"Servicios del hotel", qServicesSub:"Recepción, lavandería, parking",
+    qResto:"Restaurante & Bar", qRestoSub:"Horarios, merienda, tablas", qDiscover:"Descubrir", qDiscoverSub:"Mareas, mercados, paseos",
+    essentialsTitle:"Lo esencial", checkInOutLbl:"Entrada / Salida", lateCoSub:"Salida tardía bajo petición",
+    free:"Gratis", wifiNoPwd:"Sin contraseña", receptionLbl:"Recepción",
+    nightAccessTitle:"Acceso tras medianoche", nightAccessDesc:"Las puertas principales cierran a las 00:00. Usa el código de la puerta del parking:",
+    doorParkingLbl:"Puerta lado parking", copyBtn:"Copiar", copied:"¡Copiado!",
+    callRecTitle:"Contactar con recepción",
+    callRecDesc:"Llamar o marcar el 9 desde el teléfono disponible en su habitación",
+    callBtn:"Llamar",
+    srvTitle:"Servicios del hotel", srvSub:"Habitaciones frente a la Costa de Granito Rosa · Recepción 24/7.",
+    srvReception:"Horarios y contacto recepción", srvReceptionText:"Abierta 24h/24, 7d/7.", srvDoors:"Puertas principales cerradas a las 00:00.",
+    askBtn:"Hacer una petición", srvRoomService:"Servicio de habitaciones", srvRoomServiceText:"Disponible en horario de restaurante y bar.",
+    srvLuggage:"Consigna de equipaje", srvLuggageText:"Gratuita antes del check-in (16:00) y tras el check-out (11:00).",
+    srvWakeup:"Servicio de despertador", srvWakeupText:"Solicítalo en recepción o mediante el formulario.",
+    srvLaundry:"Lavandería", srvLaundryText:"Servicio disponible bajo petición en recepción.",
+    srvPillows:"Almohadas y mantas extra", srvPillowsText:"Disponibles bajo petición.",
+    srvParking:"Información del parking", srvParkingText:"Parking privado con reserva: 10 € / noche (15 € de abril a octubre).",
+    srvPets:"Política de mascotas", srvPetsText:"Se admiten mascotas con suplemento.",
+    srvCheckout:"Check-out y salida tardía", srvCheckoutText:"Salida antes de las 11:00. Salida tardía según disponibilidad.",
+    restoSub:"La Table de mon Père & Castel Bar, frente al océano.", hoursTitle:"Horarios de apertura",
+    hBreakfast:"Desayuno (bufé)", hBistro:"Restaurante bistronómico", hSnack:"Tablas (quesos, embutidos, ostras)",
+    hGouter:"Merienda del chef pastelero", hGastro:"Restaurante gastronómico",
+    snackNote:"Tablas sin reserva. Desayuno: 27 € (15 € < 13 años).",
+    menuResto:"Carta del restaurante", menuRestoText:"Cocina bretona de mar y tierra por el chef Nicolas Le Luyer.",
+    menuBar:"Carta del bar", menuBarText:"Cócteles, vinos, champán y cervezas bretonas frente al mar.",
+    menuSnack:"Snacking y merienda", menuSnackText:"Tablas 11:00 – 21:00 (sin reserva). Merienda 15:00 – 17:30.",
+    chefSuggestions:"Sugerencias del chef", chefSuggestionsText:"Según la pesca del día y la temporada.",
+    discTitle:"Descubrir Ploumanac'h", marketsTitle:"Mercados cercanos", tidesTitle:"Mareas en Ploumanac'h",
+    thDay:"Día", thHigh:"Pleamar", thLow:"Bajamar", eventsTitle:"Eventos de la semana", walksTitle:"Para descubrir a pie",
+    reqTitle:"¿Alguna petición?", reqSub:"Enviada directamente a recepción (app y correo) sin abrir tu aplicación de correo.",
+    fType:"Tu petición", fRoom:"Habitación", fGuests:"Personas", fDate:"Fecha", fTime:"Hora", fMsg:"Detalles",
+    fSubmit:"Enviar mi petición", sending:"Enviando…",
+    recapSentTitle:"Petición enviada a recepción:", sentToast:"¡Petición enviada!",
+    errNoEndpoint:"La dirección de envío automático (webhookUrl) aún no está configurada.",
+    errSend:"Error en el envío automático. Inténtalo de nuevo o llama a recepción (+33 2 96 91 40 87).",
+    navHome:"Inicio", navSrv:"Servicios", navResto:"Mesa", navDisc:"Descubrir", navReq:"Petición"
+  },
+  de: {
+    welcome:"Willkommen", subtitle:"Das ganze Hotel auf Ihrem Handy, direkt am Strand von Saint-Guirec.", roomLbl:"Zimmer", modalLangLbl:"Sprache",
+    roomToFill:"Ausfüllen", modalRoomTitle:"Ihre Zimmernummer",
+    modalRoomDesc:"Geben Sie Ihr Zimmer (101–111, 201–211 oder 301–311) ein, um Anfragen vorzufüllen.",
+    modalConfirmBtn:"Zimmer bestätigen", modalSkipBtn:"Vorerst ohne Zimmernummer fortfahren",
+    roomErrorMsg:"Verfügbare Zimmer: 101 bis 111, 201 bis 211 oder 301 bis 311.",
+    qTable:"Tisch reservieren", qServices:"Hotelservice", qServicesSub:"Rezeption, Wäscherei, Parkplatz",
+    qResto:"Restaurant & Bar", qRestoSub:"Zeiten, Nachmittagstee, Platten", qDiscover:"Entdecken", qDiscoverSub:"Gezeiten, Märkte, Wege",
+    essentialsTitle:"Auf einen Blick", checkInOutLbl:"Check-in / Check-out", lateCoSub:"Später Check-out auf Anfrage",
+    free:"Kostenlos", wifiNoPwd:"Kein Passwort nötig", receptionLbl:"Rezeption",
+    nightAccessTitle:"Zugang nach Mitternacht", nightAccessDesc:"Die Haupttüren schließen um 00:00 Uhr. Code der parkplatzseitigen Tür:",
+    doorParkingLbl:"Tür Parkplatzseite", copyBtn:"Kopieren", copied:"Kopiert!",
+    callRecTitle:"Rezeption kontaktieren",
+    callRecDesc:"Anrufen oder die 9 über das Telefon in Ihrem Zimmer wählen",
+    callBtn:"Anrufen",
+    srvTitle:"Hotelservice", srvSub:"Zimmer an der Rosa Granitküste · Rezeption 24/7.",
+    srvReception:"Rezeption & Kontakt", srvReceptionText:"Rund um die Uhr geöffnet.", srvDoors:"Haupttüren schließen um 00:00 Uhr.",
+    askBtn:"Anfrage senden", srvRoomService:"Zimmerservice", srvRoomServiceText:"Zu den Öffnungszeiten von Restaurant und Bar verfügbar.",
+    srvLuggage:"Gepäckaufbewahrung", srvLuggageText:"Kostenlos vor dem Check-in (16 Uhr) und nach dem Check-out (11 Uhr).",
+    srvWakeup:"Weckdienst", srvWakeupText:"An der Rezeption oder über das Formular bestellbar.",
+    srvLaundry:"Wäscherei", srvLaundryText:"Auf Anfrage an der Rezeption verfügbar.",
+    srvPillows:"Zusätzliche Kissen & Decken", srvPillowsText:"Auf Anfrage für zusätzlichen Komfort erhältlich.",
+    srvParking:"Parkplatzinformationen", srvParkingText:"Privatparkplatz auf Reservierung: 10 € / Nacht (15 € April–Oktober).",
+    srvPets:"Haustiere", srvPetsText:"Haustiere sind gegen Aufpreis willkommen.",
+    srvCheckout:"Check-out & später Check-out", srvCheckoutText:"Check-out bis 11:00 Uhr. Später Check-out nach Verfügbarkeit.",
+    restoSub:"La Table de mon Père & Castel Bar mit Meerblick.", hoursTitle:"Öffnungszeiten",
+    hBreakfast:"Frühstück (Buffet)", hBistro:"Bistronomisches Restaurant", hSnack:"Platten (Käse, Wurstwaren, Austern)",
+    hGouter:"Nachmittagstee / Gebäck", hGastro:"Gourmetrestaurant",
+    snackNote:"Platten ohne Reservierung. Frühstück: 27 € (15 € < 13 Jahre).",
+    menuResto:"Speisekarte Restaurant", menuRestoText:"Bretonische Meer- & Landküche von Küchenchef Nicolas Le Luyer.",
+    menuBar:"Barkarte", menuBarText:"Cocktails, Weine, Champagner und bretonisches Bier mit Meerblick.",
+    menuSnack:"Snacking & Nachmittagstee", menuSnackText:"Platten 11:00 – 21:00 Uhr (ohne Reservierung). Tee 15:00 – 17:30 Uhr.",
+    chefSuggestions:"Empfehlungen des Küchenchefs", chefSuggestionsText:"Je nach Tagesfang und Saison.",
+    discTitle:"Ploumanac'h entdecken", marketsTitle:"Märkte in der Umgebung", tidesTitle:"Gezeiten in Ploumanac'h",
+    thDay:"Tag", thHigh:"Hochwasser", thLow:"Niedrigwasser", eventsTitle:"Veranstaltungen der Woche", walksTitle:"Zu Fuß entdecken",
+    reqTitle:"Ein Wunsch?", reqSub:"Direkt an die Rezeption (App & E-Mail) ohne E-Mail-Programm gesendet.",
+    fType:"Ihr Wunsch", fRoom:"Zimmer", fGuests:"Personen", fDate:"Datum", fTime:"Uhrzeit", fMsg:"Hinweise",
+    fSubmit:"Anfrage absenden", sending:"Wird gesendet…",
+    recapSentTitle:"Anfrage an die Rezeption gesendet:", sentToast:"Anfrage gesendet!",
+    errNoEndpoint:"Die automatische Sende-Adresse (webhookUrl) ist noch nicht eingerichtet.",
+    errSend:"Automatisches Senden fehlgeschlagen. Bitte erneut versuchen oder die Rezeption anrufen (+33 2 96 91 40 87).",
+    navHome:"Start", navSrv:"Service", navResto:"Essen", navDisc:"Entdecken", navReq:"Anfrage"
+  }
+};
+
+const MARKETS = [
+  ["Lundi / Mon", "Trégastel – Place Sainte-Anne"],
+  ["Mardi / Tue", "Trébeurden & Paimpol"],
+  ["Mercredi / Wed", "Perros-Guirec – La Rade"],
+  ["Jeudi / Thu", "Lannion"],
+  ["Vendredi / Fri", "Perros-Guirec – Place des Halles"],
+  ["Samedi / Sat", "Guingamp"],
+  ["Dimanche / Sun", "Perros-Guirec – La Clarté"]
+];
+
+const TIDES = [
+  ["Lun 21","03h25 · 15h55","09h45 · 22h13",66],
+  ["Mar 22","04h25 · 16h54","10h44 · 23h10",77],
+  ["Mer 23","05h19 · 17h50","11h40",87],
+  ["Jeu 24","06h12 · 18h44","00h04 · 12h33",95],
+  ["Ven 25","07h03 · 19h36","00h56 · 13h25",99],
+  ["Sam 26","07h53 · 20h26","01h47 · 14h16",99],
+  ["Dim 27","08h40 · 21h09","02h39 · 15h09",96]
+];
+
+const EVENTS = [
+  ["Lun 21","Noël en folie au centre-ville","Concerts 11h, 15h, 16h · poneys, maquillage"],
+  ["Mar 22","Locomotive de Noël","15h, 16h, 17h · Session irlandaise au Café Breton"],
+  ["Mer 23","Parade lumineuse","17h et 18h · Atelier aquarelle enfants"],
+  ["Jeu 24","Parade des enfants","15h – 16h30 · Père Noël à son chalet"],
+  ["Ven 25","Déjeuner de Noël","La Table de mon Père (sur réservation)"],
+  ["Sam 26","Grande finale : Parade Bekajams","17h30 · Centre-ville de Perros-Guirec"],
+  ["Dim 27","Grandes marées (coef. 96)","Basse mer 15h09 · balade sur l'estran"]
+];
+
+const WALKS = [
+  ["100 m","Plage de Saint-Guirec","Devant l'hôtel, avec l'oratoire de saint Guirec."],
+  ["900 m","Phare de Ploumanac'h","Par le sentier des douaniers, rochers de granit rose."],
+  ["GR34","Côte de Granit Rose","Le sentier des douaniers longe la côte jusqu'à Perros."],
+  ["Mer","Archipel des Sept-Îles","Réserve d'oiseaux marins en bateau depuis Perros."]
+];
+
+let lang = 'fr'; window.lang = lang; window.I18N = I18N;
+try { lang = localStorage.getItem('cbs-lang') || 'fr'; } catch(e){}
+if (!I18N[lang]) lang = 'fr';
+
+function applyLang(l) {
+  lang = l;
+  window.lang = l;
+  window.I18N = I18N;
+  document.documentElement.lang = l;
+  document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === l));
+  document.querySelectorAll('[data-i]').forEach(el => {
+    const k = el.dataset.i;
+    if (I18N[l] && I18N[l][k]) el.textContent = I18N[l][k];
+  });
+  var fRoomEl = document.getElementById('fRoom');
+  if (!fRoomEl || !fRoomEl.value) {
+    cbsApplyRoomValue('');
+  }
+  try { localStorage.setItem('cbs-lang', l); } catch(e){}
+}
+
+document.querySelectorAll('[data-lang]').forEach(b => b.onclick = () => applyLang(b.dataset.lang));
+applyLang(lang);
+
+document.getElementById('marketsList').innerHTML = MARKETS.map(m => `<li class="market-item"><span class="day-tag">${m[0]}</span><span><strong>${m[1]}</strong></span></li>`).join('');
+const LIVE_DATA_CONFIG = {
+  eventsUrl: "./animations.json",
+  tidesUrl: "./marees.json"
+};
+
+function renderEvents(list) {
+  if (!Array.isArray(list) || !list.length) return;
+  document.getElementById('eventsList').innerHTML = list.map(e => {
+    const day = Array.isArray(e) ? e[0] : (e.day || '');
+    const title = Array.isArray(e) ? e[1] : (e.title || '');
+    const detail = Array.isArray(e) ? e[2] : (e.detail || '');
+    return `<li class="ev-item"><span class="day-tag">${day}</span><span><strong>${title}</strong><br><small style="color:var(--mute)">${detail}</small></span></li>`;
+  }).join('');
+}
+
+function renderTides(rows) {
+  if (!Array.isArray(rows) || !rows.length) return;
+  document.getElementById('tidesBody').innerHTML = rows.map(t => {
+    const day = Array.isArray(t) ? t[0] : (t.day || '');
+    const high = Array.isArray(t) ? t[1] : (t.high || '');
+    const low = Array.isArray(t) ? t[2] : (t.low || '');
+    const coef = Number(Array.isArray(t) ? t[3] : (t.coef || 0));
+    return `<tr><td>${day}</td><td>${high}</td><td>${low}</td><td><span class="coef${coef>=90?' big':''}">${coef}</span></td></tr>`;
+  }).join('');
+}
+
+renderEvents(EVENTS);
+renderTides(TIDES);
+
+(async function loadWeeklyDiscoverData() {
+  if (LIVE_DATA_CONFIG.eventsUrl) {
+    try {
+      const resEv = await fetch(LIVE_DATA_CONFIG.eventsUrl, { cache: "no-store" });
+      if (resEv.ok) {
+        const dataEv = await resEv.json();
+        if (Array.isArray(dataEv.items)) renderEvents(dataEv.items);
+      }
+    } catch (e) {}
+  }
+  if (LIVE_DATA_CONFIG.tidesUrl) {
+    try {
+      const resTi = await fetch(LIVE_DATA_CONFIG.tidesUrl, { cache: "no-store" });
+      if (resTi.ok) {
+        const dataTi = await resTi.json();
+        if (Array.isArray(dataTi.rows)) renderTides(dataTi.rows);
+      }
+    } catch (e) {}
+  }
+})();
+document.getElementById('walksGrid').innerHTML = WALKS.map(w => `<div class="walk-card"><div class="km">${w[0]}</div><h4>${w[1]}</h4><p>${w[2]}</p></div>`).join('');
+
+const RESTO_BOOKING_URL = "https://bookings.zenchef.com/results?rid=366089&pid=1001";
+
+const fTypeSel = document.getElementById('fTypeSel');
+const gouterNotice = document.getElementById('gouterNotice');
+const tableRedirectNotice = document.getElementById('tableRedirectNotice');
+const btnSendReq = document.getElementById('btnSendReq');
+
+fTypeSel.addEventListener('change', () => {
+  const val = fTypeSel.value;
+  const isGouter = val === 'gouter';
+  const isTable = val === 'table';
+  gouterNotice.style.display = isGouter ? 'block' : 'none';
+  tableRedirectNotice.style.display = isTable ? 'block' : 'none';
+  btnSendReq.style.display = isGouter ? 'none' : 'inline-flex';
+  if (isTable) {
+    window.open(RESTO_BOOKING_URL, '_blank', 'noopener,noreferrer');
+  }
+});
 
 function go(viewId, preset) {
   document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === 'view-' + viewId));
   document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.go === viewId));
   if (preset) {
-    var sel = document.getElementById('fTypeSel');
-    if (sel) sel.value = preset;
+    fTypeSel.value = preset;
+    const isGouter = preset === 'gouter';
+    const isTable = preset === 'table';
+    gouterNotice.style.display = isGouter ? 'block' : 'none';
+    tableRedirectNotice.style.display = isTable ? 'block' : 'none';
+    btnSendReq.style.display = isGouter ? 'none' : 'inline-flex';
+    if (isTable) {
+      window.open(RESTO_BOOKING_URL, '_blank', 'noopener,noreferrer');
+    }
   }
   window.scrollTo({top: 0, behavior: 'smooth'});
 }
@@ -596,64 +1209,215 @@ window.cbsOpenSubPage = function(name) {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 };
 
-const MARKETS = [
-  ["Lundi", "Trégastel – Place Sainte-Anne"],
-  ["Mercredi", "Perros-Guirec – La Rade"],
-  ["Vendredi", "Perros-Guirec – Place des Halles"],
-  ["Dimanche", "Perros-Guirec – La Clarté"]
-];
-const TIDES = [
-  ["Lun 21","03h25 · 15h55","09h45 · 22h13",66],
-  ["Mar 22","04h25 · 16h54","10h44 · 23h10",77],
-  ["Mer 23","05h19 · 17h50","11h40",87]
-];
-const EVENTS = [
-  ["Lun 21","Noël en folie","Concerts & animations"],
-  ["Mer 23","Parade lumineuse","17h et 18h"]
-];
-const WALKS = [
-  ["100 m","Plage de Saint-Guirec","Devant l'hôtel, avec l'oratoire de saint Guirec."],
-  ["900 m","Phare de Ploumanac'h","Par le sentier des douaniers."]
-];
-const RAINY = [
-  {place:"Trégastel",name:"Aquarium marin",desc:"Faune des mers bretonnes",phone:"02 96 23 48 58"},
-  {place:"Pleumeur-Bodou",name:"Cité des Télécoms",desc:"Histoire des télécommunications",phone:"02 96 46 63 80"}
-];
-const RESTOS = [
-  {cat:"Gastronomique",items:[{name:"La Cotriade",loc:"Ploumanac'h",phone:"02 96 91 40 80"}]},
-  {cat:"Crêperie",items:[{name:"Les Flots",loc:"Perros-Guirec",phone:"02 96 23 04 83"}]}
-];
+(function() {
+  var m = (location.hash || '').match(/^#chambre-(\d{1,3})$/);
+  var hRoom = m ? m[1] : '';
+  if (hRoom && cbsIsValidRoom(hRoom)) {
+    cbsApplyRoomValue(hRoom);
+    cbsCloseRoomModal();
+  } else {
+    cbsApplyRoomValue('');
+    cbsOpenRoomModal();
+  }
+})();
 
-document.getElementById('marketsList').innerHTML = MARKETS.map(m => `<li class="market-item"><span class="day-tag">${m[0]}</span><span><strong>${m[1]}</strong></span></li>`).join('');
-document.getElementById('tidesBody').innerHTML = TIDES.map(t => `<tr><td>${t[0]}</td><td>${t[1]}</td><td>${t[2]}</td><td><span class="coef${t[3]>=90?' big':''}">${t[3]}</span></td></tr>`).join('');
-document.getElementById('eventsList').innerHTML = EVENTS.map(e => `<li class="ev-item"><span class="day-tag">${e[0]}</span><span><strong>${e[1]}</strong><br><small style="color:var(--mute)">${e[2]}</small></span></li>`).join('');
-document.getElementById('walksGrid').innerHTML = WALKS.map(w => `<div class="walk-card"><div class="km">${w[0]}</div><h4>${w[1]}</h4><p>${w[2]}</p></div>`).join('');
-document.getElementById('rainyPageList').innerHTML = RAINY.map(a => `<li class="ev-item"><span class="day-tag">${a.place}</span><span><strong>${a.name}</strong><br><small style="color:var(--mute)">${a.desc} · <a href="tel:${a.phone.replace(/\s+/g,'')}">${a.phone}</a></small></span></li>`).join('');
-var restoHtml = RESTOS.map(c => `<div class="resto-cat-title">${c.cat}</div>` + c.items.map(i => `<div class="resto-row"><strong>${i.name}</strong> — ${i.loc} · <a href="tel:${i.phone.replace(/\s+/g,'')}">${i.phone}</a></div>`).join('')).join('');
-document.getElementById('restaurants2026List').innerHTML = restoHtml;
-document.getElementById('restaurantsPageList').innerHTML = restoHtml;
-document.getElementById('cbsHistoryPageText').textContent = "Construit au début du XXe siècle sur la plage de Saint-Guirec, le Castel Beau Site marie boiseries d'origine et confort contemporain.";
-document.getElementById('cbsRsePageText').textContent = "Labellisé Clef Verte, l'hôtel s'engage pour un tourisme durable : gestion responsable des ressources, circuits courts et réduction des déchets.";
-
+const toast = document.getElementById('toast');
+function showToast(msg) {
+  toast.textContent = msg;
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 1800);
+}
 document.querySelectorAll('[data-copy]').forEach(btn => {
   btn.addEventListener('click', () => {
-    navigator.clipboard?.writeText(btn.dataset.copy).catch(()=>{});
-    var t = document.getElementById('toast');
-    t.classList.add('show');
-    setTimeout(() => t.classList.remove('show'), 1800);
+    const text = btn.dataset.copy;
+    navigator.clipboard?.writeText(text).catch(()=>{});
+    showToast(I18N[lang].copied || 'Copié !');
   });
 });
 
-document.getElementById('reqForm').addEventListener('submit', e => {
+const d = new Date();
+document.getElementById('fDate').value = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+
+document.getElementById('reqForm').addEventListener('submit', async e => {
   e.preventDefault();
-  var rm = document.getElementById('fRoom').value || '—';
-  var type = document.getElementById('fTypeSel').selectedOptions[0].text;
-  var pax = document.getElementById('fPax').value;
-  document.getElementById('recapText').textContent = `Chambre : ${rm}
-${type}
-${pax} pers.`;
-  document.getElementById('recapBox').classList.add('on');
+  const s = fTypeSel;
+  if (s.value === 'table') {
+    window.open(RESTO_BOOKING_URL, '_blank', 'noopener,noreferrer');
+    return;
+  }
+  if (s.value === 'gouter') {
+    gouterNotice.style.display = 'block';
+    return;
+  }
+  const fRoomEl = document.getElementById('fRoom');
+  const rm = (fRoomEl ? fRoomEl.value.trim() : '') || '—';
+  const typeVal = s.value;
+  const typeLabel = s.options[s.selectedIndex].text;
+  const dateVal = document.getElementById('fDate').value;
+  const timeVal = document.getElementById('fTime').value;
+  const paxVal = document.getElementById('fPax').value;
+  const msgVal = document.getElementById('fMsg').value.trim();
+
+  const summaryTxt = `${I18N[lang].roomLbl} : ${rm}
+${typeLabel}
+${dateVal} · ${timeVal} · ${paxVal} pers.
+${msgVal}`.trim();
+  const recapBox = document.getElementById('recapBox');
+  const recapHeading = document.getElementById('recapHeading');
+  const recapText = document.getElementById('recapText');
+  const submitBtn = document.getElementById('btnSendReq');
+
+  if (!DISPATCH_CONFIG.webhookUrl) {
+    recapBox.classList.add('on', 'err');
+    recapHeading.textContent = I18N[lang].errNoEndpoint;
+    recapText.textContent = summaryTxt;
+    return;
+  }
+
+  submitBtn.disabled = true;
+  const originalLabel = submitBtn.textContent;
+  submitBtn.textContent = I18N[lang].sending;
+
+  const payload = {
+    source: "room-directory-castel-beau-site",
+    subject: `[ROOM-DIR] Chambre ${rm} — ${typeLabel}`,
+    to: DISPATCH_CONFIG.hotelEmail,
+    room: rm,
+    requestType: typeVal,
+    requestLabel: typeLabel,
+    date: dateVal,
+    time: timeVal,
+    guests: Number(paxVal) || 1,
+    message: msgVal,
+    lang: lang,
+    createdAt: new Date().toISOString()
+  };
+
+  try {
+    await fetch(DISPATCH_CONFIG.webhookUrl, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(payload)
+    });
+
+    recapBox.classList.remove('err');
+    recapBox.classList.add('on');
+    recapHeading.textContent = I18N[lang].recapSentTitle;
+    recapText.textContent = summaryTxt;
+    document.getElementById('fMsg').value = '';
+    showToast(I18N[lang].sentToast);
+  } catch (err) {
+    recapBox.classList.add('on', 'err');
+    recapHeading.textContent = I18N[lang].errSend;
+    recapText.textContent = summaryTxt;
+  } finally {
+    submitBtn.disabled = false;
+    submitBtn.textContent = originalLabel;
+  }
 });
 </script>
+
+<script>
+(function() {
+  const FALLBACK_RESTAURANTS = {"updated": "2026", "categories": [{"id": "michelin", "title": {"fr": "1 Étoile Michelin", "en": "1 Michelin Star", "it": "1 Stella Michelin", "es": "1 Estrella Michelin", "de": "1 Michelin-Stern"}, "items": [{"name": "L'Anthocyane", "location": "Centre-ville, Lannion", "phone": "02 96 38 30 49", "closed": "Fermé lundi, mardi, dimanche soir"}, {"name": "Le Manoir de Lan Kerellec", "location": "Trébeurden", "phone": "02 96 15 00 00", "closed": "Fermé lundi, mardi, mercredi midi"}]}, {"id": "gastro", "title": {"fr": "Gastronomique", "en": "Gastronomic", "it": "Gastronomico", "es": "Gastronómico", "de": "Gastronomisch"}, "items": [{"name": "La Cotriade", "location": "Hôtel du Parc, Ploumanac'h", "phone": "02 96 91 40 80", "closed": "Fermé lundi et mardi"}, {"name": "Vivace", "location": "Trébeurden", "phone": "02 96 47 15 52", "closed": "Fermé lundi, mardi et dimanche"}, {"name": "Balafenn", "location": "La Clarté", "phone": "02 56 39 21 15", "closed": "Fermé mardi, mercredi et dimanche"}]}, {"id": "creperie", "title": {"fr": "Crêperie", "en": "Crêperie", "it": "Crêperie", "es": "Crepería", "de": "Crêperie"}, "items": [{"name": "Les Flots", "location": "Port de Perros-Guirec", "phone": "02 96 23 04 83", "closed": "Fermé mardi et mercredi"}, {"name": "Les Vieux Gréements", "location": "Port de Perros-Guirec", "phone": "02 96 91 14 99", "closed": "Fermé lundi, mardi hors saison"}, {"name": "Gwinizh Du", "location": "Perros-Guirec", "phone": "06 82 75 38 34", "closed": "Fermé lundi, mardi et dimanche"}, {"name": "Nomad Crêperie", "location": "Trégastel", "phone": "02 96 48 08 44", "closed": "Fermé lundi soir, mardi"}]}, {"id": "traditionnel", "title": {"fr": "Traditionnel ou convivial", "en": "Traditional or convivial", "it": "Tradizionale o conviviale", "es": "Tradicional o acogedor", "de": "Traditionell & gemütlich"}, "items": [{"name": "Le Men Ruz", "location": "Ancien Duplex, port Ploumanac'h", "phone": "06 95 22 00 67", "closed": "Fermé lundi et mardi"}, {"name": "L'Atelier", "location": "Avant pont à marée, Ploumanac'h", "phone": "02 96 48 19 28", "closed": "Fermé mardi et mercredi"}, {"name": "Le Ker Louis", "location": "Ploumanac'h", "phone": "02 96 91 69 07", "closed": "Fermé mercredi et jeudi"}, {"name": "Auberge de la Vieille Église", "location": "Trégastel", "phone": "02 96 23 88 31", "closed": "Fermé lundi et mardi"}, {"name": "Le Bistrot de la Rade", "location": "Port de Perros-Guirec", "phone": "02 96 23 11 86", "closed": "Fermé lundi"}, {"name": "Le Jardin des Mômes", "location": "Trébeurden", "phone": "02 96 37 87 82", "closed": "Fermé lundi, mardi et mercredi"}, {"name": "La Table des Rochers", "location": "Port de Ploumanac'h", "phone": "02 96 46 50 08", "closed": "Fermé mercredi, jeudi et vendredi"}, {"name": "Les Bassans", "location": "Perros-Guirec", "phone": "02 96 23 25 42", "closed": ""}, {"name": "La Suite", "location": "Trestraou, Perros-Guirec", "phone": "02 96 49 09 34", "closed": ""}, {"name": "Antan", "location": "Trébeurden", "phone": "06 08 23 24 92", "closed": "Fermé dimanche, lundi et mardi midi"}, {"name": "Le Plongeoir", "location": "Trébeurden", "phone": "02 96 21 46 65", "closed": ""}, {"name": "Fleur de Sel", "location": "Perros-Guirec", "phone": "06 77 23 01 04", "closed": "Fermé lundi et dimanche"}]}, {"id": "seafood", "title": {"fr": "Fruits de mer", "en": "Seafood", "it": "Frutti di mare", "es": "Mariscos", "de": "Meeresfrüchte"}, "items": [{"name": "Le Coste Mor", "location": "Ploumanac'h", "phone": "02 96 91 65 55", "closed": ""}, {"name": "La Marée", "location": "Port de Perros-Guirec", "phone": "02 96 23 34 13", "closed": ""}]}, {"id": "world", "title": {"fr": "Cuisine du monde", "en": "International cuisine", "it": "Cucina internazionale", "es": "Cocina internacional", "de": "Internationale Küche"}, "items": [{"name": "Latitude 48", "location": "Perros-Guirec", "phone": "09 81 15 25 01", "closed": "Fermé lundi midi et dimanche"}]}, {"id": "takeaway", "title": {"fr": "À emporter", "en": "Take-away", "it": "Da asporto", "es": "Para llevar", "de": "Zum Mitnehmen"}, "items": [{"name": "Pizza : Basilico", "location": "Perros-Guirec", "phone": "02 96 14 17 54", "closed": "Fermé lundi et dimanche"}, {"name": "Sushi : Bao Sushis", "location": "Perros-Guirec", "phone": "02 96 15 90 06", "closed": ""}]}]};
+  const FALLBACK_DECOUVRIR = {"markets": [{"dayKey": "mon", "label": "Trégastel — Place Sainte-Anne", "hours": "08h00 – 13h00"}, {"dayKey": "tue", "label": "Trébeurden & Paimpol", "hours": "08h00 – 13h00"}, {"dayKey": "wed", "label": "Perros-Guirec — Port / La Rade", "hours": "07h00 – 14h00"}, {"dayKey": "thu", "label": "Lannion — Centre-ville", "hours": "08h00 – 13h00"}, {"dayKey": "fri", "label": "Perros-Guirec — Place des Halles", "hours": "07h00 – 14h00"}, {"dayKey": "sat", "label": "Guingamp — Centre-ville", "hours": "08h00 – 13h00"}, {"dayKey": "sun", "label": "La Clarté — Place de la Chapelle", "hours": "07h00 – 14h00"}], "days": {"mon": {"fr": "Lundi", "en": "Monday", "it": "Lunedì", "es": "Lunes", "de": "Montag"}, "tue": {"fr": "Mardi", "en": "Tuesday", "it": "Martedì", "es": "Martes", "de": "Dienstag"}, "wed": {"fr": "Mercredi", "en": "Wednesday", "it": "Mercoledì", "es": "Miércoles", "de": "Mittwoch"}, "thu": {"fr": "Jeudi", "en": "Thursday", "it": "Giovedì", "es": "Jueves", "de": "Donnerstag"}, "fri": {"fr": "Vendredi", "en": "Friday", "it": "Venerdì", "es": "Viernes", "de": "Freitag"}, "sat": {"fr": "Samedi", "en": "Saturday", "it": "Sabato", "es": "Sábado", "de": "Samstag"}, "sun": {"fr": "Dimanche", "en": "Sunday", "it": "Domenica", "es": "Domingo", "de": "Sonntag"}}, "rainyDay": [{"name": "Forum de Trégastel", "place": "Trégastel", "desc": "Espace aqualudique d'eau de mer", "phone": "02 96 15 30 44"}, {"name": "Aquarium marin", "place": "Trégastel", "desc": "Découvrez la faune des mers bretonnes", "phone": "02 96 23 48 58"}, {"name": "Centre aqualudique Ti Dour", "place": "Lannion", "desc": "Espace d'activités aqualudiques et bassin sportif", "phone": "02 96 05 60 60"}, {"name": "Bowling & Laser Game L'Éclipse", "place": "Lannion", "desc": "Bowling, laser game, jeux enfants & vidéo", "phone": "02 96 14 14 74"}, {"name": "Planétarium de Bretagne", "place": "Pleumeur-Bodou", "desc": "Spectacles astronomiques et scientifiques (Parc du Radôme)", "phone": "02 96 15 80 32"}, {"name": "Cité des Télécoms", "place": "Pleumeur-Bodou", "desc": "Histoire des télécommunications (Parc du Radôme)", "phone": "02 96 46 63 80"}, {"name": "Vivons perchés", "place": "Pleumeur-Bodou", "desc": "Accrobranche, parcours aventure en forêt", "phone": "06 22 53 46 45"}, {"name": "Écocentre", "place": "Pleumeur-Bodou", "desc": "Parc ludique familial dédié à l'écologie", "phone": "06 40 56 84 46"}, {"name": "Centre de Découverte du Son", "place": "Cavan", "desc": "Parc de loisirs pour s'amuser avec les sons", "phone": "02 96 54 61 99"}, {"name": "Armoripark", "place": "Bégard", "desc": "Toboggans, tyrolienne, parcours filet", "phone": "02 96 45 36 36"}, {"name": "Distillerie Warenghem", "place": "Lannion", "desc": "Élaboration du Whisky Breton Armorik", "phone": "02 96 37 00 08"}, {"name": "Golf de Saint-Samson", "place": "Pleumeur-Bodou", "desc": "Parcours 18 trous", "phone": "02 96 23 87 34"}, {"name": "Brasserie Philomenn", "place": "Tréguier", "desc": "Découverte de la brasserie et dégustation", "phone": "02 96 92 24 52"}], "historyAndRse": {"history": {"fr": "Construit au début du XXe siècle sur la plage de Saint-Guirec (à 150 m du port de Ploumanac'h), le Castel Beau Site a d'abord été une pension de famille avant de devenir un hôtel 4 étoiles emblématique de la Côte de Granit Rose. Membre de H8 Collection et de Small Luxury Hotels of the World (SLH), il marie boiseries d'origine et confort contemporain.", "en": "Built in the early 20th century on Saint-Guirec Beach (150 m from Ploumanac'h harbour), Castel Beau Site began as a family guesthouse before becoming an iconic 4-star hotel on the Pink Granite Coast. A member of H8 Collection and Small Luxury Hotels of the World (SLH), it blends original woodwork with contemporary comfort.", "it": "Costruito all'inizio del XX secolo sulla spiaggia di Saint-Guirec, il Castel Beau Site è un hotel 4 stelle membro di H8 Collection e Small Luxury Hotels of the World.", "es": "Construido a principios del siglo XX en la playa de Saint-Guirec, el Castel Beau Site es un hotel de 4 estrellas miembro de H8 Collection y Small Luxury Hotels of the World.", "de": "Das Anfang des 20. Jahrhunderts am Strand von Saint-Guirec erbaute Castel Beau Site ist ein 4-Sterne-Hotel und Mitglied von H8 Collection sowie Small Luxury Hotels of the World."}, "rse": {"fr": "Labellisé Clef Verte et partenaire Marque Bretagne & Betterfly, l'hôtel s'engage pour un tourisme durable : gestion responsable des ressources, achats de produits locaux et de saison, réduction des déchets et sensibilisation des équipes et des voyageurs.", "en": "Green Key certified and partner of Marque Bretagne & Betterfly, the hotel is committed to sustainable hospitality: responsible resource management, local seasonal sourcing, waste reduction, and guest & team awareness.", "it": "Certificato Clef Verte (Green Key), l'hotel si impegna per un turismo sostenibile con prodotti locali, gestione delle risorse e riduzione dei rifiuti.", "es": "Certificado con la Llave Verde (Green Key), el hotel apuesta por un turismo sostenible: recursos responsables, productos locales y reducción de residuos.", "de": "Zertifiziert mit dem Green Key (Clef Verte), setzt sich das Hotel für nachhaltigen Tourismus mit regionalen Produkten und verantwortungsvollem Ressourcenmanagement ein."}}};
+  const EXTRA_I18N = {
+    fr: { resto2026Title: "Liste de restaurant que nous recommandons", rainyTitle: "Quoi faire quand il pleut", historyTitle: "Histoire du Castel Beau Site", rseTitle: "Engagement RSE & Labels" },
+    en: { resto2026Title: "2026 Restaurants Guide", rainyTitle: "Rainy day activities", historyTitle: "History of Castel Beau Site", rseTitle: "CSR & Sustainability" },
+    it: { resto2026Title: "Guida ristoranti 2026", rainyTitle: "Cosa fare quando piove", historyTitle: "Storia del Castel Beau Site", rseTitle: "Impegno RSE & Certificazioni" },
+    es: { resto2026Title: "Guía de restaurantes 2026", rainyTitle: "Qué hacer cuando llueve", historyTitle: "Historia del Castel Beau Site", rseTitle: "Compromiso RSE" },
+    de: { resto2026Title: "Restaurantführer 2026", rainyTitle: "Aktivitäten bei Regen", historyTitle: "Geschichte des Castel Beau Site", rseTitle: "Nachhaltigkeit & RSE" }
+  };
+  function langSafe() { return (window.lang && EXTRA_I18N[window.lang]) ? window.lang : "fr"; }
+  function applyExtraLabels() {
+    const l = langSafe(), d = EXTRA_I18N[l] || EXTRA_I18N.fr;
+    Object.keys(d).forEach(k => {
+      const el = document.querySelector('[data-i="' + k + '"]');
+      if (el) el.textContent = d[k];
+    });
+  }
+  function renderMarkets(data) {
+    const ul = document.getElementById("marketsList");
+    if (!ul || !data || !Array.isArray(data.markets)) return;
+    const l = langSafe();
+    ul.innerHTML = data.markets.map(m => {
+      const day = (data.days && data.days[m.dayKey] && (data.days[m.dayKey][l] || data.days[m.dayKey].fr)) || m.dayKey;
+      const line = `${m.label} · ${m.hours}`;
+      return `<li class="market-item"><span class="day-tag">${day}</span><span><strong title="${line}">${line}</strong></span></li>`;
+    }).join("");
+  }
+  function renderRestaurants(data) {
+    const box = document.getElementById("restaurants2026List");
+    if (!box || !data || !Array.isArray(data.categories)) return;
+    const l = langSafe();
+    box.innerHTML = data.categories.map(cat => {
+      const title = (cat.title && (cat.title[l] || cat.title.fr)) || cat.id;
+      const rows = (cat.items || []).map(it => {
+        const tel = "tel:" + String(it.phone || "").replace(/\s+/g, "");
+        const closed = it.closed ? ` · ${it.closed}` : "";
+        return `<div class="resto-row"><strong>${it.name}</strong> <span style="color:var(--mute)">— ${it.location} · <a href="${tel}">${it.phone}</a>${closed}</span></div>`;
+      }).join("");
+      return `<div class="resto-cat-title">${title}</div>${rows}`;
+    }).join("");
+  }
+  function renderRainyAndAbout(data) {
+    const l = langSafe();
+    const rainy = document.getElementById("rainyList");
+    if (rainy && Array.isArray(data.rainyDay)) {
+      rainy.innerHTML = data.rainyDay.map(a => {
+        const tel = "tel:" + String(a.phone || "").replace(/\s+/g, "");
+        return `<li class="ev-item"><span class="day-tag">${a.place}</span><span><strong>${a.name}</strong><br><small style="color:var(--mute)">${a.desc} · <a href="${tel}">${a.phone}</a></small></span></li>`;
+      }).join("");
+    }
+    const hEl = document.getElementById("cbsHistoryText");
+    const rEl = document.getElementById("cbsRseText");
+    if (hEl && data.historyAndRse && data.historyAndRse.history) hEl.textContent = data.historyAndRse.history[l] || data.historyAndRse.history.fr;
+    if (rEl && data.historyAndRse && data.historyAndRse.rse) rEl.textContent = data.historyAndRse.rse[l] || data.historyAndRse.rse.fr;
+  }
+  let activeR = FALLBACK_RESTAURANTS, activeD = FALLBACK_DECOUVRIR;
+  function refreshAll() {
+    applyExtraLabels();
+    renderMarkets(activeD);
+    renderRestaurants(activeR);
+    renderRainyAndAbout(activeD);
+    const l = langSafe();
+    const pageBox = document.getElementById("restaurantsPageList");
+    if (pageBox && activeR && Array.isArray(activeR.categories)) {
+      pageBox.innerHTML = activeR.categories.map(cat => {
+        const title = (cat.title && (cat.title[l] || cat.title.fr)) || cat.id;
+        const rows = (cat.items || []).map(it => {
+          const tel = "tel:" + String(it.phone || "").replace(/\s+/g, "");
+          const closed = it.closed ? ` · ${it.closed}` : "";
+          return `<div class="resto-row"><strong>${it.name}</strong> <span style="color:var(--mute)">— ${it.location} · <a href="${tel}">${it.phone}</a>${closed}</span></div>`;
+        }).join("");
+        return `<div class="resto-cat-title">${title}</div>${rows}`;
+      }).join("");
+    }
+    const rainyPage = document.getElementById("rainyPageList");
+    if (rainyPage && activeD && Array.isArray(activeD.rainyDay)) {
+      rainyPage.innerHTML = activeD.rainyDay.map(a => {
+        const tel = "tel:" + String(a.phone || "").replace(/\s+/g, "");
+        return `<li class="ev-item"><span class="day-tag">${a.place}</span><span><strong>${a.name}</strong><br><small style="color:var(--mute)">${a.desc} · <a href="${tel}">${a.phone}</a></small></span></li>`;
+      }).join("");
+    }
+    const hp = document.getElementById("cbsHistoryPageText");
+    const rp = document.getElementById("cbsRsePageText");
+    if (hp && activeD && activeD.historyAndRse && activeD.historyAndRse.history) hp.textContent = activeD.historyAndRse.history[l] || activeD.historyAndRse.history.fr;
+    if (rp && activeD && activeD.historyAndRse && activeD.historyAndRse.rse) rp.textContent = activeD.historyAndRse.rse[l] || activeD.historyAndRse.rse.fr;
+  }
+  refreshAll();
+  document.querySelectorAll("[data-lang]").forEach(btn => btn.addEventListener("click", () => setTimeout(refreshAll, 0)));
+  Promise.allSettled([
+    fetch("./restaurants.json", { cache: "no-store" }).then(r => r.ok ? r.json() : null),
+    fetch("./decouvrir.json", { cache: "no-store" }).then(r => r.ok ? r.json() : null)
+  ]).then(([rR, rD]) => {
+    if (rR.status === "fulfilled" && rR.value && Array.isArray(rR.value.categories)) activeR = rR.value;
+    if (rD.status === "fulfilled" && rD.value && Array.isArray(rD.value.markets)) activeD = rD.value;
+    refreshAll();
+  });
+})();
+</script>
+
 </body>
 </html>
