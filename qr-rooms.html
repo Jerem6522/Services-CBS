@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QR codes chambres — Castel Beau Site</title>
+<style>
+  body{font:15px/1.45 system-ui,sans-serif;margin:0;padding:24px;background:#f7f3ef;color:#14262f}
+  h1{font-size:22px;margin:0 0 8px}
+  p{color:#5b6b72;margin:0 0 18px}
+  .base{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px;align-items:center}
+  input{font:14px system-ui;padding:8px 12px;border:1px solid #ddd;border-radius:10px;min-width:280px}
+  button{background:#0f3b4c;color:#fff;border:0;border-radius:999px;padding:8px 16px;font-weight:600;cursor:pointer}
+  .floors{display:grid;gap:28px}
+  h2{font-size:17px;margin:0 0 12px;color:#0f3b4c}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
+  .card{background:#fff;border:1px solid #eadfd8;border-radius:14px;padding:12px;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,.05)}
+  .card strong{display:block;font-size:18px;margin-bottom:8px}
+  .card img{width:140px;height:140px;object-fit:contain}
+  .card small{display:block;margin-top:6px;font-size:11px;color:#5b6b72;word-break:break-all}
+  @media print{
+    body{background:#fff;padding:8px}
+    .base,button{display:none!important}
+    .card{break-inside:avoid;box-shadow:none}
+  }
+</style>
+</head>
+<body>
+  <h1>QR codes chambres — Castel Beau Site</h1>
+  <p>Chaque QR ouvre le livret avec la chambre déjà préremplie (<code>?room=110</code>). Imprimez et placez-en un dans chaque chambre.</p>
+  <div class="base">
+    <label>URL de base du livret :
+      <input id="baseUrl" type="url" placeholder="https://votre-compte.github.io/votre-repo/">
+    </label>
+    <button type="button" id="genBtn">Générer les QR</button>
+  </div>
+  <div class="floors" id="floors"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+<script>
+const ROOMS = {
+  '1er étage': [101,102,103,104,105,106,107,108,109,110,111],
+  '2e étage': [201,202,203,204,205,206,207,208,209,210,211],
+  '3e étage': [301,302,303,304,305,306,307,308,309,310,311]
+};
+
+function defaultBase() {
+  // If this page is hosted next to the livret, use same origin
+  const u = new URL(window.location.href);
+  u.pathname = u.pathname.replace(/qr-rooms\.html$/, '');
+  if (!u.pathname.endsWith('/')) u.pathname += '/';
+  u.search = '';
+  u.hash = '';
+  return u.toString();
+}
+
+document.getElementById('baseUrl').value = defaultBase();
+
+async function render() {
+  const base = document.getElementById('baseUrl').value.trim() || defaultBase();
+  const root = document.getElementById('floors');
+  root.innerHTML = '';
+  for (const [floor, rooms] of Object.entries(ROOMS)) {
+    const sec = document.createElement('section');
+    sec.innerHTML = `<h2>${floor}</h2>`;
+    const grid = document.createElement('div');
+    grid.className = 'grid';
+    for (const r of rooms) {
+      const url = base + (base.includes('?') ? '&' : '?') + 'room=' + r;
+      // fix: if base ends with html file
+      let finalUrl = base;
+      if (!/[\?\#]/.test(base) && !base.endsWith('/')) {
+        // assume directory or index
+        finalUrl = base.replace(/\/?$/, '/');
+      }
+      finalUrl = finalUrl.split('?')[0].split('#')[0];
+      if (!finalUrl.endsWith('/') && !finalUrl.endsWith('.html')) finalUrl += '/';
+      finalUrl += (finalUrl.includes('?') ? '&' : '?') + 'room=' + r;
+      // cleaner
+      try {
+        const uu = new URL(base, window.location.href);
+        uu.searchParams.set('room', String(r));
+        finalUrl = uu.toString();
+      } catch(e) {
+        finalUrl = base.replace(/\?.*$/, '') + '?room=' + r;
+      }
+      const card = document.createElement('div');
+      card.className = 'card';
+      card.innerHTML = `<strong>Chambre ${r}</strong><canvas width="140" height="140"></canvas><small></small>`;
+      const canvas = card.querySelector('canvas');
+      const small = card.querySelector('small');
+      small.textContent = finalUrl;
+      await QRCode.toCanvas(canvas, finalUrl, { width: 140, margin: 1, color: { dark: '#0f3b4c', light: '#ffffff' } });
+      grid.appendChild(card);
+    }
+    sec.appendChild(grid);
+    root.appendChild(sec);
+  }
+}
+
+document.getElementById('genBtn').onclick = render;
+render();
+</script>
+</body>
+</html>

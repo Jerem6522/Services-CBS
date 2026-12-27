@@ -1,0 +1,20 @@
+{
+  "name": "Castel Beau Site — Livret d'accueil",
+  "short_name": "Castel Beau Site",
+  "description": "Livret d'accueil digital face à la plage de Saint-Guirec, Ploumanac'h.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0f3b4c",
+  "theme_color": "#0f3b4c",
+  "lang": "fr",
+  "icons": [
+    {
+      "src": "castel-facade.jpg",
+      "sizes": "1280x720",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
+  ]
+}
