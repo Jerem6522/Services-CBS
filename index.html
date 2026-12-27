@@ -1277,9 +1277,27 @@ function applyLang(l) {
     if (I18N[l] && I18N[l][k]) el.textContent = I18N[l][k];
   });
   var fRoomEl = document.getElementById('fRoom');
-  if (!fRoomEl || !fRoomEl.value) {
-    cbsApplyRoomValue('');
+  // Ne pas effacer une chambre déjà connue (QR / localStorage)
+  if (fRoomEl && fRoomEl.value && cbsIsValidRoom(fRoomEl.value)) {
+    // garder la valeur, rafraîchir le badge
+    cbsApplyRoomValue(fRoomEl.value);
+  } else {
+    var stored = '';
+    try { stored = localStorage.getItem('cbs-room') || ''; } catch(e){}
+    if (stored && cbsIsValidRoom(stored)) {
+      cbsApplyRoomValue(stored);
+    } else {
+      // seulement mettre à jour le libellé "À remplir", sans toucher au storage
+      var badgeEl = document.getElementById('roomBadgeDisplay');
+      var openBtn = document.getElementById('openRoomModalBtn');
+      if (badgeEl && (!fRoomEl || !fRoomEl.value)) {
+        badgeEl.setAttribute('data-i', 'roomToFill');
+        badgeEl.textContent = (I18N[l] && I18N[l].roomToFill) || 'À remplir';
+      }
+      if (openBtn && (!fRoomEl || !fRoomEl.value)) openBtn.classList.add('missing');
+    }
   }
+  try { if (typeof cbsUpdateCheckoutTip === 'function') cbsUpdateCheckoutTip(); } catch(e){}
   try { localStorage.setItem('cbs-lang', l); } catch(e){}
 }
 
@@ -1573,13 +1591,35 @@ window.cbsOpenSubPage = function(name) {
 };
 
 (function() {
+  // 1) #chambre-110 (ancien format)
   var m = (location.hash || '').match(/^#chambre-(\d{1,3})$/);
   var hRoom = m ? m[1] : '';
-  if (hRoom && cbsIsValidRoom(hRoom)) {
-    cbsApplyRoomValue(hRoom);
+  // 2) ?room=110 (QR codes)
+  var qRoom = '';
+  try {
+    var params = new URLSearchParams(window.location.search);
+    qRoom = params.get('room') || params.get('chambre') || '';
+  } catch(e) {}
+  // 3) déjà appliqué / localStorage
+  var stored = '';
+  try { stored = localStorage.getItem('cbs-room') || ''; } catch(e){}
+  var f = document.getElementById('fRoom');
+  var fromForm = f ? f.value : '';
+  var candidate = String(qRoom || hRoom || fromForm || stored).replace(/[^0-9]/g, '').slice(0, 3);
+  if (candidate && cbsIsValidRoom(candidate)) {
+    cbsApplyRoomValue(candidate);
     cbsCloseRoomModal();
+    // nettoyer l'URL sans recharger
+    try {
+      if (qRoom && window.history && window.history.replaceState) {
+        var u = new URL(window.location.href);
+        u.searchParams.delete('room');
+        u.searchParams.delete('chambre');
+        window.history.replaceState({}, '', u.pathname + u.search + u.hash);
+      }
+    } catch(e){}
   } else {
-    cbsApplyRoomValue('');
+    // seulement demander si aucune chambre connue
     cbsOpenRoomModal();
   }
 })();
