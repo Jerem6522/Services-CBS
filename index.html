@@ -389,6 +389,58 @@ footer .updated{display:block;margin-top:6px;font-size:11.5px;opacity:.85}
 .resto-closed-tag{display:inline-block;font-size:11px;font-weight:600;color:#8f1d1d;background:#fdecec;border-radius:999px;padding:1px 7px;margin-left:4px}
 .resto-open-tag{display:inline-block;font-size:11px;font-weight:600;color:#166534;background:#dcfce7;border-radius:999px;padding:1px 7px;margin-left:4px}
 
+
+/* POI map list */
+.poi-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.poi-item{
+  display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;
+  padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--bg)
+}
+.poi-item strong{display:block;font-size:14.5px}
+.poi-item small{color:var(--mute);font-size:12.5px}
+.poi-meta{font-size:12px;color:var(--coral);font-weight:600;white-space:nowrap}
+.map-frame{
+  width:100%;height:200px;border:0;border-radius:14px;margin-top:12px;
+  border:1px solid var(--line)
+}
+
+/* Event day filters */
+.ev-filters{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.ev-chip{
+  border:1px solid var(--line);background:var(--card);color:var(--ink);
+  border-radius:999px;padding:6px 12px;font:600 12.5px Jost,sans-serif;cursor:pointer
+}
+.ev-chip.on{background:var(--coral);border-color:var(--coral);color:#fff}
+
+/* Weather suggestion */
+.wx-suggest{
+  background:var(--sea-soft);border-radius:14px;padding:12px 14px;margin-bottom:14px;
+  font-size:14px;display:none
+}
+.wx-suggest.on{display:block}
+.wx-suggest strong{color:var(--sea)}
+
+/* Success modal */
+#sendModalBackdrop{
+  position:fixed;inset:0;z-index:10000;background:rgba(12,28,38,.65);backdrop-filter:blur(6px);
+  display:none;align-items:center;justify-content:center;padding:18px
+}
+#sendModalBackdrop.on{display:flex}
+.send-modal{
+  width:100%;max-width:400px;background:var(--card);color:var(--ink);
+  border:1px solid var(--line);border-radius:22px;padding:22px 20px;
+  box-shadow:0 20px 50px rgba(0,0,0,.35);text-align:center
+}
+.send-modal .ok-ico{font-size:42px;line-height:1;margin-bottom:8px}
+.send-modal h2{font-size:22px;color:var(--sea);margin:0 0 8px}
+:root[data-theme=dark] .send-modal h2{color:#e6f2f6}
+.send-modal p{margin:0 0 10px;color:var(--mute);font-size:14.5px}
+.send-modal .sum{
+  text-align:left;background:var(--sea-soft);border-radius:12px;padding:12px;
+  font-size:13.5px;margin:12px 0;white-space:pre-wrap
+}
+.send-modal.err-mode h2{color:#b91c1c}
+
 </style>
 </head>
 <body>
@@ -663,6 +715,20 @@ footer .updated{display:block;margin-top:6px;font-size:11.5px;opacity:.85}
     <section class="view" id="view-decouvrir">
       <h2 class="sec-title" data-i="discTitle">Découvrir Ploumanac'h</h2>
 
+      <div class="wx-suggest" id="wxSuggest">
+        <strong id="wxSuggestTitle"></strong>
+        <div id="wxSuggestBody" style="margin-top:4px;color:var(--mute)"></div>
+      </div>
+
+      <div class="card">
+        <h3 data-i="mapTitle">Autour de l'hôtel</h3>
+        <p style="margin:0 0 10px;color:var(--mute);font-size:13.5px" data-i="mapSub">Distances à pied depuis le Castel Beau Site · ouvrir dans Maps</p>
+        <ul class="poi-list" id="poiList"></ul>
+        <iframe class="map-frame" id="mapFrame" title="Carte Ploumanac'h"
+          loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          src="https://www.openstreetmap.org/export/embed.html?bbox=-3.492%2C48.812%2C-3.478%2C48.825&amp;layer=mapnik&amp;marker=48.8185%2C-3.4855"></iframe>
+      </div>
+
       <div class="card">
         <h3 data-i="marketsTitle">Marchés aux alentours</h3>
         <ul class="market-list" id="marketsList"></ul>
@@ -680,6 +746,11 @@ footer .updated{display:block;margin-top:6px;font-size:11.5px;opacity:.85}
 
       <div class="card">
         <h3 data-i="eventsTitle">Animations de la semaine</h3>
+        <div class="ev-filters" id="evFilters" role="group" aria-label="Filtrer les animations">
+          <button type="button" class="ev-chip on" data-ev="today" data-i="evToday">Aujourd'hui</button>
+          <button type="button" class="ev-chip" data-ev="tomorrow" data-i="evTomorrow">Demain</button>
+          <button type="button" class="ev-chip" data-ev="week" data-i="evWeek">Semaine</button>
+        </div>
         <ul class="ev-list" id="eventsList"></ul>
       </div>
 
@@ -991,7 +1062,7 @@ const I18N = {
     menuSnack:"Carte du snacking & goûter", menuSnackText:"Planches 11h00 – 21h00 (sans réservation). Goûter 15h00 – 17h30.",
     chefSuggestions:"Suggestions du chef", chefSuggestionsText:"Selon la pêche du jour et la saison.",
     discTitle:"Découvrir Ploumanac'h", marketsTitle:"Marchés aux alentours", tidesTitle:"Marées à Ploumanac'h",
-    thDay:"Jour", thHigh:"Pleine mer", thLow:"Basse mer", eventsTitle:"Animations de la semaine", walksTitle:"À découvrir à pied",
+    thDay:"Jour", thHigh:"Pleine mer", thLow:"Basse mer", eventsTitle:"Animations de la semaine", walksTitle:"Balades chronométrées", mapTitle:"Autour de l'hôtel", mapSub:"Distances à pied depuis le Castel · ouvrir dans Maps", evToday:"Aujourd'hui", evTomorrow:"Demain", evWeek:"Semaine",
     reqTitle:"Une demande ?", reqSub:"Envoyée directement à la réception (sur l'app et par e-mail) sans ouvrir votre messagerie.",
     fType:"Votre demande", fRoom:"Chambre", fGuests:"Personnes", fDate:"Jour", fTime:"Heure", fMsg:"Précisions",
     fSubmit:"Envoyer ma demande", sending:"Envoi en cours…",
@@ -1039,7 +1110,7 @@ navHome:"Accueil", navSrv:"Services", navResto:"Table", navDisc:"Découvrir", na
     menuSnack:"Snacking & tea time", menuSnackText:"Boards 11:00 AM – 9:00 PM (no booking). Afternoon tea 3:00 PM – 5:30 PM.",
     chefSuggestions:"Chef's suggestions", chefSuggestionsText:"Depending on the daily catch and season.",
     discTitle:"Explore Ploumanac'h", marketsTitle:"Nearby markets", tidesTitle:"Tides at Ploumanac'h",
-    thDay:"Day", thHigh:"High tide", thLow:"Low tide", eventsTitle:"This week's events", walksTitle:"Explore on foot",
+    thDay:"Day", thHigh:"High tide", thLow:"Low tide", eventsTitle:"This week's events", walksTitle:"Timed walks", mapTitle:"Around the hotel", mapSub:"Walking distances from the Castel · open in Maps", evToday:"Today", evTomorrow:"Tomorrow", evWeek:"Week",
     reqTitle:"Any request?", reqSub:"Sent directly to reception (app & email) without opening your mail app.",
     fType:"Your request", fRoom:"Room", fGuests:"Guests", fDate:"Date", fTime:"Time", fMsg:"Details",
     fSubmit:"Send my request", sending:"Sending…",
@@ -1087,7 +1158,7 @@ navHome:"Home", navSrv:"Services", navResto:"Dining", navDisc:"Explore", navReq:
     menuSnack:"Snacking & merenda", menuSnackText:"Taglieri 11:00 – 21:00 (senza prenotazione). Merenda 15:00 – 17:30.",
     chefSuggestions:"Proposte dello chef", chefSuggestionsText:"In base al pescato del giorno e alla stagione.",
     discTitle:"Scoprire Ploumanac'h", marketsTitle:"Mercati nei dintorni", tidesTitle:"Maree a Ploumanac'h",
-    thDay:"Giorno", thHigh:"Alta marea", thLow:"Bassa marea", eventsTitle:"Eventi della settimana", walksTitle:"Da scoprire a piedi",
+    thDay:"Giorno", thHigh:"Alta marea", thLow:"Bassa marea", eventsTitle:"Eventi della settimana", walksTitle:"Passeggiate a tempo", mapTitle:"Intorno all'hotel", mapSub:"Distanze a piedi dal Castel · apri in Maps", evToday:"Oggi", evTomorrow:"Domani", evWeek:"Settimana",
     reqTitle:"Hai una richiesta?", reqSub:"Inviata direttamente alla reception (app ed email) senza aprire la posta.",
     fType:"La tua richiesta", fRoom:"Camera", fGuests:"Persone", fDate:"Data", fTime:"Ora", fMsg:"Dettagli",
     fSubmit:"Invia richiesta", sending:"Invio in corso…",
@@ -1135,7 +1206,7 @@ navHome:"Home", navSrv:"Servizi", navResto:"Tavola", navDisc:"Scopri", navReq:"R
     menuSnack:"Snacking y merienda", menuSnackText:"Tablas 11:00 – 21:00 (sin reserva). Merienda 15:00 – 17:30.",
     chefSuggestions:"Sugerencias del chef", chefSuggestionsText:"Según la pesca del día y la temporada.",
     discTitle:"Descubrir Ploumanac'h", marketsTitle:"Mercados cercanos", tidesTitle:"Mareas en Ploumanac'h",
-    thDay:"Día", thHigh:"Pleamar", thLow:"Bajamar", eventsTitle:"Eventos de la semana", walksTitle:"Para descubrir a pie",
+    thDay:"Día", thHigh:"Pleamar", thLow:"Bajamar", eventsTitle:"Eventos de la semana", walksTitle:"Paseos cronometrados", mapTitle:"Alrededor del hotel", mapSub:"Distancias a pie desde el Castel · abrir en Maps", evToday:"Hoy", evTomorrow:"Mañana", evWeek:"Semana",
     reqTitle:"¿Alguna petición?", reqSub:"Enviada directamente a recepción (app y correo) sin abrir tu aplicación de correo.",
     fType:"Tu petición", fRoom:"Habitación", fGuests:"Personas", fDate:"Fecha", fTime:"Hora", fMsg:"Detalles",
     fSubmit:"Enviar mi petición", sending:"Enviando…",
@@ -1183,7 +1254,7 @@ navHome:"Inicio", navSrv:"Servicios", navResto:"Mesa", navDisc:"Descubrir", navR
     menuSnack:"Snacking & Nachmittagstee", menuSnackText:"Platten 11:00 – 21:00 Uhr (ohne Reservierung). Tee 15:00 – 17:30 Uhr.",
     chefSuggestions:"Empfehlungen des Küchenchefs", chefSuggestionsText:"Je nach Tagesfang und Saison.",
     discTitle:"Ploumanac'h entdecken", marketsTitle:"Märkte in der Umgebung", tidesTitle:"Gezeiten in Ploumanac'h",
-    thDay:"Tag", thHigh:"Hochwasser", thLow:"Niedrigwasser", eventsTitle:"Veranstaltungen der Woche", walksTitle:"Zu Fuß entdecken",
+    thDay:"Tag", thHigh:"Hochwasser", thLow:"Niedrigwasser", eventsTitle:"Veranstaltungen der Woche", walksTitle:"Zeitlich geplante Spaziergänge", mapTitle:"Rund ums Hotel", mapSub:"Fußwege ab dem Castel · in Maps öffnen", evToday:"Heute", evTomorrow:"Morgen", evWeek:"Woche",
     reqTitle:"Ein Wunsch?", reqSub:"Direkt an die Rezeption (App & E-Mail) ohne E-Mail-Programm gesendet.",
     fType:"Ihr Wunsch", fRoom:"Zimmer", fGuests:"Personen", fDate:"Datum", fTime:"Uhrzeit", fMsg:"Hinweise",
     fSubmit:"Anfrage absenden", sending:"Wird gesendet…",
@@ -1237,7 +1308,7 @@ navHome:"Start", navSrv:"Service", navResto:"Essen", navDisc:"Entdecken", navReq
     menuSnack:"Kartenn ar snacking & goûter", menuSnackText:"Plankennoù 11e00 – 21e00 (hep mirout). Goûter 15e00 – 17e30.",
     chefSuggestions:"Kinnigoù ar c'heginer", chefSuggestionsText:"Hervez ar pesketañ eus an deiz hag ar c'houlz-amzer.",
     discTitle:"Dizoleiñ Ploumanac'h", marketsTitle:"Marc'hadoù tro-dro", tidesTitle:"Morioù e Ploumanac'h",
-    thDay:"Deiz", thHigh:"Mor uhel", thLow:"Mor izel", eventsTitle:"Festoù ar sizhun", walksTitle:"Da zizoleiñ war droad",
+    thDay:"Deiz", thHigh:"Mor uhel", thLow:"Mor izel", eventsTitle:"Festoù ar sizhun", walksTitle:"Baleadennoù gant an amzer", mapTitle:"Tro-dro d'an ostal", mapSub:"Pellderioù war droad adalek ar Castel · digeriñ e Maps", evToday:"Hiziv", evTomorrow:"Warc'hoazh", evWeek:"Sizhun",
     reqTitle:"Ur goulenn ?", reqSub:"Kaset war-eeun d'an degemer (war an app ha dre postel) hep digeriñ ho posteloù.",
     fType:"Ho koulenn", fRoom:"Kambr", fGuests:"Tud", fDate:"Deiz", fTime:"Eur", fMsg:"Resisadurioù",
     fSubmit:"Kas ma goulenn", sending:"O kas…",
@@ -1284,10 +1355,19 @@ const EVENTS = [
 ];
 
 const WALKS = [
-  {dist:"100 m", dur:"10 min", title:"Plage & oratoire Saint-Guirec", desc:"Devant l'hôtel — sable, rochers et oratoire dans la mer à marée haute.", maps:"https://maps.google.com/?q=Oratoire+de+Saint-Guirec+Ploumanac'h"},
-  {dist:"900 m", dur:"20–25 min", title:"Phare de Mean Ruz", desc:"Par le sentier des douaniers — granit rose et vue sur les Sept-Îles.", maps:"https://maps.google.com/?q=Phare+de+Ploumanac'h+Mean+Ruz"},
-  {dist:"3 km", dur:"1h–1h15", title:"Sentier des douaniers (aller)", desc:"Direction Perros-Guirec le long de la Côte de Granit Rose (GR34).", maps:"https://maps.google.com/?q=Sentier+des+Douaniers+Ploumanac'h"},
-  {dist:"Mer", dur:"½ journée", title:"Archipel des Sept-Îles", desc:"Réserve d'oiseaux marins en bateau depuis le port de Perros-Guirec.", maps:"https://maps.google.com/?q=Embarcadère+Sept-Îles+Perros-Guirec"}
+  {dist:"150 m", dur:"15–20 min", elev:"Plat", title:"Oratoire Saint-Guirec", desc:"Boucle plage + oratoire dans la mer. Idéal au lever ou coucher du soleil.", maps:"https://www.google.com/maps/dir/?api=1&destination=Oratoire+de+Saint-Guirec+Ploumanac'h&travelmode=walking"},
+  {dist:"1 km", dur:"40–45 min", elev:"Léger", title:"Phare de Mean Ruz", desc:"Aller-retour par le sentier des douaniers — granit rose et vue Sept-Îles.", maps:"https://www.google.com/maps/dir/?api=1&destination=Phare+de+Mean+Ruz+Ploumanac'h&travelmode=walking"},
+  {dist:"3–4 km", dur:"1h30", elev:"Modéré", title:"Sentier des douaniers", desc:"Direction Perros-Guirec sur le GR34, falaises et criques de la Côte de Granit Rose.", maps:"https://www.google.com/maps/dir/?api=1&destination=Sentier+des+Douaniers+Ploumanac'h&travelmode=walking"},
+  {dist:"Port", dur:"½ journée", elev:"—", title:"Archipel des Sept-Îles", desc:"Sortie en bateau depuis Perros-Guirec (réserve d'oiseaux marins).", maps:"https://www.google.com/maps/dir/?api=1&destination=Embarcadère+Sept-Îles+Perros-Guirec&travelmode=walking"}
+];
+
+const POIS = [
+  {name:"Oratoire Saint-Guirec", dist:"2 min · 100 m", maps:"https://www.google.com/maps/dir/?api=1&destination=Oratoire+de+Saint-Guirec+Ploumanac'h&travelmode=walking"},
+  {name:"Plage de Saint-Guirec", dist:"1 min · devant l'hôtel", maps:"https://www.google.com/maps/dir/?api=1&destination=Plage+de+Saint-Guirec+Ploumanac'h&travelmode=walking"},
+  {name:"Port de Ploumanac'h", dist:"8 min · 500 m", maps:"https://www.google.com/maps/dir/?api=1&destination=Port+de+Ploumanac'h&travelmode=walking"},
+  {name:"Phare de Mean Ruz", dist:"20 min · 900 m", maps:"https://www.google.com/maps/dir/?api=1&destination=Phare+de+Mean+Ruz+Ploumanac'h&travelmode=walking"},
+  {name:"Sentier des douaniers (GR34)", dist:"départ immédiat", maps:"https://www.google.com/maps/dir/?api=1&destination=Sentier+des+Douaniers+Ploumanac'h&travelmode=walking"},
+  {name:"La Cotriade (restaurant)", dist:"5 min · 300 m", maps:"https://www.google.com/maps/dir/?api=1&destination=La+Cotriade+Ploumanac'h&travelmode=walking"}
 ];
 
 function cbsDetectBrowserLang() {
@@ -1356,6 +1436,9 @@ function applyLang(l) {
                       window.__cbsTides || (typeof TIDES !== 'undefined' ? TIDES : null));
     }
   } catch(e){}
+  try { if (typeof renderPois === 'function') renderPois(); } catch(e){}
+  try { if (typeof cbsUpdateWeatherSuggest === 'function') cbsUpdateWeatherSuggest(); } catch(e){}
+  try { if (typeof renderEvents === 'function') renderEvents(__allEvents || window.__cbsEvents || []); } catch(e){}
   try { localStorage.setItem('cbs-lang', l); } catch(e){}
 }
 
@@ -1555,6 +1638,8 @@ async function cbsRefreshToday(eventsList, tidesRows) {
     else if (code <= 82) icon = '🌦️';
     else icon = '⛈️';
     el.textContent = icon + ' ' + t + '°';
+    window.__cbsWeatherCode = code;
+    try { cbsUpdateWeatherSuggest(); } catch(e){}
   } catch(e) {
     el.textContent = '—';
   }
@@ -1566,21 +1651,158 @@ async function cbsRefreshToday(eventsList, tidesRows) {
 })();
 
 
+
+/* ---- POI list ---- */
+function renderPois() {
+  var ul = document.getElementById('poiList');
+  if (!ul || typeof POIS === 'undefined') return;
+  var openLbl = {fr:'Maps',en:'Maps',it:'Maps',es:'Maps',de:'Maps',br:'Maps'};
+  ul.innerHTML = POIS.map(function(p){
+    return '<li class="poi-item"><div><strong>'+p.name+'</strong><small>'+p.dist+'</small></div>'+
+      '<a class="poi-meta" href="'+p.maps+'" target="_blank" rel="noopener">'+(openLbl[lang]||'Maps')+' →</a></li>';
+  }).join('');
+}
+try { renderPois(); } catch(e){}
+
+/* ---- Event filter Aujourd'hui / Demain / Semaine ---- */
+var __evFilter = 'today';
+var __allEvents = [];
+
+function cbsParseEventDayNum(label) {
+  var m = String(label||'').match(/(\d{1,2})/);
+  return m ? parseInt(m[1],10) : null;
+}
+function cbsEventMatchesFilter(e, filter) {
+  var dayLabel = Array.isArray(e) ? e[0] : (e.day || '');
+  var n = cbsParseEventDayNum(dayLabel);
+  if (n == null) return filter === 'week';
+  var now = new Date();
+  var today = now.getDate();
+  var tom = new Date(now); tom.setDate(today + 1); var tomorrow = tom.getDate();
+  if (filter === 'today') return n === today;
+  if (filter === 'tomorrow') return n === tomorrow;
+  return true; // week
+}
+function renderEvents(list) {
+  if (Array.isArray(list) && list.length) __allEvents = list;
+  var src = __allEvents.length ? __allEvents : (list || []);
+  var filtered = src.filter(function(e){ return cbsEventMatchesFilter(e, __evFilter); });
+  var box = document.getElementById('eventsList');
+  if (!box) return;
+  if (!filtered.length) {
+    var empty = {fr:'Aucune animation pour ce filtre.',en:'No events for this filter.',it:'Nessun evento.',es:'Ningún evento.',de:'Keine Veranstaltungen.',br:'Fest ebet.'};
+    box.innerHTML = '<li class="ev-item"><span style="color:var(--mute)">'+(empty[lang]||empty.fr)+'</span></li>';
+    return;
+  }
+  box.innerHTML = filtered.map(function(e){
+    var day = Array.isArray(e) ? e[0] : (e.day || '');
+    var title = Array.isArray(e) ? e[1] : (e.title || '');
+    var detail = Array.isArray(e) ? e[2] : (e.detail || '');
+    var hl = (__evFilter === 'today') ? ' today-hl' : '';
+    return '<li class="ev-item'+hl+'"><span class="day-tag">'+day+'</span><span><strong>'+title+'</strong><br><small style="color:var(--mute)">'+detail+'</small></span></li>';
+  }).join('');
+}
+(function initEvFilters(){
+  var bar = document.getElementById('evFilters');
+  if (!bar) return;
+  bar.querySelectorAll('[data-ev]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      __evFilter = btn.getAttribute('data-ev') || 'week';
+      bar.querySelectorAll('[data-ev]').forEach(function(b){ b.classList.toggle('on', b===btn); });
+      renderEvents(__allEvents);
+    });
+  });
+})();
+
+/* ---- Weather suggestions ---- */
+window.__cbsWeatherCode = null;
+function cbsIsRainyCode(code) {
+  if (code == null) return false;
+  // WMO: drizzle/rain/snow/thunderstorm
+  return (code >= 51 && code <= 67) || (code >= 71 && code <= 77) || (code >= 80 && code <= 99);
+}
+function cbsUpdateWeatherSuggest() {
+  var box = document.getElementById('wxSuggest');
+  var title = document.getElementById('wxSuggestTitle');
+  var body = document.getElementById('wxSuggestBody');
+  if (!box) return;
+  var code = window.__cbsWeatherCode;
+  if (code == null) { box.classList.remove('on'); return; }
+  var rainy = cbsIsRainyCode(code);
+  var T = {
+    fr: rainy
+      ? {t:'Il semble pluvieux', b:'Idées à l\'abri : Forum de Trégastel, Aquarium marin, Planétarium / Cité des Télécoms (Pleumeur-Bodou), bowling Lannion.'}
+      : {t:'Beau temps pour sortir', b:'Balade plage & oratoire, phare Mean Ruz, sentier des douaniers — ou marché du jour.'},
+    en: rainy
+      ? {t:'Looks rainy', b:'Indoor ideas: Trégastel Forum, Marine Aquarium, Planetarium / Telecoms museum, Lannion bowling.'}
+      : {t:'Nice weather to go out', b:'Beach & oratory walk, Mean Ruz lighthouse, customs path — or today\'s market.'},
+    it: rainy
+      ? {t:'Sembra piovoso', b:'Idee al coperto: Forum, Acquario, Planetario, bowling.'}
+      : {t:'Bel tempo per uscire', b:'Spiaggia e oratorio, faro Mean Ruz, sentiero costiero.'},
+    es: rainy
+      ? {t:'Parece lluvia', b:'Ideas bajo techo: Forum, Acuario, Planetario, bolos.'}
+      : {t:'Buen tiempo para salir', b:'Playa y oratorio, faro Mean Ruz, sendero costero.'},
+    de: rainy
+      ? {t:'Sieht nach Regen aus', b:'Ideen drinnen: Forum, Aquarium, Planetarium, Bowling.'}
+      : {t:'Schönes Wetter zum Rausgehen', b:'Strand & Oratorium, Leuchtturm Mean Ruz, Küstenweg.'},
+    br: rainy
+      ? {t:'Glav a zo moarvat', b:'Soiñjoù dindan toenn : Forum, Aquarium, Planetarium, bowling.'}
+      : {t:'Amzer vat da vont er-maez', b:'Traezhenn & oratori, tour-tan Mean Ruz, hent an douanierien.'}
+  };
+  var msg = T[lang] || T.fr;
+  if (title) title.textContent = (rainy ? '🌧️ ' : '☀️ ') + msg.t;
+  if (body) body.textContent = msg.b;
+  box.classList.add('on');
+}
+
+/* ---- Send confirmation modal ---- */
+function cbsShowSendModal(ok, summary) {
+  var bd = document.getElementById('sendModalBackdrop');
+  var modal = document.getElementById('sendModal');
+  var ico = document.getElementById('sendModalIco');
+  var title = document.getElementById('sendModalTitle');
+  var desc = document.getElementById('sendModalDesc');
+  var sum = document.getElementById('sendModalSum');
+  var hint = document.getElementById('sendModalHint');
+  if (!bd) return;
+  var okT = {
+    fr:{t:'Demande bien envoyée', d:'La réception a reçu votre message. Elle vous répondra dès que possible.', h:'Urgence (taxi, etc.) : appelez aussi la réception au +33 2 96 91 40 87.'},
+    en:{t:'Request sent', d:'Reception has received your message and will reply as soon as possible.', h:'Urgent (taxi, etc.): also call reception at +33 2 96 91 40 87.'},
+    it:{t:'Richiesta inviata', d:'La reception ha ricevuto il messaggio.', h:'Urgenza: chiamate anche la reception.'},
+    es:{t:'Petición enviada', d:'Recepción ha recibido su mensaje.', h:'Urgencia: llame también a recepción.'},
+    de:{t:'Anfrage gesendet', d:'Die Rezeption hat Ihre Nachricht erhalten.', h:'Dringend: rufen Sie auch die Rezeption an.'},
+    br:{t:'Goulenn kaset', d:'An degemer en deus resevet ho kemennadenn.', h:'Dreist-holl : galvit ivez an degemer.'}
+  };
+  var errT = {
+    fr:{t:'Envoi impossible', d:'La demande n\'a pas pu être transmise automatiquement. Appelez la réception.', h:''},
+    en:{t:'Could not send', d:'The request could not be sent automatically. Please call reception.', h:''},
+    it:{t:'Invio non riuscito', d:'Chiamate la reception.', h:''},
+    es:{t:'No se pudo enviar', d:'Llame a recepción.', h:''},
+    de:{t:'Senden fehlgeschlagen', d:'Bitte Rezeption anrufen.', h:''},
+    br:{t:'Kas c\'hwitet', d:'Galvit an degemer mar plij.', h:''}
+  };
+  var pack = ok ? (okT[lang]||okT.fr) : (errT[lang]||errT.fr);
+  if (modal) modal.classList.toggle('err-mode', !ok);
+  if (ico) ico.textContent = ok ? '✅' : '⚠️';
+  if (title) title.textContent = pack.t;
+  if (desc) desc.textContent = pack.d;
+  if (sum) sum.textContent = summary || '';
+  if (hint) hint.textContent = pack.h || '';
+  bd.classList.add('on');
+}
+(function initSendModal(){
+  var bd = document.getElementById('sendModalBackdrop');
+  var closeBtn = document.getElementById('sendModalClose');
+  function close(){ if (bd) bd.classList.remove('on'); }
+  if (closeBtn) closeBtn.addEventListener('click', close);
+  if (bd) bd.addEventListener('click', function(e){ if (e.target === bd) close(); });
+})();
+
 document.getElementById('marketsList').innerHTML = MARKETS.map(m => `<li class="market-item"><span class="day-tag">${m[0]}</span><span><strong>${m[1]}</strong></span></li>`).join('');
 const LIVE_DATA_CONFIG = {
   eventsUrl: "./animations.json",
   tidesUrl: "./marees.json"
 };
-
-function renderEvents(list) {
-  if (!Array.isArray(list) || !list.length) return;
-  document.getElementById('eventsList').innerHTML = list.map(e => {
-    const day = Array.isArray(e) ? e[0] : (e.day || '');
-    const title = Array.isArray(e) ? e[1] : (e.title || '');
-    const detail = Array.isArray(e) ? e[2] : (e.detail || '');
-    return `<li class="ev-item"><span class="day-tag">${day}</span><span><strong>${title}</strong><br><small style="color:var(--mute)">${detail}</small></span></li>`;
-  }).join('');
-}
 
 function renderTides(rows) {
   if (!Array.isArray(rows) || !rows.length) return;
@@ -1605,7 +1827,7 @@ try { cbsRefreshToday(EVENTS, TIDES); } catch(e){}
       const resEv = await fetch(LIVE_DATA_CONFIG.eventsUrl, { cache: "no-store" });
       if (resEv.ok) {
         const dataEv = await resEv.json();
-        if (Array.isArray(dataEv.items)) renderEvents(dataEv.items);
+        if (Array.isArray(dataEv.items)) { window.__cbsEvents = dataEv.items; renderEvents(dataEv.items); }
       }
     } catch (e) {}
   }
@@ -1629,10 +1851,13 @@ try { cbsRefreshToday(EVENTS, TIDES); } catch(e){}
   } catch(e){}
 })();
 document.getElementById('walksGrid').innerHTML = WALKS.map(w => {
-  const d = w.dist || w[0], t = w.title || w[1], desc = w.desc || w[2], dur = w.dur || '', maps = w.maps || '';
+  const d = w.dist || w[0], t = w.title || w[1], desc = w.desc || w[2], dur = w.dur || '', maps = w.maps || '', elev = w.elev || '';
   const link = maps ? `<a href="${maps}" target="_blank" rel="noopener" style="font-size:12.5px;color:var(--coral);font-weight:600">Maps →</a>` : '';
-  return `<div class="walk-card"><div class="km">${d}</div><div class="dur">${dur}</div><h4>${t}</h4><p>${desc}</p>${link}</div>`;
+  const elevHtml = elev ? `<div class="dur">${elev}</div>` : '';
+  return `<div class="walk-card"><div class="km">${dur || d}</div><div class="dur">${d}${elev ? ' · ' + elev : ''}</div><h4>${t}</h4><p>${desc}</p>${link}</div>`;
 }).join('');
+try { renderPois(); } catch(e){}
+try { cbsUpdateWeatherSuggest(); } catch(e){}
 
 const RESTO_BOOKING_URL = "https://bookings.zenchef.com/results?rid=366089&pid=1001";
 
@@ -1806,10 +2031,12 @@ ${msgVal}`.trim();
     recapText.textContent = summaryTxt;
     document.getElementById('fMsg').value = '';
     showToast(I18N[lang].sentToast);
+    try { cbsShowSendModal(true, summaryTxt); } catch(e){}
   } catch (err) {
     recapBox.classList.add('on', 'err');
     recapHeading.textContent = I18N[lang].errSend;
     recapText.textContent = summaryTxt;
+    try { cbsShowSendModal(false, summaryTxt); } catch(e){}
   } finally {
     submitBtn.disabled = false;
     submitBtn.textContent = originalLabel;
