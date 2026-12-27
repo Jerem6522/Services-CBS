@@ -1,41 +1,41 @@
 {
-  "updatedAt": "2026-12-26T17:00:00+01:00",
-  "source": "Informations_pratiques_21-27_decembre_2026.pdf",
+  "updatedAt": "2026-12-27T19:39:00+01:00",
+  "source": "Informations_pratiques_28_decembre-03_janvier_2027.pdf",
   "items": [
     {
-      "day": "Lun 21",
-      "title": "Noël en folie au centre-ville",
-      "detail": "Concerts 11h, 15h, 16h · poneys, maquillage 15h-18h · Marché Trégastel place Sainte-Anne (matin)"
+      "day": "Lun 28",
+      "title": "Le village de Noël de Lannion",
+      "detail": "Ambiance de fin d'année"
     },
     {
-      "day": "Mar 22",
-      "title": "La Locomotive de Noël",
-      "detail": "15h, 16h et 17h · Centre-ville Perros · Session irlandaise au Café Breton · Marchés Trébeurden et Paimpol (matin)"
+      "day": "Mar 29",
+      "title": "Apéro concert",
+      "detail": "Pub le Britannia – Perros-Guirec"
     },
     {
-      "day": "Mer 23",
-      "title": "Parade lumineuse & Parade des enfants",
-      "detail": "Parade lumineuse 17h et 18h · Parade des enfants 15h-16h30 · Atelier aquarelle enfants · Marché la Rade (7h-14h)"
+      "day": "Mer 30",
+      "title": "Balade littorale sur le sentier des douaniers GR34",
+      "detail": "Découvertes des rochers de Ploumanac'h"
     },
     {
-      "day": "Jeu 24",
-      "title": "Père Noël à son chalet",
-      "detail": "15h-18h · Centre-ville Perros · Marché Lannion centre-ville (matin)"
+      "day": "Jeu 31",
+      "title": "Nouvel An – DJ Set",
+      "detail": "Café Breton - Perros-Guirec"
     },
     {
-      "day": "Ven 25",
-      "title": "Déjeuner de Noël à La Table de mon Père",
-      "detail": "Castel Beau Site (sur réservation) · Marché place des Halles (à confirmer, Noël)"
+      "day": "Ven 01",
+      "title": "Le Grand Bain de Trestraou",
+      "detail": "Rendez-vous traditionnel du nouvel an à Perros-Guirec"
     },
     {
-      "day": "Sam 26",
-      "title": "Grande finale : Parade Bekajams",
-      "detail": "17h30 · Centre-ville Perros · Marché Guingamp (matin)"
+      "day": "Sam 02",
+      "title": "Exposition « Homard » aquarium marin",
+      "detail": "Met en lumière les merveilles de l'océan - Trégastel"
     },
     {
-      "day": "Dim 27",
-      "title": "Grandes marées (coefficient 96)",
-      "detail": "Basse mer à 15h09 : balade sur l'estran · Marché la Clarté (7h-14h)"
+      "day": "Dim 03",
+      "title": "Le langage figuré - Autours de Jules Gros",
+      "detail": "Domaine de la Roche-Jagu - Ploëzal"
     }
   ]
 }
