@@ -60,8 +60,8 @@ header{position:relative;background:var(--sea);color:#fff;overflow:hidden;border
   border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:3px;gap:2px;
 }
 .lang-pill button{
-  font:600 11px Jost,sans-serif;color:rgba(255,255,255,.9);
-  background:none;border:0;border-radius:999px;padding:5px 7px;cursor:pointer;transition:.2s;
+  font:600 11.5px Jost,sans-serif;color:rgba(255,255,255,.9);
+  background:none;border:0;border-radius:999px;padding:5px 8px;cursor:pointer;transition:.2s;
 }
 .lang-pill button[aria-pressed=true]{background:#fff;color:var(--sea)}
 header svg{display:block;width:100%;height:auto;max-height:230px;min-height:175px;object-fit:cover}
@@ -281,7 +281,6 @@ footer strong{font-family:Marcellus,serif;color:var(--ink);font-size:15px;displa
 .resto-row{padding:7px 0;border-bottom:1px dashed var(--line);font-size:14px}
 .resto-row:last-child{border-bottom:0}
 
-
 .sub-link-card{cursor:pointer;transition:border-color .16s ease,transform .16s ease}
 .sub-link-card:hover{border-color:var(--coral);transform:translateY(-1px)}
 .sub-link-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}
@@ -289,15 +288,13 @@ footer strong{font-family:Marcellus,serif;color:var(--ink);font-size:15px;displa
 .sub-link-cta{font-size:13px;font-weight:600;color:var(--coral)}
 .photo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
 .photo-tile{margin:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg)}
-.photo-tile svg,.photo-tile img{display:block;width:100%;height:auto}
+.photo-tile svg{display:block;width:100%;height:auto}
 .photo-tile figcaption{padding:8px 12px;font-size:13px;color:var(--mute)}
 .clef-badge{display:inline-flex;align-items:center;gap:8px;background:var(--sea-soft);color:var(--sea);font-weight:600;font-size:13.5px;padding:7px 14px;border-radius:999px}
 :root[data-theme=dark] .clef-badge{color:#e6f2f6}
 
-
 .walk-tile-link{cursor:pointer;transition:border-color .16s ease,transform .16s ease}
 .walk-tile-link:hover{border-color:var(--coral);transform:translateY(-2px)}
-
 </style>
 </head>
 <body>
@@ -308,7 +305,6 @@ footer strong{font-family:Marcellus,serif;color:var(--ink);font-size:15px;displa
       <span class="logo">Castel Beau Site</span>
       <div class="lang-pill" role="group" aria-label="Language">
         <button data-lang="fr" aria-pressed="true">FR</button>
-        <button data-lang="br" aria-pressed="false">BR</button>
         <button data-lang="en" aria-pressed="false">EN</button>
         <button data-lang="it" aria-pressed="false">IT</button>
         <button data-lang="es" aria-pressed="false">ES</button>
@@ -534,6 +530,7 @@ footer strong{font-family:Marcellus,serif;color:var(--ink);font-size:15px;displa
 
       <div class="card">
         <h3 data-i="tidesTitle">Marées à Ploumanac'h</h3>
+        <p id="tidesWeekLabel" style="margin:-4px 0 10px;color:var(--mute);font-size:13px"></p>
         <div class="table-wrap">
           <table>
             <thead><tr><th data-i="thDay">Jour</th><th data-i="thHigh">Pleine mer</th><th data-i="thLow">Basse mer</th><th>Coef.</th></tr></thead>
@@ -544,6 +541,7 @@ footer strong{font-family:Marcellus,serif;color:var(--ink);font-size:15px;displa
 
       <div class="card">
         <h3 data-i="eventsTitle">Animations de la semaine</h3>
+        <p id="eventsWeekLabel" style="margin:-4px 0 10px;color:var(--mute);font-size:13px"></p>
         <ul class="ev-list" id="eventsList"></ul>
       </div>
 
@@ -610,7 +608,6 @@ footer strong{font-family:Marcellus,serif;color:var(--ink);font-size:15px;displa
       </div>
     </section>
 
-
     <!-- SUB-PAGE: RESTAURANTS RECOMMANDÉS -->
     <section class="view" id="view-sub-restaurants">
       <div class="btn-row" style="margin-top:0;margin-bottom:12px">
@@ -641,12 +638,28 @@ footer strong{font-family:Marcellus,serif;color:var(--ink);font-size:15px;displa
         <p id="cbsHistoryPageText" style="margin:0 0 14px;color:var(--mute);font-size:15px"></p>
         <div class="photo-grid">
           <figure class="photo-tile">
-            <img src="castel-facade.jpg" alt="Façade du Castel Beau Site face à la plage de Saint-Guirec" loading="lazy" style="display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover">
+            <svg viewBox="0 0 600 340" role="img" aria-label="Façade historique face à Saint-Guirec">
+              <defs><linearGradient id="hSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f3b4c"/><stop offset="1" stop-color="#4f8fa3"/></linearGradient></defs>
+              <rect width="600" height="340" fill="url(#hSky)"/>
+              <rect x="90" y="95" width="420" height="165" rx="8" fill="#fbf8f5"/>
+              <path d="M70 102 L300 45 L530 102 Z" fill="#c4513b"/>
+              <rect x="130" y="125" width="52" height="72" rx="4" fill="#0f3b4c"/>
+              <rect x="215" y="125" width="52" height="72" rx="4" fill="#0f3b4c"/>
+              <rect x="333" y="125" width="52" height="72" rx="4" fill="#0f3b4c"/>
+              <rect x="418" y="125" width="52" height="72" rx="4" fill="#0f3b4c"/>
+              <rect y="260" width="600" height="80" fill="#efd3c8"/>
+            </svg>
             <figcaption>Façade Belle Époque face à la plage de Saint-Guirec</figcaption>
           </figure>
           <figure class="photo-tile">
-            <img src="phare-ploumanach.jpg" alt="Phare de Mean Ruz et granit rose de Ploumanac'h" loading="lazy" style="display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover">
-            <figcaption>Phare de Mean Ruz &amp; granit rose de Ploumanac'h</figcaption>
+            <svg viewBox="0 0 600 340" role="img" aria-label="Rochers de granit rose et chapelle">
+              <defs><linearGradient id="rSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6c9b4"/><stop offset="1" stop-color="#0f3b4c"/></linearGradient></defs>
+              <rect width="600" height="340" fill="url(#rSky)"/>
+              <path d="M0 245 Q200 220 600 250 V340 H0Z" fill="#0f3b4c"/>
+              <path d="M40 280 C90 190 190 185 250 275 Z" fill="#c98a78"/>
+              <path d="M360 285 C430 175 540 170 600 265 V340 H360Z" fill="#b97b6b"/>
+            </svg>
+            <figcaption>Granit rose &amp; oratoire de Saint-Guirec à 100 m</figcaption>
           </figure>
         </div>
       </div>
@@ -691,7 +704,6 @@ footer strong{font-family:Marcellus,serif;color:var(--ink);font-size:15px;displa
       <span class="modal-lang-lbl" data-i="modalLangLbl">Langue</span>
       <div class="modal-lang-pill" role="group" aria-label="Modal language">
         <button type="button" data-lang="fr" aria-pressed="true">FR</button>
-        <button type="button" data-lang="br" aria-pressed="false">BR</button>
         <button type="button" data-lang="en" aria-pressed="false">EN</button>
         <button type="button" data-lang="it" aria-pressed="false">IT</button>
         <button type="button" data-lang="es" aria-pressed="false">ES</button>
@@ -1027,55 +1039,6 @@ const I18N = {
     errNoEndpoint:"Die automatische Sende-Adresse (webhookUrl) ist noch nicht eingerichtet.",
     errSend:"Automatisches Senden fehlgeschlagen. Bitte erneut versuchen oder die Rezeption anrufen (+33 2 96 91 40 87).",
     navHome:"Start", navSrv:"Service", navResto:"Essen", navDisc:"Entdecken", navReq:"Anfrage"
-  },
-  br: {
-    welcome:"Degemer mat", subtitle:"An ostal a-bezh war ho pellgomz, dirak traezhenn Sant-Gwireg.", roomLbl:"Kambr", modalLangLbl:"Yezh",
-    roomToFill:"Da leuniañ", modalRoomTitle:"Niverenn ho kambr",
-    modalRoomDesc:"Merkit ho kambr (101–111, 201–211 pe 301–311) evit leuniañ ho koulennoù a-raok.",
-    modalConfirmBtn:"Kadarnaat ar gambr", modalSkipBtn:"Kenderc'hel hep niverenn kambr evit ar mare",
-    roomErrorMsg:"Kambroù hegerz : 101 da 111, 201 da 211 pe 301 da 311.",
-    qTable:"Mirout un daol", qServices:"Servijoù an ostal", qServicesSub:"Degemer, dilhad, parkerez",
-    qResto:"Presti & Bar", qRestoSub:"Eurioù, goûter, plankennoù", qDiscover:"Dizoleiñ", qDiscoverSub:"Morioù, marc'hadoù, baleadennoù",
-    essentialsTitle:"An dra bouezus d'ur sell", checkInOutLbl:"Dont / Mont kuit", lateCoSub:"Mont kuit diwezhat war goulenn",
-    free:"Digoust", wifiNoPwd:"Ger-tremen ebet", receptionLbl:"Degemer",
-    nightAccessTitle:"Mont-tre goude hanternoz", nightAccessDesc:"An dorioù pennañ a serzh da 00e00. Implijit kod an nor e-kichen ar parkerez :",
-    doorParkingLbl:"Nor e-kichen ar parkerez", copyBtn:"Eilañ", copied:"Eilet !",
-    callRecTitle:"Mont e darempred gant an degemer",
-    callRecDesc:"Pellgomz pe merkit 9 gant ar pellgomz er gambr",
-    callBtn:"Pellgomz",
-    srvTitle:"Servijoù an ostal", srvSub:"Kambroù dirak Aod ar Vein Ruz · Degemer 24e/24, 7d/7.",
-    srvReception:"Eurioù & darempred an degemer", srvReceptionText:"Digor 24e/24 ha 7d/7.", srvDoors:"An dorioù pennañ a serzh da 00e00.",
-    askBtn:"Ober ur goulenn", srvRoomService:"Servij er gambr", srvRoomServiceText:"Hegerz e-pad eurioù ar preti hag ar bar. Galvit an degemer evit urzhiañ.",
-    srvLuggage:"Mirerezh ar sakadoù", srvLuggageText:"Digoust en degemer a-raok ho erru (16e) ha goude ho kuitaat (11e).",
-    srvWakeup:"Servij dihuniñ", srvWakeupText:"Programmit ho tihuniñ e-kichen an degemer pe dre ar furmskrid.",
-    srvLaundry:"Gwaskañ dilhad", srvLaundryText:"Servij hegerz : er c'habined e kaver ur sac'h ha ur bajenn da leuniañ. Sac'h da zegas en degemer a-raok 10e00 evit bezañ distroet an deiz war-lerc'h.",
-    srvPillows:"Pilhaueroù & goloioù ouzhpenn", srvPillowsText:"Hegerz war goulenn evit ur c'honfort gwelloc'h.",
-    srvParking:"Titouroù war ar parkerez", srvParkingText:"Parkerez prevez war mirout : 10 € / noz (15 € eus Ebrel da Viz Here).",
-    srvPets:"Politikerezh al loened", srvPetsText:"Al loened-ti a zo degemeret : ouzhpenn 25 €.",
-    srvCheckout:"Check-out : eurioù & mont kuit diwezhat", srvCheckoutText:"Mont kuit a-raok 11e00. Mont kuit diwezhat 50 € hervez an hegerzded.",
-    restoSub:"La Table de mon Père & Castel Bar, dirak ar mor.", hoursTitle:"Eurioù digoradur",
-    hBreakfast:"Lein (buffet)", hBistro:"Preti bistronomel", hSnack:"Plankennoù (formajoù, charcuterie, istr)",
-    hGouter:"Goûter ar c'heginer-pâtissier", hGastro:"Preti gastronomel",
-    snackNote:"Plankennoù hegerz hep mirout. Lein : 27 € (15 € < 13 vloaz).",
-    menuDinner:"Kartenn an diner", menuDinnerText:"Keginerezh breizhat douar & mor gant ar c'heginer Nicolas Le Luyer evit an diner.", openPdfDinner:"Sellout ouzh kartenn an diner (PDF)",
-    menuLunch:"Kartenn ar merenn", menuLunchText:"Kinnigoù an deiz kreiz dirak ar mor e La Table de mon Père.", openPdfLunch:"Sellout ouzh kartenn ar merenn (PDF)",
-    menuBar:"Kartenn ar bar", menuBarText:"Cocktails, gwinioù, champagn, bierioù breizhat ha butunoù tomm dirak ar mor.", openPdfBar:"Sellout ouzh kartenn ar bar (PDF)",
-    optTable:"Taol – La Table de mon Père (mirout en-linenn)", optGouter:"Goûter e Castel Bar",
-    optMenage:"Toulziennoù, pilhauer, golo", optReveil:"Servij dihuniñ",
-    optTaxi:"Taxi (hervez an hegerzded)", optSept:"Gweladennoù an Inizi Seizh (hervez an hegerzded)", optAutre:"Goulenn all",
-    gouterInfoTitle:"Goûter e Castel Bar", gouterInfoDesc:"Hegerz er bar eus 15e00 da 17e30 hep mirout (goulenn ebet da gas).",
-    tableRedirectDesc:"Ar mirout taol a zo graet war-eeun dre al liamm mirout en-linenn La Table de mon Père.",
-    menuSnack:"Kartenn ar snacking & goûter", menuSnackText:"Plankennoù 11e00 – 21e00 (hep mirout). Goûter 15e00 – 17e30.",
-    chefSuggestions:"Kinnigoù ar c'heginer", chefSuggestionsText:"Hervez ar pesketañ eus an deiz hag ar c'houlz-amzer.",
-    discTitle:"Dizoleiñ Ploumanac'h", marketsTitle:"Marc'hadoù tro-dro", tidesTitle:"Morioù e Ploumanac'h",
-    thDay:"Deiz", thHigh:"Mor uhel", thLow:"Mor izel", eventsTitle:"Festoù ar sizhun", walksTitle:"Da zizoleiñ war droad",
-    reqTitle:"Ur goulenn ?", reqSub:"Kaset war-eeun d'an degemer (war an app ha dre postel) hep digeriñ ho posteloù.",
-    fType:"Ho koulenn", fRoom:"Kambr", fGuests:"Tud", fDate:"Deiz", fTime:"Eur", fMsg:"Resisadurioù",
-    fSubmit:"Kas ma goulenn", sending:"O kas…",
-    recapSentTitle:"Goulenn kaset d'an degemer :", sentToast:"Goulenn kaset !",
-    errNoEndpoint:"Chomlec'h kas emgefreek (webhookUrl) n'eo ket kefluniet c'hoazh er restr.",
-    errSend:"Ur gudenn a zo bet gant ar c'has emgefreek. Klaskit adarre pe galvit an degemer (+33 2 96 91 40 87).",
-    navHome:"Degemer", navSrv:"Servijoù", navResto:"Taol", navDisc:"Dizoleiñ", navReq:"Goulenn"
   }
 };
 
@@ -1089,24 +1052,26 @@ const MARKETS = [
   ["Dimanche / Sun", "Perros-Guirec – La Clarté"]
 ];
 
+const WEEK_LABEL = "Semaine du 28 décembre 2026 au 03 janvier 2027";
+
 const TIDES = [
-  ["Lun 21","03h25 · 15h55","09h45 · 22h13",66],
-  ["Mar 22","04h25 · 16h54","10h44 · 23h10",77],
-  ["Mer 23","05h19 · 17h50","11h40",87],
-  ["Jeu 24","06h12 · 18h44","00h04 · 12h33",95],
-  ["Ven 25","07h03 · 19h36","00h56 · 13h25",99],
-  ["Sam 26","07h53 · 20h26","01h47 · 14h16",99],
-  ["Dim 27","08h40 · 21h09","02h39 · 15h09",96]
+  ["Lun 28","09h30 / 22h03","03h25 / 15h53",89],
+  ["Mar 29","10h17 / 22h50","04h13 / 16h40",78],
+  ["Mer 30","11h03 / 23h38","05h00 / 17h28",67],
+  ["Jeu 31","11h53","05h49 / 18h19",55],
+  ["Ven 01","00h31 / 12h51","06h44 / 19h19",51],
+  ["Sam 02","01h33 / 14h00","07h50 / 20h28",45],
+  ["Dim 03","02h42 / 15h13","09h02 / 21h37",46]
 ];
 
 const EVENTS = [
-  ["Lun 21","Noël en folie au centre-ville","Concerts 11h, 15h, 16h · poneys, maquillage"],
-  ["Mar 22","Locomotive de Noël","15h, 16h, 17h · Session irlandaise au Café Breton"],
-  ["Mer 23","Parade lumineuse","17h et 18h · Atelier aquarelle enfants"],
-  ["Jeu 24","Parade des enfants","15h – 16h30 · Père Noël à son chalet"],
-  ["Ven 25","Déjeuner de Noël","La Table de mon Père (sur réservation)"],
-  ["Sam 26","Grande finale : Parade Bekajams","17h30 · Centre-ville de Perros-Guirec"],
-  ["Dim 27","Grandes marées (coef. 96)","Basse mer 15h09 · balade sur l'estran"]
+  ["Lun 28","Le village de Noël de Lannion","Ambiance de fin d'année"],
+  ["Mar 29","Apéro concert","Pub le Britannia – Perros-Guirec"],
+  ["Mer 30","Balade littorale sur le sentier des douaniers GR34","Découvertes des rochers de Ploumanac'h"],
+  ["Jeu 31","Nouvel An – DJ Set","Café Breton - Perros-Guirec"],
+  ["Ven 01","Le Grand Bain de Trestraou","Rendez-vous traditionnel du nouvel an à Perros-Guirec"],
+  ["Sam 02","Exposition « Homard » aquarium marin","Met en lumière les merveilles de l'océan - Trégastel"],
+  ["Dim 03","Le langage figuré - Autours de Jules Gros","Domaine de la Roche-Jagu - Ploëzal"]
 ];
 
 const WALKS = [
@@ -1146,8 +1111,10 @@ const LIVE_DATA_CONFIG = {
   tidesUrl: "./marees.json"
 };
 
-function renderEvents(list) {
+function renderEvents(list, weekLabel) {
   if (!Array.isArray(list) || !list.length) return;
+  const lblEl = document.getElementById('eventsWeekLabel');
+  if (lblEl) lblEl.textContent = weekLabel || WEEK_LABEL;
   document.getElementById('eventsList').innerHTML = list.map(e => {
     const day = Array.isArray(e) ? e[0] : (e.day || '');
     const title = Array.isArray(e) ? e[1] : (e.title || '');
@@ -1156,8 +1123,10 @@ function renderEvents(list) {
   }).join('');
 }
 
-function renderTides(rows) {
+function renderTides(rows, weekLabel) {
   if (!Array.isArray(rows) || !rows.length) return;
+  const lblEl = document.getElementById('tidesWeekLabel');
+  if (lblEl) lblEl.textContent = weekLabel || WEEK_LABEL;
   document.getElementById('tidesBody').innerHTML = rows.map(t => {
     const day = Array.isArray(t) ? t[0] : (t.day || '');
     const high = Array.isArray(t) ? t[1] : (t.high || '');
@@ -1167,8 +1136,8 @@ function renderTides(rows) {
   }).join('');
 }
 
-renderEvents(EVENTS);
-renderTides(TIDES);
+renderEvents(EVENTS, WEEK_LABEL);
+renderTides(TIDES, WEEK_LABEL);
 
 (async function loadWeeklyDiscoverData() {
   if (LIVE_DATA_CONFIG.eventsUrl) {
@@ -1176,7 +1145,7 @@ renderTides(TIDES);
       const resEv = await fetch(LIVE_DATA_CONFIG.eventsUrl, { cache: "no-store" });
       if (resEv.ok) {
         const dataEv = await resEv.json();
-        if (Array.isArray(dataEv.items)) renderEvents(dataEv.items);
+        if (Array.isArray(dataEv.items)) renderEvents(dataEv.items, dataEv.weekLabel);
       }
     } catch (e) {}
   }
@@ -1185,7 +1154,7 @@ renderTides(TIDES);
       const resTi = await fetch(LIVE_DATA_CONFIG.tidesUrl, { cache: "no-store" });
       if (resTi.ok) {
         const dataTi = await resTi.json();
-        if (Array.isArray(dataTi.rows)) renderTides(dataTi.rows);
+        if (Array.isArray(dataTi.rows)) renderTides(dataTi.rows, dataTi.weekLabel);
       }
     } catch (e) {}
   }
@@ -1356,10 +1325,9 @@ ${msgVal}`.trim();
 <script>
 (function() {
   const FALLBACK_RESTAURANTS = {"updated": "2026", "categories": [{"id": "michelin", "title": {"fr": "1 Étoile Michelin", "en": "1 Michelin Star", "it": "1 Stella Michelin", "es": "1 Estrella Michelin", "de": "1 Michelin-Stern"}, "items": [{"name": "L'Anthocyane", "location": "Centre-ville, Lannion", "phone": "02 96 38 30 49", "closed": "Fermé lundi, mardi, dimanche soir"}, {"name": "Le Manoir de Lan Kerellec", "location": "Trébeurden", "phone": "02 96 15 00 00", "closed": "Fermé lundi, mardi, mercredi midi"}]}, {"id": "gastro", "title": {"fr": "Gastronomique", "en": "Gastronomic", "it": "Gastronomico", "es": "Gastronómico", "de": "Gastronomisch"}, "items": [{"name": "La Cotriade", "location": "Hôtel du Parc, Ploumanac'h", "phone": "02 96 91 40 80", "closed": "Fermé lundi et mardi"}, {"name": "Vivace", "location": "Trébeurden", "phone": "02 96 47 15 52", "closed": "Fermé lundi, mardi et dimanche"}, {"name": "Balafenn", "location": "La Clarté", "phone": "02 56 39 21 15", "closed": "Fermé mardi, mercredi et dimanche"}]}, {"id": "creperie", "title": {"fr": "Crêperie", "en": "Crêperie", "it": "Crêperie", "es": "Crepería", "de": "Crêperie"}, "items": [{"name": "Les Flots", "location": "Port de Perros-Guirec", "phone": "02 96 23 04 83", "closed": "Fermé mardi et mercredi"}, {"name": "Les Vieux Gréements", "location": "Port de Perros-Guirec", "phone": "02 96 91 14 99", "closed": "Fermé lundi, mardi hors saison"}, {"name": "Gwinizh Du", "location": "Perros-Guirec", "phone": "06 82 75 38 34", "closed": "Fermé lundi, mardi et dimanche"}, {"name": "Nomad Crêperie", "location": "Trégastel", "phone": "02 96 48 08 44", "closed": "Fermé lundi soir, mardi"}]}, {"id": "traditionnel", "title": {"fr": "Traditionnel ou convivial", "en": "Traditional or convivial", "it": "Tradizionale o conviviale", "es": "Tradicional o acogedor", "de": "Traditionell & gemütlich"}, "items": [{"name": "Le Men Ruz", "location": "Ancien Duplex, port Ploumanac'h", "phone": "06 95 22 00 67", "closed": "Fermé lundi et mardi"}, {"name": "L'Atelier", "location": "Avant pont à marée, Ploumanac'h", "phone": "02 96 48 19 28", "closed": "Fermé mardi et mercredi"}, {"name": "Le Ker Louis", "location": "Ploumanac'h", "phone": "02 96 91 69 07", "closed": "Fermé mercredi et jeudi"}, {"name": "Auberge de la Vieille Église", "location": "Trégastel", "phone": "02 96 23 88 31", "closed": "Fermé lundi et mardi"}, {"name": "Le Bistrot de la Rade", "location": "Port de Perros-Guirec", "phone": "02 96 23 11 86", "closed": "Fermé lundi"}, {"name": "Le Jardin des Mômes", "location": "Trébeurden", "phone": "02 96 37 87 82", "closed": "Fermé lundi, mardi et mercredi"}, {"name": "La Table des Rochers", "location": "Port de Ploumanac'h", "phone": "02 96 46 50 08", "closed": "Fermé mercredi, jeudi et vendredi"}, {"name": "Les Bassans", "location": "Perros-Guirec", "phone": "02 96 23 25 42", "closed": ""}, {"name": "La Suite", "location": "Trestraou, Perros-Guirec", "phone": "02 96 49 09 34", "closed": ""}, {"name": "Antan", "location": "Trébeurden", "phone": "06 08 23 24 92", "closed": "Fermé dimanche, lundi et mardi midi"}, {"name": "Le Plongeoir", "location": "Trébeurden", "phone": "02 96 21 46 65", "closed": ""}, {"name": "Fleur de Sel", "location": "Perros-Guirec", "phone": "06 77 23 01 04", "closed": "Fermé lundi et dimanche"}]}, {"id": "seafood", "title": {"fr": "Fruits de mer", "en": "Seafood", "it": "Frutti di mare", "es": "Mariscos", "de": "Meeresfrüchte"}, "items": [{"name": "Le Coste Mor", "location": "Ploumanac'h", "phone": "02 96 91 65 55", "closed": ""}, {"name": "La Marée", "location": "Port de Perros-Guirec", "phone": "02 96 23 34 13", "closed": ""}]}, {"id": "world", "title": {"fr": "Cuisine du monde", "en": "International cuisine", "it": "Cucina internazionale", "es": "Cocina internacional", "de": "Internationale Küche"}, "items": [{"name": "Latitude 48", "location": "Perros-Guirec", "phone": "09 81 15 25 01", "closed": "Fermé lundi midi et dimanche"}]}, {"id": "takeaway", "title": {"fr": "À emporter", "en": "Take-away", "it": "Da asporto", "es": "Para llevar", "de": "Zum Mitnehmen"}, "items": [{"name": "Pizza : Basilico", "location": "Perros-Guirec", "phone": "02 96 14 17 54", "closed": "Fermé lundi et dimanche"}, {"name": "Sushi : Bao Sushis", "location": "Perros-Guirec", "phone": "02 96 15 90 06", "closed": ""}]}]};
-  const FALLBACK_DECOUVRIR = {"markets": [{"dayKey": "mon", "label": "Trégastel — Place Sainte-Anne", "hours": "08h00 – 13h00"}, {"dayKey": "tue", "label": "Trébeurden & Paimpol", "hours": "08h00 – 13h00"}, {"dayKey": "wed", "label": "Perros-Guirec — Port / La Rade", "hours": "07h00 – 14h00"}, {"dayKey": "thu", "label": "Lannion — Centre-ville", "hours": "08h00 – 13h00"}, {"dayKey": "fri", "label": "Perros-Guirec — Place des Halles", "hours": "07h00 – 14h00"}, {"dayKey": "sat", "label": "Guingamp — Centre-ville", "hours": "08h00 – 13h00"}, {"dayKey": "sun", "label": "La Clarté — Place de la Chapelle", "hours": "07h00 – 14h00"}], "days": {"mon": {"fr": "Lundi", "en": "Monday", "it": "Lunedì", "es": "Lunes", "de": "Montag", "br": "Dilun"}, "tue": {"fr": "Mardi", "en": "Tuesday", "it": "Martedì", "es": "Martes", "de": "Dienstag", "br": "Dimeurzh"}, "wed": {"fr": "Mercredi", "en": "Wednesday", "it": "Mercoledì", "es": "Miércoles", "de": "Mittwoch", "br": "Dimerc'her"}, "thu": {"fr": "Jeudi", "en": "Thursday", "it": "Giovedì", "es": "Jueves", "de": "Donnerstag", "br": "Diriaou"}, "fri": {"fr": "Vendredi", "en": "Friday", "it": "Venerdì", "es": "Viernes", "de": "Freitag", "br": "Digwener"}, "sat": {"fr": "Samedi", "en": "Saturday", "it": "Sabato", "es": "Sábado", "de": "Samstag", "br": "Disadorn"}, "sun": {"fr": "Dimanche", "en": "Sunday", "it": "Domenica", "es": "Domingo", "de": "Sonntag", "br": "Disul"}}, "rainyDay": [{"name": "Forum de Trégastel", "place": "Trégastel", "desc": "Espace aqualudique d'eau de mer", "phone": "02 96 15 30 44"}, {"name": "Aquarium marin", "place": "Trégastel", "desc": "Découvrez la faune des mers bretonnes", "phone": "02 96 23 48 58"}, {"name": "Centre aqualudique Ti Dour", "place": "Lannion", "desc": "Espace d'activités aqualudiques et bassin sportif", "phone": "02 96 05 60 60"}, {"name": "Bowling & Laser Game L'Éclipse", "place": "Lannion", "desc": "Bowling, laser game, jeux enfants & vidéo", "phone": "02 96 14 14 74"}, {"name": "Planétarium de Bretagne", "place": "Pleumeur-Bodou", "desc": "Spectacles astronomiques et scientifiques (Parc du Radôme)", "phone": "02 96 15 80 32"}, {"name": "Cité des Télécoms", "place": "Pleumeur-Bodou", "desc": "Histoire des télécommunications (Parc du Radôme)", "phone": "02 96 46 63 80"}, {"name": "Vivons perchés", "place": "Pleumeur-Bodou", "desc": "Accrobranche, parcours aventure en forêt", "phone": "06 22 53 46 45"}, {"name": "Écocentre", "place": "Pleumeur-Bodou", "desc": "Parc ludique familial dédié à l'écologie", "phone": "06 40 56 84 46"}, {"name": "Centre de Découverte du Son", "place": "Cavan", "desc": "Parc de loisirs pour s'amuser avec les sons", "phone": "02 96 54 61 99"}, {"name": "Armoripark", "place": "Bégard", "desc": "Toboggans, tyrolienne, parcours filet", "phone": "02 96 45 36 36"}, {"name": "Distillerie Warenghem", "place": "Lannion", "desc": "Élaboration du Whisky Breton Armorik", "phone": "02 96 37 00 08"}, {"name": "Golf de Saint-Samson", "place": "Pleumeur-Bodou", "desc": "Parcours 18 trous", "phone": "02 96 23 87 34"}, {"name": "Brasserie Philomenn", "place": "Tréguier", "desc": "Découverte de la brasserie et dégustation", "phone": "02 96 92 24 52"}], "historyAndRse": {"history": {"fr": "Construit au début du XXe siècle sur la plage de Saint-Guirec (à 150 m du port de Ploumanac'h), le Castel Beau Site a d'abord été une pension de famille avant de devenir un hôtel 4 étoiles emblématique de la Côte de Granit Rose. Membre de H8 Collection et de Small Luxury Hotels of the World (SLH), il marie boiseries d'origine et confort contemporain.", "en": "Built in the early 20th century on Saint-Guirec Beach (150 m from Ploumanac'h harbour), Castel Beau Site began as a family guesthouse before becoming an iconic 4-star hotel on the Pink Granite Coast. A member of H8 Collection and Small Luxury Hotels of the World (SLH), it blends original woodwork with contemporary comfort.", "it": "Costruito all'inizio del XX secolo sulla spiaggia di Saint-Guirec, il Castel Beau Site è un hotel 4 stelle membro di H8 Collection e Small Luxury Hotels of the World.", "es": "Construido a principios del siglo XX en la playa de Saint-Guirec, el Castel Beau Site es un hotel de 4 estrellas miembro de H8 Collection y Small Luxury Hotels of the World.", "de": "Das Anfang des 20. Jahrhunderts am Strand von Saint-Guirec erbaute Castel Beau Site ist ein 4-Sterne-Hotel und Mitglied von H8 Collection sowie Small Luxury Hotels of the World."}, "rse": {"fr": "Labellisé Clef Verte et partenaire Marque Bretagne & Betterfly, l'hôtel s'engage pour un tourisme durable : gestion responsable des ressources, achats de produits locaux et de saison, réduction des déchets et sensibilisation des équipes et des voyageurs.", "en": "Green Key certified and partner of Marque Bretagne & Betterfly, the hotel is committed to sustainable hospitality: responsible resource management, local seasonal sourcing, waste reduction, and guest & team awareness.", "it": "Certificato Clef Verte (Green Key), l'hotel si impegna per un turismo sostenibile con prodotti locali, gestione delle risorse e riduzione dei rifiuti.", "es": "Certificado con la Llave Verde (Green Key), el hotel apuesta por un turismo sostenible: recursos responsables, productos locales y reducción de residuos.", "de": "Zertifiziert mit dem Green Key (Clef Verte), setzt sich das Hotel für nachhaltigen Tourismus mit regionalen Produkten und verantwortungsvollem Ressourcenmanagement ein."}}};
+  const FALLBACK_DECOUVRIR = {"markets": [{"dayKey": "mon", "label": "Trégastel — Place Sainte-Anne", "hours": "08h00 – 13h00"}, {"dayKey": "tue", "label": "Trébeurden & Paimpol", "hours": "08h00 – 13h00"}, {"dayKey": "wed", "label": "Perros-Guirec — Port / La Rade", "hours": "07h00 – 14h00"}, {"dayKey": "thu", "label": "Lannion — Centre-ville", "hours": "08h00 – 13h00"}, {"dayKey": "fri", "label": "Perros-Guirec — Place des Halles", "hours": "07h00 – 14h00"}, {"dayKey": "sat", "label": "Guingamp — Centre-ville", "hours": "08h00 – 13h00"}, {"dayKey": "sun", "label": "La Clarté — Place de la Chapelle", "hours": "07h00 – 14h00"}], "days": {"mon": {"fr": "Lundi", "en": "Monday", "it": "Lunedì", "es": "Lunes", "de": "Montag"}, "tue": {"fr": "Mardi", "en": "Tuesday", "it": "Martedì", "es": "Martes", "de": "Dienstag"}, "wed": {"fr": "Mercredi", "en": "Wednesday", "it": "Mercoledì", "es": "Miércoles", "de": "Mittwoch"}, "thu": {"fr": "Jeudi", "en": "Thursday", "it": "Giovedì", "es": "Jueves", "de": "Donnerstag"}, "fri": {"fr": "Vendredi", "en": "Friday", "it": "Venerdì", "es": "Viernes", "de": "Freitag"}, "sat": {"fr": "Samedi", "en": "Saturday", "it": "Sabato", "es": "Sábado", "de": "Samstag"}, "sun": {"fr": "Dimanche", "en": "Sunday", "it": "Domenica", "es": "Domingo", "de": "Sonntag"}}, "rainyDay": [{"name": "Forum de Trégastel", "place": "Trégastel", "desc": "Espace aqualudique d'eau de mer", "phone": "02 96 15 30 44"}, {"name": "Aquarium marin", "place": "Trégastel", "desc": "Découvrez la faune des mers bretonnes", "phone": "02 96 23 48 58"}, {"name": "Centre aqualudique Ti Dour", "place": "Lannion", "desc": "Espace d'activités aqualudiques et bassin sportif", "phone": "02 96 05 60 60"}, {"name": "Bowling & Laser Game L'Éclipse", "place": "Lannion", "desc": "Bowling, laser game, jeux enfants & vidéo", "phone": "02 96 14 14 74"}, {"name": "Planétarium de Bretagne", "place": "Pleumeur-Bodou", "desc": "Spectacles astronomiques et scientifiques (Parc du Radôme)", "phone": "02 96 15 80 32"}, {"name": "Cité des Télécoms", "place": "Pleumeur-Bodou", "desc": "Histoire des télécommunications (Parc du Radôme)", "phone": "02 96 46 63 80"}, {"name": "Vivons perchés", "place": "Pleumeur-Bodou", "desc": "Accrobranche, parcours aventure en forêt", "phone": "06 22 53 46 45"}, {"name": "Écocentre", "place": "Pleumeur-Bodou", "desc": "Parc ludique familial dédié à l'écologie", "phone": "06 40 56 84 46"}, {"name": "Centre de Découverte du Son", "place": "Cavan", "desc": "Parc de loisirs pour s'amuser avec les sons", "phone": "02 96 54 61 99"}, {"name": "Armoripark", "place": "Bégard", "desc": "Toboggans, tyrolienne, parcours filet", "phone": "02 96 45 36 36"}, {"name": "Distillerie Warenghem", "place": "Lannion", "desc": "Élaboration du Whisky Breton Armorik", "phone": "02 96 37 00 08"}, {"name": "Golf de Saint-Samson", "place": "Pleumeur-Bodou", "desc": "Parcours 18 trous", "phone": "02 96 23 87 34"}, {"name": "Brasserie Philomenn", "place": "Tréguier", "desc": "Découverte de la brasserie et dégustation", "phone": "02 96 92 24 52"}], "historyAndRse": {"history": {"fr": "Construit au début du XXe siècle sur la plage de Saint-Guirec (à 150 m du port de Ploumanac'h), le Castel Beau Site a d'abord été une pension de famille avant de devenir un hôtel 4 étoiles emblématique de la Côte de Granit Rose. Membre de H8 Collection et de Small Luxury Hotels of the World (SLH), il marie boiseries d'origine et confort contemporain.", "en": "Built in the early 20th century on Saint-Guirec Beach (150 m from Ploumanac'h harbour), Castel Beau Site began as a family guesthouse before becoming an iconic 4-star hotel on the Pink Granite Coast. A member of H8 Collection and Small Luxury Hotels of the World (SLH), it blends original woodwork with contemporary comfort.", "it": "Costruito all'inizio del XX secolo sulla spiaggia di Saint-Guirec, il Castel Beau Site è un hotel 4 stelle membro di H8 Collection e Small Luxury Hotels of the World.", "es": "Construido a principios del siglo XX en la playa de Saint-Guirec, el Castel Beau Site es un hotel de 4 estrellas miembro de H8 Collection y Small Luxury Hotels of the World.", "de": "Das Anfang des 20. Jahrhunderts am Strand von Saint-Guirec erbaute Castel Beau Site ist ein 4-Sterne-Hotel und Mitglied von H8 Collection sowie Small Luxury Hotels of the World."}, "rse": {"fr": "Labellisé Clef Verte et partenaire Marque Bretagne & Betterfly, l'hôtel s'engage pour un tourisme durable : gestion responsable des ressources, achats de produits locaux et de saison, réduction des déchets et sensibilisation des équipes et des voyageurs.", "en": "Green Key certified and partner of Marque Bretagne & Betterfly, the hotel is committed to sustainable hospitality: responsible resource management, local seasonal sourcing, waste reduction, and guest & team awareness.", "it": "Certificato Clef Verte (Green Key), l'hotel si impegna per un turismo sostenibile con prodotti locali, gestione delle risorse e riduzione dei rifiuti.", "es": "Certificado con la Llave Verde (Green Key), el hotel apuesta por un turismo sostenible: recursos responsables, productos locales y reducción de residuos.", "de": "Zertifiziert mit dem Green Key (Clef Verte), setzt sich das Hotel für nachhaltigen Tourismus mit regionalen Produkten und verantwortungsvollem Ressourcenmanagement ein."}}};
   const EXTRA_I18N = {
     fr: { resto2026Title: "Liste de restaurant que nous recommandons", rainyTitle: "Quoi faire quand il pleut", historyTitle: "Histoire du Castel Beau Site", rseTitle: "Engagement RSE & Labels" },
-    br: { resto2026Title: "Roll ar pretiou a ginnigomp", rainyTitle: "Petra ober pa ra glav", historyTitle: "Istor Castel Beau Site", rseTitle: "Engagement RSE & Labels" },
     en: { resto2026Title: "2026 Restaurants Guide", rainyTitle: "Rainy day activities", historyTitle: "History of Castel Beau Site", rseTitle: "CSR & Sustainability" },
     it: { resto2026Title: "Guida ristoranti 2026", rainyTitle: "Cosa fare quando piove", historyTitle: "Storia del Castel Beau Site", rseTitle: "Impegno RSE & Certificazioni" },
     es: { resto2026Title: "Guía de restaurantes 2026", rainyTitle: "Qué hacer cuando llueve", historyTitle: "Historia del Castel Beau Site", rseTitle: "Compromiso RSE" },

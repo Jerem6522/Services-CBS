@@ -28,6 +28,8 @@ jobs:
         run: |
           python3 -m json.tool restaurants.json > /dev/null
           python3 -m json.tool decouvrir.json > /dev/null
+          python3 -m json.tool animations.json > /dev/null
+          python3 -m json.tool marees.json > /dev/null
           echo "JSON validation OK"
 
       - name: Setup Pages

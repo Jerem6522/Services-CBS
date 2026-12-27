@@ -1,13 +1,56 @@
 {
-  "updatedAt": "2026-12-27T19:39:00+01:00",
+  "updatedAt": "2026-12-27T21:11:00+01:00",
+  "weekLabel": "Semaine du 28 décembre 2026 au 03 janvier 2027",
   "port": "Perros-Guirec / Ploumanac'h",
   "rows": [
-    { "day": "Lun 28", "high": "09h30 / 22h03", "low": "03h25 / 15h53", "coef": 89 },
-    { "day": "Mar 29", "high": "10h17 / 22h50", "low": "04h13 / 16h40", "coef": 78 },
-    { "day": "Mer 30", "high": "11h03 / 23h38", "low": "05h00 / 17h28", "coef": 67 },
-    { "day": "Jeu 31", "high": "11h53", "low": "05h49 / 18h19", "coef": 55 },
-    { "day": "Ven 01", "high": "00h31 / 12h51", "low": "06h44 / 19h19", "coef": 51 },
-    { "day": "Sam 02", "high": "01h33 / 14h00", "low": "07h50 / 20h28", "coef": 45 },
-    { "day": "Dim 03", "high": "02h42 / 15h13", "low": "09h02 / 21h37", "coef": 46 }
+    {
+      "day": "Lun 28",
+      "dateLabel": "28/12",
+      "high": "09h30 / 22h03",
+      "low": "03h25 / 15h53",
+      "coef": 89
+    },
+    {
+      "day": "Mar 29",
+      "dateLabel": "29/12",
+      "high": "10h17 / 22h50",
+      "low": "04h13 / 16h40",
+      "coef": 78
+    },
+    {
+      "day": "Mer 30",
+      "dateLabel": "30/12",
+      "high": "11h03 / 23h38",
+      "low": "05h00 / 17h28",
+      "coef": 67
+    },
+    {
+      "day": "Jeu 31",
+      "dateLabel": "31/12",
+      "high": "11h53",
+      "low": "05h49 / 18h19",
+      "coef": 55
+    },
+    {
+      "day": "Ven 01",
+      "dateLabel": "01/01",
+      "high": "00h31 / 12h51",
+      "low": "06h44 / 19h19",
+      "coef": 51
+    },
+    {
+      "day": "Sam 02",
+      "dateLabel": "02/01",
+      "high": "01h33 / 14h00",
+      "low": "07h50 / 20h28",
+      "coef": 45
+    },
+    {
+      "day": "Dim 03",
+      "dateLabel": "03/01",
+      "high": "02h42 / 15h13",
+      "low": "09h02 / 21h37",
+      "coef": 46
+    }
   ]
 }
