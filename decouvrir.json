@@ -42,49 +42,56 @@
       "en": "Monday",
       "it": "Lunedì",
       "es": "Lunes",
-      "de": "Montag"
+      "de": "Montag",
+      "br": "Dilun"
     },
     "tue": {
       "fr": "Mardi",
       "en": "Tuesday",
       "it": "Martedì",
       "es": "Martes",
-      "de": "Dienstag"
+      "de": "Dienstag",
+      "br": "Dimeurzh"
     },
     "wed": {
       "fr": "Mercredi",
       "en": "Wednesday",
       "it": "Mercoledì",
       "es": "Miércoles",
-      "de": "Mittwoch"
+      "de": "Mittwoch",
+      "br": "Dimerc'her"
     },
     "thu": {
       "fr": "Jeudi",
       "en": "Thursday",
       "it": "Giovedì",
       "es": "Jueves",
-      "de": "Donnerstag"
+      "de": "Donnerstag",
+      "br": "Diriaou"
     },
     "fri": {
       "fr": "Vendredi",
       "en": "Friday",
       "it": "Venerdì",
       "es": "Viernes",
-      "de": "Freitag"
+      "de": "Freitag",
+      "br": "Digwener"
     },
     "sat": {
       "fr": "Samedi",
       "en": "Saturday",
       "it": "Sabato",
       "es": "Sábado",
-      "de": "Samstag"
+      "de": "Samstag",
+      "br": "Disadorn"
     },
     "sun": {
       "fr": "Dimanche",
       "en": "Sunday",
       "it": "Domenica",
       "es": "Domingo",
-      "de": "Sonntag"
+      "de": "Sonntag",
+      "br": "Disul"
     }
   },
   "rainyDay": [
@@ -173,14 +180,16 @@
       "en": "Built in the early 20th century on Saint-Guirec Beach (150 m from Ploumanac'h harbour), Castel Beau Site began as a family guesthouse before becoming an iconic 4-star hotel on the Pink Granite Coast. A member of H8 Collection and Small Luxury Hotels of the World (SLH), it blends original woodwork with contemporary comfort.",
       "it": "Costruito all'inizio del XX secolo sulla spiaggia di Saint-Guirec, il Castel Beau Site è un hotel 4 stelle membro di H8 Collection e Small Luxury Hotels of the World.",
       "es": "Construido a principios del siglo XX en la playa de Saint-Guirec, el Castel Beau Site es un hotel de 4 estrellas miembro de H8 Collection y Small Luxury Hotels of the World.",
-      "de": "Das Anfang des 20. Jahrhunderts am Strand von Saint-Guirec erbaute Castel Beau Site ist ein 4-Sterne-Hotel und Mitglied von H8 Collection sowie Small Luxury Hotels of the World."
+      "de": "Das Anfang des 20. Jahrhunderts am Strand von Saint-Guirec erbaute Castel Beau Site ist ein 4-Sterne-Hotel und Mitglied von H8 Collection sowie Small Luxury Hotels of the World.",
+      "br": "Savet e penn-kentañ an XXvet kantved war traezhenn Sant-Gwireg (150 m diouzh porzh Ploumanac'h), Castel Beau Site a oa da gentañ un ostal familh a-raok dont da vezañ un ostal 4 steredenn arouezus Aod ar Vein Ruz. Ezel eus H8 Collection ha Small Luxury Hotels of the World (SLH), e mesk boiseries orin ha komfort a-vremañ."
     },
     "rse": {
       "fr": "Labellisé Clef Verte et partenaire Marque Bretagne & Betterfly, l'hôtel s'engage pour un tourisme durable : gestion responsable des ressources, achats de produits locaux et de saison, réduction des déchets et sensibilisation des équipes et des voyageurs.",
       "en": "Green Key certified and partner of Marque Bretagne & Betterfly, the hotel is committed to sustainable hospitality: responsible resource management, local seasonal sourcing, waste reduction, and guest & team awareness.",
       "it": "Certificato Clef Verte (Green Key), l'hotel si impegna per un turismo sostenibile con prodotti locali, gestione delle risorse e riduzione dei rifiuti.",
       "es": "Certificado con la Llave Verde (Green Key), el hotel apuesta por un turismo sostenible: recursos responsables, productos locales y reducción de residuos.",
-      "de": "Zertifiziert mit dem Green Key (Clef Verte), setzt sich das Hotel für nachhaltigen Tourismus mit regionalen Produkten und verantwortungsvollem Ressourcenmanagement ein."
+      "de": "Zertifiziert mit dem Green Key (Clef Verte), setzt sich das Hotel für nachhaltigen Tourismus mit regionalen Produkten und verantwortungsvollem Ressourcenmanagement ein.",
+      "br": "Label Clef Verte ha keveler Marque Bretagne & Betterfly, an ostal a engaout evit un touristerezh padus : mererezh respontus an danvezioù, prenadennoù lec'hel ha hervez ar c'houlz-amzer, digresk an nadoù ha kenskiant ar skipailh hag ar veajerien."
     }
   }
 }
