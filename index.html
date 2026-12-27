@@ -443,14 +443,14 @@ footer .updated{display:block;margin-top:6px;font-size:11.5px;opacity:.85}
     <!-- HOME VIEW -->
     <section class="view active" id="view-home">
       <div class="today-card" id="todayCard">
-        <h3 data-i="todayTitle">Aujourd'hui</h3>
+        <h3 data-i="todayTitle">Aujourd'hui à Ploumanac'h</h3>
         <div class="today-grid">
           <div class="today-item">
             <div class="t-lbl" data-i="todayDateLbl">Date</div>
             <div class="t-val" id="todayDate">—</div>
           </div>
           <div class="today-item">
-            <div class="t-lbl" data-i="todayTideLbl">Marées</div>
+            <div class="t-lbl" data-i="todayTideLbl">Prochaine marée haute</div>
             <div class="t-val" id="todayTide">—</div>
             <div class="t-sub" id="todayCoef"></div>
           </div>
@@ -998,7 +998,7 @@ const I18N = {
     recapSentTitle:"Demande transmise à la réception :", sentToast:"Demande envoyée !",
     errNoEndpoint:"L'adresse d'envoi automatique (webhookUrl) n'est pas encore configurée dans le fichier.",
     errSend:"L'envoi automatique a rencontré un problème. Veuillez réessayer ou appeler la réception (+33 2 96 91 40 87).",
-        todayTitle:"Aujourd'hui à Ploumanac'h", todayDateLbl:"Jour", todayTideLbl:"Prochaine basse mer", todayWxLbl:"Météo", todayMarketLbl:"Marché du jour",
+        todayTitle:"Aujourd'hui à Ploumanac'h", todayDateLbl:"Jour", todayTideLbl:"Prochaine marée haute", todayWxLbl:"Météo", todayMarketLbl:"Marché du jour",
     checkoutTipTitle:"Votre séjour · ", checkoutTipBody:"Check-out avant 11h · Départ tardif 50 € · Consigne bagages gratuite.",
     quickCall:"Réception", quickTaxi:"Taxi", quickTable:"Table",
     updatedLbl:"Infos à jour · déc. 2026",
@@ -1046,7 +1046,7 @@ navHome:"Accueil", navSrv:"Services", navResto:"Table", navDisc:"Découvrir", na
     recapSentTitle:"Request sent to reception:", sentToast:"Request sent!",
     errNoEndpoint:"Automatic dispatch endpoint (webhookUrl) is not configured yet.",
     errSend:"Automatic sending failed. Please try again or call reception (+33 2 96 91 40 87).",
-        todayTitle:"Today in Ploumanac'h", todayDateLbl:"Day", todayTideLbl:"Next low tide", todayWxLbl:"Weather", todayMarketLbl:"Today's market",
+        todayTitle:"Today in Ploumanac'h", todayDateLbl:"Day", todayTideLbl:"Next high tide", todayWxLbl:"Weather", todayMarketLbl:"Today's market",
     checkoutTipTitle:"Your stay · ", checkoutTipBody:"Check-out before 11am · Late check-out €50 · Free luggage storage.",
     quickCall:"Reception", quickTaxi:"Taxi", quickTable:"Table",
     updatedLbl:"Info updated · Dec 2026",
@@ -1094,7 +1094,7 @@ navHome:"Home", navSrv:"Services", navResto:"Dining", navDisc:"Explore", navReq:
     recapSentTitle:"Richiesta inviata alla reception:", sentToast:"Richiesta inviata!",
     errNoEndpoint:"L'indirizzo di invio automatico (webhookUrl) non è ancora configurato.",
     errSend:"Invio automatico non riuscito. Riprova o chiama la reception (+33 2 96 91 40 87).",
-        todayTitle:"Oggi", todayDateLbl:"Data", todayTideLbl:"Maree", todayWxLbl:"Meteo", todayMarketLbl:"Mercato",
+        todayTitle:"Oggi a Ploumanac'h", todayDateLbl:"Giorno", todayTideLbl:"Prossima alta marea", todayWxLbl:"Meteo", todayMarketLbl:"Mercato di oggi",
     checkoutTipTitle:"Il tuo soggiorno · ", checkoutTipBody:"Check-out prima delle 11 · Late check-out 50 € · Deposito bagagli gratuito.",
     quickCall:"Reception", quickTaxi:"Taxi", quickTable:"Tavolo",
     updatedLbl:"Info aggiornate · dic. 2026",
@@ -1142,7 +1142,7 @@ navHome:"Home", navSrv:"Servizi", navResto:"Tavola", navDisc:"Scopri", navReq:"R
     recapSentTitle:"Petición enviada a recepción:", sentToast:"¡Petición enviada!",
     errNoEndpoint:"La dirección de envío automático (webhookUrl) aún no está configurada.",
     errSend:"Error en el envío automático. Inténtalo de nuevo o llama a recepción (+33 2 96 91 40 87).",
-        todayTitle:"Hoy", todayDateLbl:"Fecha", todayTideLbl:"Mareas", todayWxLbl:"Tiempo", todayMarketLbl:"Mercado",
+        todayTitle:"Hoy en Ploumanac'h", todayDateLbl:"Día", todayTideLbl:"Próxima marea alta", todayWxLbl:"Tiempo", todayMarketLbl:"Mercado de hoy",
     checkoutTipTitle:"Tu estancia · ", checkoutTipBody:"Salida antes de las 11h · Late check-out 50 € · Consigna gratuita.",
     quickCall:"Recepción", quickTaxi:"Taxi", quickTable:"Mesa",
     updatedLbl:"Info actualizada · dic. 2026",
@@ -1190,7 +1190,7 @@ navHome:"Inicio", navSrv:"Servicios", navResto:"Mesa", navDisc:"Descubrir", navR
     recapSentTitle:"Anfrage an die Rezeption gesendet:", sentToast:"Anfrage gesendet!",
     errNoEndpoint:"Die automatische Sende-Adresse (webhookUrl) ist noch nicht eingerichtet.",
     errSend:"Automatisches Senden fehlgeschlagen. Bitte erneut versuchen oder die Rezeption anrufen (+33 2 96 91 40 87).",
-        todayTitle:"Heute", todayDateLbl:"Datum", todayTideLbl:"Gezeiten", todayWxLbl:"Wetter", todayMarketLbl:"Markt",
+        todayTitle:"Heute in Ploumanac'h", todayDateLbl:"Tag", todayTideLbl:"Nächstes Hochwasser", todayWxLbl:"Wetter", todayMarketLbl:"Markt heute",
     checkoutTipTitle:"Ihr Aufenthalt · ", checkoutTipBody:"Check-out bis 11 Uhr · Später Check-out 50 € · Kostenlose Gepäckaufbewahrung.",
     quickCall:"Rezeption", quickTaxi:"Taxi", quickTable:"Tisch",
     updatedLbl:"Stand · Dez. 2026",
@@ -1244,7 +1244,7 @@ navHome:"Start", navSrv:"Service", navResto:"Essen", navDisc:"Entdecken", navReq
     recapSentTitle:"Goulenn kaset d'an degemer :", sentToast:"Goulenn kaset !",
     errNoEndpoint:"Chomlec'h kas emgefreek (webhookUrl) n'eo ket kefluniet c'hoazh er restr.",
     errSend:"Ur gudenn a zo bet gant ar c'has emgefreek. Klaskit adarre pe galvit an degemer (+33 2 96 91 40 87).",
-        todayTitle:"Hiziv", todayDateLbl:"Deiziad", todayTideLbl:"Morioù", todayWxLbl:"Amzer", todayMarketLbl:"Marc'had",
+        todayTitle:"Hiziv e Ploumanac'h", todayDateLbl:"Deiz", todayTideLbl:"Mor uhel da zont", todayWxLbl:"Amzer", todayMarketLbl:"Marc'had an deiz",
     checkoutTipTitle:"Ho chomadenn · ", checkoutTipBody:"Mont kuit a-raok 11e · Diwezhat 50 € · Mirerezh sakadoù digoust.",
     quickCall:"Degemer", quickTaxi:"Taxi", quickTable:"Taol",
     updatedLbl:"Titouroù hizivaet · Kerzu 2026",
@@ -1326,6 +1326,12 @@ function applyLang(l) {
     }
   }
   try { if (typeof cbsUpdateCheckoutTip === 'function') cbsUpdateCheckoutTip(); } catch(e){}
+  try {
+    if (typeof cbsRefreshToday === 'function') {
+      cbsRefreshToday(window.__cbsEvents || (typeof EVENTS !== 'undefined' ? EVENTS : null),
+                      window.__cbsTides || (typeof TIDES !== 'undefined' ? TIDES : null));
+    }
+  } catch(e){}
   try { localStorage.setItem('cbs-lang', l); } catch(e){}
 }
 
@@ -1422,7 +1428,14 @@ function cbsDayKey(d) {
   return ['sun','mon','tue','wed','thu','fri','sat'][d.getDay()];
 }
 function cbsFrDayLabel(d) {
-  var days = {fr:['Dim','Lun','Mar','Mer','Jeu','Ven','Sam'],en:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],br:['Sul','Lun','Meu','Mer','Yao','Gwe','Sad']};
+  var days = {
+    fr:['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'],
+    en:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],
+    it:['Domenica','Lunedì','Martedì','Mercoledì','Giovedì','Venerdì','Sabato'],
+    es:['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'],
+    de:['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'],
+    br:['Sul','Lun','Meurzh','Merc\'her','Yaou','Gwener','Sadorn']
+  };
   var arr = days[lang] || days.fr;
   return arr[d.getDay()] + ' ' + d.getDate();
 }
@@ -1460,18 +1473,16 @@ async function cbsRefreshToday(eventsList, tidesRows) {
     var low = tideRow.low || tideRow[2] || '';
     var high = tideRow.high || tideRow[1] || '';
     var coef = tideRow.coef != null ? tideRow.coef : tideRow[3];
-    var lows = String(low).split('/').map(function(s){return s.trim();}).filter(Boolean);
-    var nextLow = lows.length ? lows[lows.length-1] : '';
-    if (tideEl) {
-      if (nextLow) tideEl.textContent = nextLow;
-      else if (high) tideEl.textContent = String(high).split('/')[0].trim();
-      else tideEl.textContent = '—';
-    }
+    var highs = String(high).split('/').map(function(s){ return s.trim(); }).filter(Boolean);
+    var lows = String(low).split('/').map(function(s){ return s.trim(); }).filter(Boolean);
+    if (tideEl) tideEl.textContent = highs.length ? highs.join(' · ') : '—';
     if (coefEl) {
-      var bits = [];
-      if (nextLow) bits.push('Basse mer');
-      if (coef != null && coef !== '') bits.push('coef. ' + coef);
-      coefEl.textContent = bits.join(' · ');
+      var lowLabel = { fr:'Basse mer', en:'Low tide', it:'Bassa marea', es:'Bajamar', de:'Niedrigwasser', br:'Mor izel' };
+      var lbl = lowLabel[lang] || lowLabel.fr;
+      var parts = [];
+      if (lows.length) parts.push(lbl + ' ' + lows.join(' · '));
+      if (coef != null && coef !== '') parts.push('coef. ' + coef);
+      coefEl.textContent = parts.join(' · ');
     }
   } else {
     if (tideEl) tideEl.textContent = '—';
@@ -1954,6 +1965,11 @@ ${msgVal}`.trim();
     buildRestoFiltersUI("restoFilters");
     buildRestoFiltersUI("restoFiltersPage");
     renderRainyAndAbout(activeD);
+    try {
+      if (typeof cbsRefreshToday === 'function') {
+        cbsRefreshToday(window.__cbsEvents || null, window.__cbsTides || null);
+      }
+    } catch(e){}
     const l = langSafe();
 
     const rainyPage = document.getElementById("rainyPageList");
