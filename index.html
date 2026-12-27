@@ -56,10 +56,11 @@ a{color:inherit;text-decoration:none}
 header{position:relative;background:var(--sea);color:#fff;overflow:hidden;border-radius:0 0 26px 26px}
 .top-bar{
   position:absolute;inset:0 0 auto 0;z-index:3;
-  display:flex;justify-content:space-between;align-items:center;gap:8px;
-  padding:14px 16px;
+  display:flex;justify-content:space-between;align-items:flex-start;gap:10px;
+  padding:12px 14px;
 }
-.logo{font-family:Marcellus,serif;font-size:17px;letter-spacing:.03em;white-space:nowrap;text-shadow:0 1px 6px rgba(0,0,0,.25)}
+.top-left{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:0}
+.logo{font-family:Marcellus,serif;font-size:16px;letter-spacing:.03em;white-space:nowrap;text-shadow:0 1px 6px rgba(0,0,0,.25)}
 .lang-pill{
   display:flex;background:rgba(15,59,76,.55);backdrop-filter:blur(8px);
   border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:3px;gap:2px;
@@ -322,7 +323,7 @@ footer strong{font-family:Marcellus,serif;color:var(--ink);font-size:15px;displa
 .today-anim small{opacity:.9;font-size:12.5px}
 
 /* A11y toolbar */
-.a11y-bar{display:flex;gap:4px;align-items:center}
+.a11y-bar{display:flex;gap:5px;align-items:center}
 .a11y-btn{
   width:32px;height:32px;border-radius:999px;border:1px solid rgba(255,255,255,.28);
   background:rgba(15,59,76,.45);color:#fff;font:600 13px Jost,sans-serif;
@@ -331,8 +332,14 @@ footer strong{font-family:Marcellus,serif;color:var(--ink);font-size:15px;displa
 .a11y-btn:hover{background:rgba(255,255,255,.2)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
-html.font-lg{font-size:17.5px}
-html.font-xl{font-size:19px}
+/* Agrandissement global (A / A+ / A++) */
+html.font-lg .app{zoom:1.12}
+html.font-xl .app{zoom:1.26}
+@supports not (zoom:1){
+  html.font-lg .app{transform:scale(1.12);transform-origin:top center;width:89.3%}
+  html.font-xl .app{transform:scale(1.26);transform-origin:top center;width:79.4%}
+}
+html.font-lg body,html.font-xl body{/* marker */}
 
 /* Checkout tip */
 .checkout-tip{
@@ -372,10 +379,12 @@ footer .updated{display:block;margin-top:6px;font-size:11.5px;opacity:.85}
 
   <header>
     <div class="top-bar">
-      <span class="logo">Castel Beau Site</span>
-      <div class="a11y-bar" aria-label="Accessibilité">
-        <button type="button" class="a11y-btn" id="btnTheme" title="Thème" aria-label="Thème clair ou sombre">◐</button>
-        <button type="button" class="a11y-btn" id="btnFont" title="Taille du texte" aria-label="Taille du texte">A</button>
+      <div class="top-left">
+        <span class="logo">Castel Beau Site</span>
+        <div class="a11y-bar" aria-label="Accessibilité">
+          <button type="button" class="a11y-btn" id="btnTheme" title="Thème" aria-label="Thème clair ou sombre">◐</button>
+          <button type="button" class="a11y-btn" id="btnFont" title="Taille du texte" aria-label="Taille du texte">A</button>
+        </div>
       </div>
       <div class="lang-pill" role="group" aria-label="Language">
         <button data-lang="fr" aria-pressed="true">FR</button>
@@ -1347,14 +1356,22 @@ function cbsUpdateCheckoutTip() {
 
 /* Theme + font size */
 (function initA11y() {
+  var btnT = document.getElementById('btnTheme');
+  var btnF = document.getElementById('btnFont');
+  function cbsSyncFontBtn() {
+    if (!btnF) return;
+    var root = document.documentElement;
+    if (root.classList.contains('font-xl')) btnF.textContent = 'A++';
+    else if (root.classList.contains('font-lg')) btnF.textContent = 'A+';
+    else btnF.textContent = 'A';
+  }
   try {
     var th = localStorage.getItem('cbs-theme');
     if (th === 'light' || th === 'dark') document.documentElement.setAttribute('data-theme', th);
     var fs = localStorage.getItem('cbs-font');
-    if (fs) document.documentElement.classList.add(fs);
+    if (fs === 'font-lg' || fs === 'font-xl') document.documentElement.classList.add(fs);
   } catch(e){}
-  var btnT = document.getElementById('btnTheme');
-  var btnF = document.getElementById('btnFont');
+  cbsSyncFontBtn();
   if (btnT) btnT.onclick = function() {
     var cur = document.documentElement.getAttribute('data-theme');
     var next = cur === 'dark' ? 'light' : (cur === 'light' ? '' : 'dark');
@@ -1364,9 +1381,20 @@ function cbsUpdateCheckoutTip() {
   };
   if (btnF) btnF.onclick = function() {
     var root = document.documentElement;
-    if (root.classList.contains('font-xl')) { root.classList.remove('font-xl','font-lg'); try{localStorage.removeItem('cbs-font')}catch(e){} btnF.textContent='A'; }
-    else if (root.classList.contains('font-lg')) { root.classList.remove('font-lg'); root.classList.add('font-xl'); try{localStorage.setItem('cbs-font','font-xl')}catch(e){} btnF.textContent='A++'; }
-    else { root.classList.add('font-lg'); try{localStorage.setItem('cbs-font','font-lg')}catch(e){} btnF.textContent='A+'; }
+    root.classList.remove('font-lg', 'font-xl');
+    var cur = '';
+    try { cur = localStorage.getItem('cbs-font') || ''; } catch(e){}
+    // cycle: none -> lg -> xl -> none
+    if (!cur || cur === 'none') {
+      root.classList.add('font-lg');
+      try { localStorage.setItem('cbs-font', 'font-lg'); } catch(e){}
+    } else if (cur === 'font-lg') {
+      root.classList.add('font-xl');
+      try { localStorage.setItem('cbs-font', 'font-xl'); } catch(e){}
+    } else {
+      try { localStorage.setItem('cbs-font', 'none'); } catch(e){}
+    }
+    cbsSyncFontBtn();
   };
 })();
 
