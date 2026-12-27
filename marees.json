@@ -1,13 +1,13 @@
 {
-  "updatedAt": "2026-12-26T17:00:00+01:00",
+  "updatedAt": "2026-12-27T19:39:00+01:00",
   "port": "Perros-Guirec / Ploumanac'h",
   "rows": [
-    { "day": "Lun 21", "high": "03h25 / 15h55", "low": "09h45 / 22h13", "coef": 66 },
-    { "day": "Mar 22", "high": "04h25 / 16h54", "low": "10h44 / 23h10", "coef": 77 },
-    { "day": "Mer 23", "high": "05h19 / 17h50", "low": "11h40", "coef": 87 },
-    { "day": "Jeu 24", "high": "06h12 / 18h44", "low": "00h04 / 12h33", "coef": 95 },
-    { "day": "Ven 25", "high": "07h03 / 19h36", "low": "00h56 / 13h25", "coef": 99 },
-    { "day": "Sam 26", "high": "07h53 / 20h26", "low": "01h47 / 14h16", "coef": 99 },
-    { "day": "Dim 27", "high": "08h40 / 21h09", "low": "02h39 / 15h09", "coef": 96 }
+    { "day": "Lun 28", "high": "09h30 / 22h03", "low": "03h25 / 15h53", "coef": 89 },
+    { "day": "Mar 29", "high": "10h17 / 22h50", "low": "04h13 / 16h40", "coef": 78 },
+    { "day": "Mer 30", "high": "11h03 / 23h38", "low": "05h00 / 17h28", "coef": 67 },
+    { "day": "Jeu 31", "high": "11h53", "low": "05h49 / 18h19", "coef": 55 },
+    { "day": "Ven 01", "high": "00h31 / 12h51", "low": "06h44 / 19h19", "coef": 51 },
+    { "day": "Sam 02", "high": "01h33 / 14h00", "low": "07h50 / 20h28", "coef": 45 },
+    { "day": "Dim 03", "high": "02h42 / 15h13", "low": "09h02 / 21h37", "coef": 46 }
   ]
 }
