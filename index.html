@@ -372,6 +372,23 @@ html.font-lg body,html.font-xl body{/* marker */}
 /* Updated footer */
 footer .updated{display:block;margin-top:6px;font-size:11.5px;opacity:.85}
 
+
+/* Restaurant filters */
+.resto-filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.resto-chip{
+  border:1px solid var(--line);background:var(--card);color:var(--ink);
+  border-radius:999px;padding:7px 12px;font:600 12.5px Jost,sans-serif;
+  cursor:pointer;transition:.15s
+}
+.resto-chip:hover{border-color:var(--coral)}
+.resto-chip.on{background:var(--coral);border-color:var(--coral);color:#fff}
+.resto-chip-group{display:flex;flex-wrap:wrap;gap:6px;width:100%}
+.resto-chip-label{font-size:11.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute);width:100%;margin-top:4px}
+.resto-empty{color:var(--mute);font-size:14px;padding:8px 0}
+.resto-walk-tag{display:inline-block;font-size:11px;font-weight:600;color:var(--sea);background:var(--sea-soft);border-radius:999px;padding:1px 7px;margin-left:4px}
+.resto-closed-tag{display:inline-block;font-size:11px;font-weight:600;color:#8f1d1d;background:#fdecec;border-radius:999px;padding:1px 7px;margin-left:4px}
+.resto-open-tag{display:inline-block;font-size:11px;font-weight:600;color:#166534;background:#dcfce7;border-radius:999px;padding:1px 7px;margin-left:4px}
+
 </style>
 </head>
 <body>
@@ -630,12 +647,13 @@ footer .updated{display:block;margin-top:6px;font-size:11.5px;opacity:.85}
         <div class="acc-body" data-i="chefSuggestionsText">Selon l'arrivage du jour et la saison. Demandez les suggestions du moment à notre équipe.</div>
       </details>
     
-      <details class="acc" id="restaurants2026Acc">
+      <details class="acc" id="restaurants2026Acc" open>
         <summary data-i="resto2026Title">Liste de restaurant que nous recommandons</summary>
         <div class="acc-body">
+          <div class="resto-filters" id="restoFilters" aria-label="Filtres restaurants"></div>
           <div id="restaurants2026List"></div>
           <div class="btn-row">
-            <button type="button" class="btn ghost sm" onclick="cbsOpenSubPage('restaurants')" data-i="openRestoPage">Ouvrir la page des restaurants recommandés</button>
+            <button type="button" class="btn ghost sm" onclick="cbsOpenSubPage('restaurants')" data-i="openRestoPage">Voir en plein écran</button>
           </div>
         </div>
       </details>
@@ -736,6 +754,7 @@ footer .updated{display:block;margin-top:6px;font-size:11.5px;opacity:.85}
       </div>
       <h2 class="sec-title" data-i="resto2026Title">Liste de restaurant que nous recommandons</h2>
       <p class="sec-sub" data-i="restoPageSub">Sélection 2026 de la Côte de Granit Rose (téléphones cliquables et jours de fermeture).</p>
+      <div class="resto-filters" id="restoFiltersPage" aria-label="Filtres restaurants"></div>
       <div class="card" id="restaurantsPageList"></div>
     </section>
 
@@ -979,7 +998,7 @@ const I18N = {
     recapSentTitle:"Demande transmise à la réception :", sentToast:"Demande envoyée !",
     errNoEndpoint:"L'adresse d'envoi automatique (webhookUrl) n'est pas encore configurée dans le fichier.",
     errSend:"L'envoi automatique a rencontré un problème. Veuillez réessayer ou appeler la réception (+33 2 96 91 40 87).",
-        todayTitle:"Aujourd'hui", todayDateLbl:"Date", todayTideLbl:"Marées", todayWxLbl:"Météo", todayMarketLbl:"Marché",
+        todayTitle:"Aujourd'hui à Ploumanac'h", todayDateLbl:"Jour", todayTideLbl:"Prochaine basse mer", todayWxLbl:"Météo", todayMarketLbl:"Marché du jour",
     checkoutTipTitle:"Votre séjour · ", checkoutTipBody:"Check-out avant 11h · Départ tardif 50 € · Consigne bagages gratuite.",
     quickCall:"Réception", quickTaxi:"Taxi", quickTable:"Table",
     updatedLbl:"Infos à jour · déc. 2026",
@@ -1027,7 +1046,7 @@ navHome:"Accueil", navSrv:"Services", navResto:"Table", navDisc:"Découvrir", na
     recapSentTitle:"Request sent to reception:", sentToast:"Request sent!",
     errNoEndpoint:"Automatic dispatch endpoint (webhookUrl) is not configured yet.",
     errSend:"Automatic sending failed. Please try again or call reception (+33 2 96 91 40 87).",
-        todayTitle:"Today", todayDateLbl:"Date", todayTideLbl:"Tides", todayWxLbl:"Weather", todayMarketLbl:"Market",
+        todayTitle:"Today in Ploumanac'h", todayDateLbl:"Day", todayTideLbl:"Next low tide", todayWxLbl:"Weather", todayMarketLbl:"Today's market",
     checkoutTipTitle:"Your stay · ", checkoutTipBody:"Check-out before 11am · Late check-out €50 · Free luggage storage.",
     quickCall:"Reception", quickTaxi:"Taxi", quickTable:"Table",
     updatedLbl:"Info updated · Dec 2026",
@@ -1441,8 +1460,22 @@ async function cbsRefreshToday(eventsList, tidesRows) {
     var low = tideRow.low || tideRow[2] || '';
     var high = tideRow.high || tideRow[1] || '';
     var coef = tideRow.coef != null ? tideRow.coef : tideRow[3];
-    if (tideEl) tideEl.textContent = low ? ('BM ' + String(low).split('/')[0].trim()) : high;
-    if (coefEl) coefEl.textContent = coef != null ? ('Coef. ' + coef) : '';
+    var lows = String(low).split('/').map(function(s){return s.trim();}).filter(Boolean);
+    var nextLow = lows.length ? lows[lows.length-1] : '';
+    if (tideEl) {
+      if (nextLow) tideEl.textContent = nextLow;
+      else if (high) tideEl.textContent = String(high).split('/')[0].trim();
+      else tideEl.textContent = '—';
+    }
+    if (coefEl) {
+      var bits = [];
+      if (nextLow) bits.push('Basse mer');
+      if (coef != null && coef !== '') bits.push('coef. ' + coef);
+      coefEl.textContent = bits.join(' · ');
+    }
+  } else {
+    if (tideEl) tideEl.textContent = '—';
+    if (coefEl) coefEl.textContent = '';
   }
 
   var ev = null;
@@ -1779,20 +1812,126 @@ ${msgVal}`.trim();
       return `<li class="market-item"><span class="day-tag">${day}</span><span><strong title="${line}">${line}</strong></span></li>`;
     }).join("");
   }
-  function renderRestaurants(data) {
-    const box = document.getElementById("restaurants2026List");
-    if (!box || !data || !Array.isArray(data.categories)) return;
-    const l = langSafe();
-    box.innerHTML = data.categories.map(cat => {
-      const title = (cat.title && (cat.title[l] || cat.title.fr)) || cat.id;
-      const rows = (cat.items || []).map(it => {
-        const tel = "tel:" + String(it.phone || "").replace(/\s+/g, "");
-        const closed = it.closed ? ` · ${it.closed}` : "";
-        return `<div class="resto-row"><strong>${it.name}</strong> <span style="color:var(--mute)">— ${it.location} · <a href="${tel}">${it.phone}</a>${closed}</span></div>`;
-      }).join("");
-      return `<div class="resto-cat-title">${title}</div>${rows}`;
-    }).join("");
+  /* --- Restaurant filters --- */
+  const RESTO_WALK_KEYS = ["ploumanac", "ploumanach", "saint-guirec", "st-guirec", "la clarté", "la clarte", "clarte"];
+  const RESTO_NEAR_KEYS = ["perros", "trestraou"];
+  let restoFilter = { dist: "all", type: "all", open: "all" };
+
+  function restoWalkLevel(loc) {
+    var s = String(loc || "").toLowerCase()
+      .replace(/[éèêë]/g, "e").replace(/[àâ]/g, "a").replace(/[ùû]/g, "u").replace(/[ôö]/g, "o").replace(/['']/g, "");
+    if (RESTO_WALK_KEYS.some(function(k){ return s.indexOf(k) !== -1; })) return "walk";
+    if (RESTO_NEAR_KEYS.some(function(k){ return s.indexOf(k) !== -1; })) return "near";
+    return "far";
   }
+
+  function restoClosedTonight(closedStr) {
+    // true = probably closed this evening
+    var c = String(closedStr || "").toLowerCase()
+      .replace(/[éèêë]/g, "e").replace(/[àâ]/g, "a").replace(/[ùû]/g, "u").replace(/[ôö]/g, "o");
+    if (!c.trim()) return false;
+    var frDays = ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"];
+    var day = frDays[new Date().getDay()];
+    if (c.indexOf(day) === -1) return false;
+    // e.g. only "mardi midi" → still open tonight
+    if (c.indexOf(day + " midi") !== -1 && c.indexOf(day + " soir") === -1) {
+      var stripped = c.split(day + " midi").join("");
+      if (stripped.indexOf(day) === -1) return false;
+    }
+    return true;
+  }
+
+  function restoIsOpenTonight(it) {
+    return !restoClosedTonight(it.closed);
+  }
+
+  function buildRestoFiltersUI(containerId) {
+    const el = document.getElementById(containerId);
+    if (!el) return;
+    const l = langSafe();
+    const labels = {
+      fr: { dist: "Distance", all: "Tous", walk: "À pied", near: "Perros", far: "Plus loin", type: "Type", open: "Ouverture", openTonight: "Ouvert ce soir", any: "Tous" },
+      en: { dist: "Distance", all: "All", walk: "Walkable", near: "Perros", far: "Further", type: "Type", open: "Hours", openTonight: "Open tonight", any: "All" },
+      br: { dist: "Pellder", all: "An holl", walk: "War droad", near: "Perros", far: "Pelloc'h", type: "Seurt", open: "Digoradur", openTonight: "Digor henoazh", any: "An holl" },
+      it: { dist: "Distanza", all: "Tutti", walk: "A piedi", near: "Perros", far: "Più lontano", type: "Tipo", open: "Orari", openTonight: "Aperto stasera", any: "Tutti" },
+      es: { dist: "Distancia", all: "Todos", walk: "A pie", near: "Perros", far: "Más lejos", type: "Tipo", open: "Horario", openTonight: "Abierto esta noche", any: "Todos" },
+      de: { dist: "Entfernung", all: "Alle", walk: "Zu Fuß", near: "Perros", far: "Weiter", type: "Art", open: "Öffnung", openTonight: "Heute Abend offen", any: "Alle" }
+    };
+    const t = labels[l] || labels.fr;
+    const types = (activeR && activeR.categories) ? activeR.categories.map(c => ({ id: c.id, name: (c.title && (c.title[l] || c.title.fr)) || c.id })) : [];
+    function chip(group, val, text) {
+      const on = restoFilter[group] === val ? " on" : "";
+      return `<button type="button" class="resto-chip${on}" data-rf-group="${group}" data-rf-val="${val}">${text}</button>`;
+    }
+    el.innerHTML = `
+      <div class="resto-chip-label">${t.dist}</div>
+      <div class="resto-chip-group">
+        ${chip("dist","all",t.all)} ${chip("dist","walk",t.walk)} ${chip("dist","near",t.near)} ${chip("dist","far",t.far)}
+      </div>
+      <div class="resto-chip-label">${t.open}</div>
+      <div class="resto-chip-group">
+        ${chip("open","all",t.any)} ${chip("open","tonight",t.openTonight)}
+      </div>
+      <div class="resto-chip-label">${t.type}</div>
+      <div class="resto-chip-group">
+        ${chip("type","all",t.all)}
+        ${types.map(ty => chip("type", ty.id, ty.name)).join(" ")}
+      </div>`;
+    el.querySelectorAll("[data-rf-group]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        restoFilter[btn.getAttribute("data-rf-group")] = btn.getAttribute("data-rf-val");
+        renderRestaurants(activeR);
+        // rebuild both filter bars to update .on state
+        buildRestoFiltersUI("restoFilters");
+        buildRestoFiltersUI("restoFiltersPage");
+      });
+    });
+  }
+
+  function renderRestaurants(data) {
+    const l = langSafe();
+    const tagWalk = { fr: "À pied", en: "Walk", br: "War droad", it: "A piedi", es: "A pie", de: "Zu Fuß" }[l] || "À pied";
+    const tagOpen = { fr: "Ouvert ce soir", en: "Open tonight", br: "Digor henoazh", it: "Aperto", es: "Abierto", de: "Offen" }[l] || "Ouvert";
+    const tagClosed = { fr: "Fermé ce soir ?", en: "Maybe closed", br: "Serr ?", it: "Chiuso?", es: "¿Cerrado?", de: "Geschlossen?" }[l] || "Fermé ?";
+    const emptyMsg = { fr: "Aucun restaurant pour ces filtres.", en: "No restaurants match these filters.", br: "Preti ebet evit ar siloù-mañ.", it: "Nessun ristorante.", es: "Ningún restaurante.", de: "Keine Restaurants." }[l] || "Aucun résultat.";
+
+    function rowHtml(it) {
+      const tel = "tel:" + String(it.phone || "").replace(/\s+/g, "");
+      const closed = it.closed ? ` · ${it.closed}` : "";
+      const lvl = restoWalkLevel(it.location);
+      const walkBadge = lvl === "walk" ? `<span class="resto-walk-tag">${tagWalk}</span>` : "";
+      const open = restoIsOpenTonight(it);
+      const openBadge = open ? `<span class="resto-open-tag">${tagOpen}</span>` : (it.closed ? `<span class="resto-closed-tag">${tagClosed}</span>` : "");
+      return `<div class="resto-row"><strong>${it.name}</strong>${walkBadge}${openBadge}<br><span style="color:var(--mute)">${it.location} · <a href="${tel}">${it.phone}</a>${closed}</span></div>`;
+    }
+
+    function filteredCats(src) {
+      if (!src || !Array.isArray(src.categories)) return [];
+      return src.categories.map(cat => {
+        if (restoFilter.type !== "all" && cat.id !== restoFilter.type) return null;
+        const items = (cat.items || []).filter(it => {
+          const lvl = restoWalkLevel(it.location);
+          if (restoFilter.dist === "walk" && lvl !== "walk") return false;
+          if (restoFilter.dist === "near" && lvl !== "near" && lvl !== "walk") return false;
+          if (restoFilter.dist === "far" && lvl !== "far") return false;
+          if (restoFilter.open === "tonight" && !restoIsOpenTonight(it)) return false;
+          return true;
+        });
+        if (!items.length) return null;
+        const title = (cat.title && (cat.title[l] || cat.title.fr)) || cat.id;
+        return `<div class="resto-cat-title">${title}</div>${items.map(rowHtml).join("")}`;
+      }).filter(Boolean);
+    }
+
+    const blocks = filteredCats(data);
+    const htmlOut = blocks.length ? blocks.join("") : `<p class="resto-empty">${emptyMsg}</p>`;
+
+    const box = document.getElementById("restaurants2026List");
+    if (box) box.innerHTML = htmlOut;
+    const pageBox = document.getElementById("restaurantsPageList");
+    if (pageBox) pageBox.innerHTML = htmlOut;
+  }
+
   function renderRainyAndAbout(data) {
     const l = langSafe();
     const rainy = document.getElementById("rainyList");
@@ -1812,20 +1951,11 @@ ${msgVal}`.trim();
     applyExtraLabels();
     renderMarkets(activeD);
     renderRestaurants(activeR);
+    buildRestoFiltersUI("restoFilters");
+    buildRestoFiltersUI("restoFiltersPage");
     renderRainyAndAbout(activeD);
     const l = langSafe();
-    const pageBox = document.getElementById("restaurantsPageList");
-    if (pageBox && activeR && Array.isArray(activeR.categories)) {
-      pageBox.innerHTML = activeR.categories.map(cat => {
-        const title = (cat.title && (cat.title[l] || cat.title.fr)) || cat.id;
-        const rows = (cat.items || []).map(it => {
-          const tel = "tel:" + String(it.phone || "").replace(/\s+/g, "");
-          const closed = it.closed ? ` · ${it.closed}` : "";
-          return `<div class="resto-row"><strong>${it.name}</strong> <span style="color:var(--mute)">— ${it.location} · <a href="${tel}">${it.phone}</a>${closed}</span></div>`;
-        }).join("");
-        return `<div class="resto-cat-title">${title}</div>${rows}`;
-      }).join("");
-    }
+
     const rainyPage = document.getElementById("rainyPageList");
     if (rainyPage && activeD && Array.isArray(activeD.rainyDay)) {
       rainyPage.innerHTML = activeD.rainyDay.map(a => {
