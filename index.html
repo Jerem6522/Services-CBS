@@ -1290,8 +1290,32 @@ const WALKS = [
   {dist:"Mer", dur:"½ journée", title:"Archipel des Sept-Îles", desc:"Réserve d'oiseaux marins en bateau depuis le port de Perros-Guirec.", maps:"https://maps.google.com/?q=Embarcadère+Sept-Îles+Perros-Guirec"}
 ];
 
+function cbsDetectBrowserLang() {
+  try {
+    var list = [];
+    if (navigator.languages && navigator.languages.length) list = navigator.languages;
+    else if (navigator.language) list = [navigator.language];
+    else if (navigator.userLanguage) list = [navigator.userLanguage];
+    var supported = { fr:1, en:1, it:1, es:1, de:1, br:1 };
+    for (var i = 0; i < list.length; i++) {
+      var raw = String(list[i] || '').toLowerCase().replace('_', '-');
+      var primary = raw.split('-')[0];
+      // Breton sometimes reported as br or br-fr
+      if (raw.indexOf('br') === 0 && supported.br) return 'br';
+      if (supported[primary]) return primary;
+    }
+  } catch(e){}
+  return 'fr';
+}
+
 let lang = 'fr'; window.lang = lang; window.I18N = I18N;
-try { lang = localStorage.getItem('cbs-lang') || 'fr'; } catch(e){}
+try {
+  var stored = localStorage.getItem('cbs-lang');
+  if (stored && I18N[stored]) lang = stored;
+  else lang = cbsDetectBrowserLang();
+} catch(e) {
+  lang = cbsDetectBrowserLang();
+}
 if (!I18N[lang]) lang = 'fr';
 
 function applyLang(l) {
