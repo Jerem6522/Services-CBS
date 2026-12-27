@@ -2002,19 +2002,40 @@ ${msgVal}`.trim();
   const originalLabel = submitBtn.textContent;
   submitBtn.textContent = I18N[lang].sending;
 
+  const typeEmoji = ({
+    table:'🍽️', gouter:'🍰', menage:'🛏️', reveil:'⏰', taxi:'🚕', sept:'⛵', autre:'✉️'
+  })[typeVal] || '✉️';
+  const whenTxt = [dateVal, timeVal].filter(Boolean).join(' · ') || '—';
   const payload = {
-    source: "room-directory-castel-beau-site",
-    subject: `[ROOM-DIR] Chambre ${rm} — ${typeLabel}`,
+    source: "livret-castel-beau-site",
+    hotel: "Castel Beau Site",
+    subject: `${typeEmoji} Chambre ${rm} — ${typeLabel}`,
     to: DISPATCH_CONFIG.hotelEmail,
     room: rm,
     requestType: typeVal,
     requestLabel: typeLabel,
     date: dateVal,
     time: timeVal,
+    when: whenTxt,
     guests: Number(paxVal) || 1,
-    message: msgVal,
+    message: msgVal || '',
+    messageHtml: (msgVal || '—').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\n/g,'<br>'),
     lang: lang,
-    createdAt: new Date().toISOString()
+    createdAt: new Date().toISOString(),
+    // Text plain fallback (clients mail simples)
+    textBody:
+`Castel Beau Site — Demande client
+━━━━━━━━━━━━━━━━━━━━
+Chambre     : ${rm}
+Type        : ${typeLabel}
+Date / heure: ${whenTxt}
+Personnes   : ${Number(paxVal) || 1}
+Langue      : ${(lang || 'fr').toUpperCase()}
+━━━━━━━━━━━━━━━━━━━━
+Message du client :
+${msgVal || '(aucun message)'}
+━━━━━━━━━━━━━━━━━━━━
+Envoyé depuis le livret d'accueil digital`
   };
 
   try {
