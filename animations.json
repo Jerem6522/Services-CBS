@@ -1,49 +1,16 @@
 {
-  "updatedAt": "2026-12-27T21:11:00+01:00",
-  "weekLabel": "Semaine du 28 décembre 2026 au 03 janvier 2027",
-  "source": "Informations_pratiques_28_decembre-03_janvier_2027.pdf",
+  "updatedAt": "2026-12-28T07:10:39.096790+00:00",
+  "source": "perros-guirec.com",
   "items": [
     {
-      "day": "Lun 28",
-      "dateLabel": "28/12",
-      "title": "Le village de Noël de Lannion",
-      "detail": "Ambiance de fin d'année"
+      "day": "Agenda",
+      "title": "Balades nautiques & Initiation à la voile",
+      "detail": "Perros-Guirec"
     },
     {
-      "day": "Mar 29",
-      "dateLabel": "29/12",
-      "title": "Apéro concert",
-      "detail": "Pub le Britannia – Perros-Guirec"
-    },
-    {
-      "day": "Mer 30",
-      "dateLabel": "30/12",
-      "title": "Balade littorale sur le sentier des douaniers GR34",
-      "detail": "Découvertes des rochers de Ploumanac'h"
-    },
-    {
-      "day": "Jeu 31",
-      "dateLabel": "31/12",
-      "title": "Nouvel An – DJ Set",
-      "detail": "Café Breton - Perros-Guirec"
-    },
-    {
-      "day": "Ven 01",
-      "dateLabel": "01/01",
-      "title": "Le Grand Bain de Trestraou",
-      "detail": "Rendez-vous traditionnel du nouvel an à Perros-Guirec"
-    },
-    {
-      "day": "Sam 02",
-      "dateLabel": "02/01",
-      "title": "Exposition « Homard » aquarium marin",
-      "detail": "Met en lumière les merveilles de l'océan - Trégastel"
-    },
-    {
-      "day": "Dim 03",
-      "dateLabel": "03/01",
-      "title": "Le langage figuré - Autours de Jules Gros",
-      "detail": "Domaine de la Roche-Jagu - Ploëzal"
+      "day": "Agenda",
+      "title": "Escale en bord de mer",
+      "detail": "Perros-Guirec"
     }
   ]
 }

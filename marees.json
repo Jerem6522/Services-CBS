@@ -1,56 +1,106 @@
 {
-  "updatedAt": "2026-12-27T21:11:00+01:00",
-  "weekLabel": "Semaine du 28 décembre 2026 au 03 janvier 2027",
-  "port": "Perros-Guirec / Ploumanac'h",
-  "rows": [
+  "updatedAt": "2026-12-28T07:10:39.096790+00:00",
+  "source": "perros-guirec.com",
+  "items": [
     {
-      "day": "Lun 28",
-      "dateLabel": "28/12",
-      "high": "09h30 / 22h03",
-      "low": "03h25 / 15h53",
-      "coef": 89
+      "day": "Basse mer",
+      "title": "Haute mer",
+      "detail": "Basse mer | Haute mer | Basse mer"
     },
     {
-      "day": "Mar 29",
-      "dateLabel": "29/12",
-      "high": "10h17 / 22h50",
-      "low": "04h13 / 16h40",
-      "coef": 78
+      "day": "Mar. 01",
+      "title": "05:25 ⬇ 3.05m",
+      "detail": "11:32 ⬆ 8.09m - Coef 58 | 18:03 ⬇ 2.95m"
     },
     {
-      "day": "Mer 30",
-      "dateLabel": "30/12",
-      "high": "11h03 / 23h38",
-      "low": "05h00 / 17h28",
-      "coef": 67
+      "day": "Mer. 02",
+      "title": "00:19 ⬆ 7.68m - Coef 55",
+      "detail": "06:30 ⬇ 3.32m | 12:40 ⬆ 7.85m - Coef 53 | 19:12 ⬇ 3.15m"
     },
     {
-      "day": "Jeu 31",
-      "dateLabel": "31/12",
-      "high": "11h53",
-      "low": "05h49 / 18h19",
-      "coef": 55
+      "day": "Jeu. 03",
+      "title": "01:27 ⬆ 7.63m - Coef 52",
+      "detail": "07:40 ⬇ 3.37m | 13:50 ⬆ 7.8m - Coef 53 | 20:20 ⬇ 3.14m"
     },
     {
-      "day": "Ven 01",
-      "dateLabel": "01/01",
-      "high": "00h31 / 12h51",
-      "low": "06h44 / 19h19",
-      "coef": 51
+      "day": "Ven. 04",
+      "title": "02:32 ⬆ 7.76m - Coef 54",
+      "detail": "08:47 ⬇ 3.23m | 14:55 ⬆ 7.91m - Coef 57 | 21:22 ⬇ 2.98m"
     },
     {
-      "day": "Sam 02",
-      "dateLabel": "02/01",
-      "high": "01h33 / 14h00",
-      "low": "07h50 / 20h28",
-      "coef": 45
+      "day": "Sam. 05",
+      "title": "03:29 ⬆ 8m - Coef 59",
+      "detail": "09:47 ⬇ 2.98m | 15:52 ⬆ 8.09m - Coef 62 | 22:15 ⬇ 2.77m"
     },
     {
-      "day": "Dim 03",
-      "dateLabel": "03/01",
-      "high": "02h42 / 15h13",
-      "low": "09h02 / 21h37",
-      "coef": 46
+      "day": "Dim. 06",
+      "title": "04:20 ⬆ 8.26m - Coef 64",
+      "detail": "10:38 ⬇ 2.72m | 16:42 ⬆ 8.27m - Coef 66 | 23:02 ⬇ 2.58m"
+    },
+    {
+      "day": "Lun. 07",
+      "title": "05:04 ⬆ 8.49m - Coef 69",
+      "detail": "11:24 ⬇ 2.49m | 17:26 ⬆ 8.41m - Coef 70 | 23:44 ⬇ 2.45m"
+    },
+    {
+      "day": "Mar. 08",
+      "title": "05:44 ⬆ 8.66m - Coef 72",
+      "detail": "12:04 ⬇ 2.33m | 18:06 ⬆ 8.51m - Coef 73"
+    },
+    {
+      "day": "Mer. 09",
+      "title": "00:22 ⬇ 2.37m",
+      "detail": "06:21 ⬆ 8.76m - Coef 74 | 12:42 ⬇ 2.23m | 18:42 ⬆ 8.55m - Coef 74"
+    },
+    {
+      "day": "Jeu. 10",
+      "title": "00:57 ⬇ 2.36m",
+      "detail": "06:56 ⬆ 8.8m - Coef 74 | 13:17 ⬇ 2.21m | 19:16 ⬆ 8.52m - Coef 73"
+    },
+    {
+      "day": "Ven. 11",
+      "title": "01:31 ⬇ 2.4m",
+      "detail": "07:29 ⬆ 8.76m - Coef 72 | 13:51 ⬇ 2.26m | 19:49 ⬆ 8.43m - Coef 71"
+    },
+    {
+      "day": "Sam. 12",
+      "title": "02:04 ⬇ 2.51m",
+      "detail": "08:02 ⬆ 8.66m - Coef 69 | 14:25 ⬇ 2.38m | 20:22 ⬆ 8.29m - Coef 67"
+    },
+    {
+      "day": "Dim. 13",
+      "title": "02:37 ⬇ 2.69m",
+      "detail": "08:35 ⬆ 8.49m - Coef 65 | 14:59 ⬇ 2.57m | 20:56 ⬆ 8.1m - Coef 63"
+    },
+    {
+      "day": "Lun. 14",
+      "title": "03:12 ⬇ 2.9m",
+      "detail": "09:10 ⬆ 8.28m - Coef 60 | 15:34 ⬇ 2.8m | 21:32 ⬆ 7.88m - Coef 57"
+    },
+    {
+      "day": "Mar. 15",
+      "title": "03:48 ⬇ 3.15m",
+      "detail": "09:49 ⬆ 8.03m - Coef 55 | 16:13 ⬇ 3.05m | 22:14 ⬆ 7.65m - Coef 52"
+    },
+    {
+      "day": "Mer. 16",
+      "title": "04:30 ⬇ 3.4m",
+      "detail": "10:33 ⬆ 7.79m - Coef 49 | 16:57 ⬇ 3.28m | 23:03 ⬆ 7.45m - Coef 47"
+    },
+    {
+      "day": "Jeu. 17",
+      "title": "05:19 ⬇ 3.61m",
+      "detail": "11:26 ⬆ 7.59m - Coef 45 | 17:51 ⬇ 3.45m"
+    },
+    {
+      "day": "Ven. 18",
+      "title": "00:01 ⬆ 7.35m - Coef 44",
+      "detail": "06:19 ⬇ 3.72m | 12:27 ⬆ 7.5m - Coef 44 | 18:55 ⬇ 3.49m"
+    },
+    {
+      "day": "Sam. 19",
+      "title": "01:08 ⬆ 7.39m - Coef 45",
+      "detail": "07:29 ⬇ 3.65m | 13:36 ⬆ 7.57m - Coef 48 | 20:05 ⬇ 3.34m"
     }
   ]
 }
