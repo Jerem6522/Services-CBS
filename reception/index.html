@@ -1,0 +1,541 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes"><title>CBS Réception – tablette</title>
+<style>
+:root{color-scheme:light dark;--bg:#f4f1ec;--card:#fff;--ink:#14262f;--mute:#5b6b72;--sea:#0f3b4c;--acc:#c4513b;--line:#e6ded6}
+@media (prefers-color-scheme:dark){:root{--bg:#0c1c26;--card:#132a36;--ink:#eef2f2;--mute:#9fb0b6;--line:#21414f}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:var(--sea);color:#fff;padding:16px 20px;position:sticky;top:0;z-index:2}
+h1{margin:0;font-size:24px;font-weight:600}header p{margin:2px 0 10px;color:#b9d3dc;font-size:14px}
+#q{width:100%;font:16px system-ui,sans-serif;padding:10px 14px;border-radius:10px;border:0;min-height:44px}
+main{padding:16px 20px 40px;max-width:1200px;margin:0 auto}
+.resume{display:flex;flex-wrap:wrap;gap:10px;margin:4px 0 16px}.resume span{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 14px;font-size:15px}.resume b{font-size:20px;margin-right:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+.c{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.c .h{cursor:pointer}.c .n::after{content:' ⤢';color:var(--mute);font-size:16px;font-weight:400}
+#retour{display:none;position:sticky;top:0;z-index:8;background:var(--bg);padding:10px 0 12px;margin:-10px 0 6px}
+#retour button{font:600 17px system-ui,sans-serif;background:var(--sea);color:#fff;border:0;border-radius:12px;padding:12px 18px;min-height:48px}
+body.focus #retour{display:block}
+body.focus header,body.focus .resume,body.focus #areporter,body.focus #traites{display:none!important}
+body.focus main{display:flex;flex-direction:column}body.focus #retour{order:0}body.focus .grid{order:1}
+body.focus .pk{order:2;max-width:900px;width:100%;margin:16px auto 0;box-sizing:border-box}
+.pl{cursor:pointer}.pkaide{display:none;margin:6px 0 0;color:var(--mute);font-size:14px}body.focus .pkaide{display:block}
+.pl.bloq{border:2px solid #d97706;background:#fff4e5}.pl.bloq span{color:#9a3412;font-weight:700}
+body.focus .pl.libre{box-shadow:inset 0 0 0 1px #1d7a46}
+.pl.moi{border:2px solid var(--sea);background:rgba(15,59,76,.10)}.pl.moi span{color:var(--ink);font-weight:700}
+body.focus .c:not(.sel){display:none!important}
+body.focus .grid{display:block}
+body.focus .c.sel{display:block!important;opacity:1;font-size:19px;padding:22px 24px;max-width:900px;margin:0 auto}
+body.focus .c.sel .n::after{content:''}
+body.focus .c.sel .n{font-size:30px}body.focus .c.sel .ch{font-size:24px;padding:6px 14px}
+body.focus .c.sel .sub{font-size:18px}body.focus .c.sel dl{grid-template-columns:150px 1fr;row-gap:10px;font-size:19px}
+body.focus .c.sel .note{font-size:18px}
+.h{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.n{font-size:20px;font-weight:600}.ch{background:var(--sea);color:#fff;border-radius:10px;padding:2px 10px;font-weight:600;white-space:nowrap}
+.sub{color:var(--mute);font-size:15px;margin:2px 0 10px}
+.tags span{display:inline-block;font-size:13px;border:1px solid var(--line);border-radius:10px;padding:1px 8px;margin:0 4px 6px 0;color:var(--mute)}
+dl{display:grid;grid-template-columns:110px 1fr;gap:6px 10px;margin:0}dt{color:var(--mute)}dd{margin:0;font-weight:500}
+dd.fort{color:var(--acc)}
+.note{margin-top:10px;font-size:15px;background:var(--bg);border-radius:10px;padding:8px 10px}
+.vide{color:var(--mute);padding:30px 0;text-align:center}
+.pk{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin:0 0 16px}
+.pk summary{font-size:17px;font-weight:600;cursor:pointer;min-height:36px;display:flex;align-items:center;gap:6px}
+.pkg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:10px}
+.pl{border:1px solid var(--line);border-radius:10px;padding:6px 10px;display:flex;flex-direction:column;font-size:14px}
+.pl b{font-size:15px}.pl span{color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pl.libre{border-color:#1d7a46;background:rgba(29,122,70,.08)}.pl.libre span{color:#1d7a46;font-weight:600}
+.act{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;padding-top:10px;border-top:1px dashed var(--line)}
+.act{align-items:center}
+.dem,.env,.ann{font:600 15px system-ui,sans-serif;border-radius:10px;padding:9px 14px;min-height:44px;cursor:pointer}
+.dem{background:none;color:var(--sea);border:1.5px solid var(--sea)}
+@media (prefers-color-scheme:dark){.dem{color:#cfe3ea;border-color:#5d8a9b}}
+.notees{display:none;margin-top:10px;background:#fff4e5;border:1px solid #f5b971;border-radius:12px;padding:8px 10px;color:#5a2d0c}
+.nt{font-weight:700;font-size:14px;margin-bottom:4px;color:#9a3412}.nl{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:3px 0;font-size:15px}
+.nl button{font:600 14px system-ui,sans-serif;background:#1d7a46;color:#fff;border:0;border-radius:8px;padding:8px 12px;min-height:40px;white-space:nowrap}
+#areporter{display:none;background:#fff4e5;border:1px solid #f5b971;border-radius:14px;padding:10px 14px;margin:0 0 16px;color:#5a2d0c}
+#areporter>b{display:block;font-size:17px;color:#9a3412;margin-bottom:6px}.ar{padding:6px 0;border-top:1px solid #f8d9b0;cursor:pointer;font-size:15px}
+.arch{display:inline-block;background:#0f3b4c;color:#fff;border-radius:8px;padding:0 8px;font-weight:600}
+.c.flash{box-shadow:0 0 0 4px #f5b971}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,140%);transition:transform .25s;z-index:9;background:#14262f;color:#fff;
+border-radius:14px;padding:10px 12px 10px 18px;display:flex;align-items:center;gap:16px;font-size:16px;box-shadow:0 6px 24px rgba(0,0,0,.3);max-width:92vw}
+#toast.on{transform:translate(-50%,0)}#toast button{font:700 16px system-ui,sans-serif;background:#fff;color:#14262f;border:0;border-radius:10px;padding:10px 16px;min-height:44px}
+.fait{font:600 15px system-ui,sans-serif;border-radius:10px;padding:9px 14px;min-height:44px;background:#1d7a46;color:#fff;border:0;margin-left:auto}
+.c.traite{opacity:.55}.c.traite .fait{background:none;color:var(--ink);border:1px solid var(--line)}
+body:not(.voir-traites) .c.traite{display:none}
+#traites{display:none;margin:-6px 0 14px;font-size:15px}#traites button{font:600 15px system-ui,sans-serif;background:none;border:0;color:var(--sea);text-decoration:underline;padding:6px 0;min-height:40px}
+@media (prefers-color-scheme:dark){#traites button{color:#cfe3ea}}
+.form{margin-top:10px;border-top:1px dashed var(--line);padding-top:10px;display:grid;gap:10px}
+.opt{border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+.opt>label{display:flex;align-items:center;gap:10px;font-weight:600;font-size:16px;min-height:36px}
+.opt input[type=checkbox]{width:24px;height:24px;accent-color:var(--sea)}
+.det{display:none;flex-wrap:wrap;gap:8px 14px;margin:6px 0 2px 34px;font-size:15px;color:var(--mute)}
+.opt.on .det{display:flex}.opt.on{border-color:var(--sea)}
+.det input,.det select,.form textarea{font:16px system-ui,sans-serif;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.det input[type=number]{width:64px}.form textarea{width:100%;min-height:54px}
+.btns{display:flex;gap:10px}.env{background:var(--sea);color:#fff;border:0;flex:1;text-decoration:none;text-align:center;display:flex;align-items:center;justify-content:center}.env.off{opacity:.5}.msg{color:var(--acc);font-weight:600;font-size:15px}.msg:empty{display:none}.ann{background:none;border:1px solid var(--line);color:var(--ink)}
+@media print{@page{size:A4;margin:10mm}:root{color-scheme:light;--bg:#fff;--card:#fff;--ink:#14262f;--mute:#5b6b72;--line:#d9d2cb}
+body{font-size:13px}header{position:static;padding:10px 14px;-webkit-print-color-adjust:exact;print-color-adjust:exact}#q{display:none}
+main{padding:10px 0}.grid{grid-template-columns:1fr 1fr;gap:8px}.c{break-inside:avoid;padding:10px}.n{font-size:16px}
+.ch{-webkit-print-color-adjust:exact;print-color-adjust:exact}dl{grid-template-columns:90px 1fr}
+.act,.form,#toast,#traites,#areporter,.notees{display:none!important}
+.pk{break-inside:avoid}.pkg{grid-template-columns:repeat(6,1fr);gap:4px}.pl{padding:3px 6px;font-size:11px}.pl b{font-size:12px}
+.pl.libre{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+
+.hb{display:flex;gap:8px;align-items:center;justify-content:space-between}.hb .ico{display:flex;gap:6px}
+.hb button,#zc{font:600 15px system-ui,sans-serif;background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:10px;padding:8px 12px;min-height:40px}
+#etat{margin:0 0 12px;padding:10px 14px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:15px}
+#etat.err{background:#fdecec;border-color:#f3b4b4;color:#8f1d1d}
+.boite{max-width:620px;margin:40px auto;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.boite h2{margin:0 0 8px}.boite p{color:var(--mute)}.boite label{display:block;font-weight:600;margin:14px 0 6px}
+.boite input,.boite textarea{width:100%;font:15px system-ui,sans-serif;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.boite textarea{min-height:70px}.gros{font:600 17px system-ui,sans-serif;background:var(--sea);color:#fff;border:0;border-radius:12px;padding:12px 20px;min-height:48px;margin-top:14px}
+.gros.sec{background:none;color:var(--ink);border:1px solid var(--line);margin-left:8px}
+#rg-msg,#cx-msg{margin-top:10px;font-weight:600}
+.boite ol{padding-left:20px;color:var(--mute);font-size:15px}
+.pl.ecrit{border:2px solid var(--sea)}.pl.ecrit span::before{content:'✎ '}
+.pk summary small{color:var(--mute);font-weight:400;font-size:13px}
+.astuce{margin:0;color:var(--mute);font-size:14px}
+#modal{display:none;position:fixed;inset:0;background:rgba(12,28,38,.6);z-index:20;align-items:center;justify-content:center;padding:18px}
+#modal.on{display:flex}#modal>div{background:var(--card);color:var(--ink);border-radius:16px;padding:20px;max-width:480px;width:100%}
+#modal p{font-size:18px;margin:0 0 16px}#modal .bt{display:flex;gap:10px;justify-content:flex-end}
+#modal button{font:600 17px system-ui,sans-serif;border-radius:12px;padding:12px 18px;min-height:48px}
+#modal .ok{background:var(--sea);color:#fff;border:0}#modal .non{background:none;border:1px solid var(--line);color:var(--ink)}
+body.focus .hb,body.focus #etat{display:none}
+</style></head><body>
+<header><div class="hb"><h1 id="titre">Arrivées du jour</h1><div class="ico">
+<button type="button" id="zc" style="display:none">🍽 Zenchef</button><button type="button" id="btn-maj" title="Actualiser">↻</button>
+<button type="button" id="btn-reglages" title="Réglages">⚙</button><button type="button" id="btn-deco" title="Se déconnecter">⎋</button></div></div>
+<p id="sous">Castel Beau Site</p>
+<input id="q" type="search" placeholder="Rechercher un nom ou une chambre…" aria-label="Rechercher"></header>
+
+<section class="ecran" id="connexion" style="display:none"><div class="boite">
+<h2>CBS Réception – tablette</h2>
+<p>Connectez-vous avec le compte Microsoft de l'hôtel pour afficher les arrivées du jour et le parking.</p>
+<button type="button" class="gros" id="btn-connexion">Se connecter avec Microsoft</button><div id="cx-msg"></div></div></section>
+
+<section class="ecran" id="reglages" style="display:none"><div class="boite">
+<h2>Réglages (une seule fois)</h2>
+<label for="rg-dossier">1. Lien du dossier « CBS - SALLE - Documents »</label>
+<input id="rg-dossier" type="url" placeholder="https://…sharepoint.com/…" autocomplete="off">
+<label for="rg-pk">2. Lien du classeur parking (un par ligne s'il y a un classeur par année)</label>
+<textarea id="rg-pk" placeholder="https://h8collectionglab-my.sharepoint.com/…"></textarea>
+<ol><li>Dans OneDrive / SharePoint sur internet : sur le dossier ou le fichier, <b>Partager → Copier le lien</b>.</li>
+<li>Collez-le ici. Ces liens restent enregistrés sur cette tablette.</li></ol>
+<button type="button" class="gros" id="rg-ok">Enregistrer</button><button type="button" class="gros sec" id="rg-annuler">Retour</button>
+<div id="rg-msg"></div></div></section>
+
+<main class="ecran" id="app" style="display:none"><div id="retour"><button type="button">← Toutes les chambres</button></div>
+<div id="etat" style="display:none"></div><div id="resume"></div><div id="areporter"></div>
+<details class="pk" id="pk"><summary>🅿 Parking du jour</summary></details>
+<div id="traites"><span></span> <button type="button"></button></div><div id="cartes"></div></main>
+
+<div id="modal"><div><p></p><div class="bt"><button type="button" class="non">Annuler</button><button type="button" class="ok">OK</button></div></div></div>
+<script src="msal-browser.min.js"></script>
+<script>
+/* CBS Réception – page tablette en ligne.
+   La page ne contient AUCUNE donnée client : après connexion Microsoft, elle lit dans OneDrive
+   « Arrivees_tablette.json » (écrit chaque jour par CBS Réception) et le classeur parking, et peut y
+   écrire le nom d'un client sur une place libre pour toutes les nuits de son séjour. */
+const CFG = {
+  clientId: "0ad07366-f59d-47d7-8312-411c22b2fa88",
+  authority: "https://login.microsoftonline.com/organizations",
+  scopes: ["User.Read", "Files.ReadWrite.All"],
+  fichierDonnees: "Arrivees_tablette.json",
+  fichierZenchef: "Zenchef_du_jour.pdf",
+};
+const G = "https://graph.microsoft.com/v1.0";
+const MOIS = ["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
+const NON_PLACE = new Set(["RESERVÉE","NON ALLOUÉE","PMR","PRESENT","DEPARTS","ARRIVEES","SPECIAL","EVENEMENTS",
+  "CONTROLE J1","CONTROLE J8","PLACE","DATE","RESERVEE","NON ALLOUEE"]);
+const $ = s => document.querySelector(s);
+function esc(t){return String(t==null?"":t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c])}
+const MEM={};
+function memo(k,v){if(v===undefined){if(k in MEM)return MEM[k];try{return localStorage.getItem(k)}catch(e){return null}}
+  MEM[k]=v;try{localStorage.setItem(k,v)}catch(e){}}
+function oubli(k){MEM[k]=null;try{localStorage.removeItem(k)}catch(e){}}
+let TT=null;
+function annulable(nom,defaire){
+  let z=document.getElementById('toast');
+  if(!z){z=document.createElement('div');z.id='toast';document.body.appendChild(z)}
+  z.innerHTML='<span></span><button type="button">Annuler</button>';
+  z.querySelector('span').textContent=nom;
+  z.querySelector('button').style.display=defaire?'':'none';
+  z.querySelector('button').onclick=()=>{z.classList.remove('on');defaire()};
+  z.classList.add('on');clearTimeout(TT);TT=setTimeout(()=>z.classList.remove('on'),defaire?10000:6000);
+}
+function ecran(id){document.querySelectorAll('.ecran').forEach(e=>e.style.display=e.id===id?'':'none')}
+function etat(t,err){const z=$('#etat');z.textContent=t||'';z.className=err?'err':'';z.style.display=t?'':'none'}
+
+/* ---------------- Connexion Microsoft ---------------- */
+let PCA=null, COMPTE=null;
+async function initAuth(){
+  if(window.CBS_TEST){COMPTE={username:'test'};return}
+  PCA=new msal.PublicClientApplication({auth:{clientId:CFG.clientId,authority:CFG.authority,
+    redirectUri:location.origin+location.pathname},cache:{cacheLocation:"localStorage"}});
+  await PCA.initialize();
+  const r=await PCA.handleRedirectPromise();
+  COMPTE=(r&&r.account)||PCA.getAllAccounts()[0]||null;
+  if(COMPTE)PCA.setActiveAccount(COMPTE);
+}
+function connexion(){PCA.loginRedirect({scopes:CFG.scopes,prompt:"select_account"})}
+function deconnexion(){if(PCA&&COMPTE)PCA.logoutRedirect({account:COMPTE,postLogoutRedirectUri:location.origin+location.pathname})}
+async function jeton(){
+  if(window.CBS_TEST)return window.CBS_TEST.token;
+  try{return (await PCA.acquireTokenSilent({scopes:CFG.scopes,account:COMPTE})).accessToken}
+  catch(e){await PCA.acquireTokenRedirect({scopes:CFG.scopes,account:COMPTE});throw new Error("Reconnexion Microsoft…")}
+}
+async function graph(chemin,opt={},essai=0){
+  const r=await fetch(chemin.startsWith('http')?chemin:G+chemin,{...opt,headers:{Authorization:'Bearer '+await jeton(),
+    ...(opt.body?{'Content-Type':'application/json'}:{}),...(opt.headers||{})}});
+  if((r.status===429||r.status===503||r.status===504)&&essai<3){
+    await new Promise(ok=>setTimeout(ok,1000*(+r.headers.get('Retry-After')||2)));return graph(chemin,opt,essai+1)}
+  if(!r.ok){let m='';try{const j=await r.json();m=(j.error&&(j.error.message||j.error.code))||''}catch(e){}
+    const err=new Error(m||('Erreur '+r.status));err.status=r.status;throw err}
+  return r.status===204?null:r;
+}
+const gjson=async(c,o)=>{const r=await graph(c,o);return r?r.json():null};
+
+/* ---------------- Liens OneDrive (saisis une fois) ---------------- */
+function idPartage(url){const b=btoa(unescape(encodeURIComponent(url.trim())));
+  return 'u!'+b.replace(/=+$/,'').replace(/\//g,'_').replace(/\+/g,'-')}
+async function resoudre(url){
+  const it=await gjson('/shares/'+idPartage(url)+'/driveItem');
+  return {drive:it.parentReference.driveId,id:it.id,nom:it.name,web:it.webUrl,dossier:!!it.folder};
+}
+function liens(){return {dossier:memo('cbs-rec-dossier')||'',pk:(memo('cbs-rec-pk')||'').split(/\s+/).filter(x=>/^https?:/.test(x))}}
+
+async function reglages(enregistrer){
+  const msg=$('#rg-msg');
+  if(!enregistrer){const l=liens();$('#rg-dossier').value=l.dossier;$('#rg-pk').value=l.pk.join('\n');msg.textContent='';ecran('reglages');return}
+  const d=$('#rg-dossier').value.trim(), pk=$('#rg-pk').value.split(/\s+/).filter(x=>/^https?:/.test(x));
+  if(!d||!pk.length){msg.textContent='Collez les deux liens.';return}
+  msg.textContent='Vérification des liens…';
+  try{
+    const a=await resoudre(d); if(!a.dossier)throw new Error('Le 1er lien doit être celui du DOSSIER (pas d’un fichier).');
+    const noms=[]; for(const u of pk){const b=await resoudre(u);if(b.dossier)throw new Error('Le lien du classeur parking pointe sur un dossier.');noms.push(b.nom)}
+    memo('cbs-rec-dossier',d); memo('cbs-rec-pk',pk.join('\n')); LIVRES=null;
+    msg.textContent='✓ '+a.nom+' · '+noms.join(' · '); setTimeout(charger,600);
+  }catch(e){msg.textContent='✖ '+(e.status===403||e.status===401?'Accès refusé à ce lien avec ce compte.':e.message)}
+}
+
+/* ---------------- Données du jour ---------------- */
+let DATA=null, FICHES={}, ZENCHEF=null;
+function jourISO(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+async function charger(){
+  const l=liens();
+  if(!l.dossier||!l.pk.length){reglages(false);return}
+  ecran('app'); etat('Chargement des arrivées…');
+  try{
+    const dos=await resoudre(l.dossier);
+    const enfants=(await gjson(`/drives/${dos.drive}/items/${dos.id}/children?$top=200`)).value||[];
+    const f=enfants.find(x=>x.name===CFG.fichierDonnees);
+    const z=enfants.find(x=>x.name===CFG.fichierZenchef); ZENCHEF=z?z.webUrl:null;
+    if(!f)throw new Error('« '+CFG.fichierDonnees+' » introuvable dans ce dossier : lancez « Résumé tablette » dans CBS Réception.');
+    let txt;
+    try{txt=await (await graph(`/drives/${dos.drive}/items/${f.id}/content`)).text()}
+    catch(e){if(!f['@microsoft.graph.downloadUrl'])throw e; txt=await (await fetch(f['@microsoft.graph.downloadUrl'])).text()}
+    DATA=JSON.parse(txt);
+  }catch(e){etat('✖ '+e.message,true);return}
+  FICHES={}; (DATA.fiches||[]).forEach(x=>FICHES[x.res+'|'+x.ch]=x);
+  $('#titre').textContent=DATA.titre||'Arrivées';
+  $('#sous').textContent='Castel Beau Site · généré le '+(DATA.genere||'?')+(COMPTE&&COMPTE.username?' · '+COMPTE.username:'');
+  const vieux=DATA.jour!==jourISO(new Date());
+  etat(vieux?'⚠ Ces arrivées sont celles du '+DATA.jour.split('-').reverse().join('/')+' : relancez « Résumé tablette » pour aujourd’hui.':'',vieux);
+  $('#resume').innerHTML=DATA.resume_html||'';
+  $('#cartes').innerHTML=DATA.cartes_html||'';
+  $('#zc').style.display=ZENCHEF?'':'none';
+  initCartes();
+  chargerParking(false);
+}
+
+/* ---------------- Classeur parking (lecture / écriture) ---------------- */
+let LIVRES=null; const FEUILLES={}, GRILLES={};
+async function livres(){
+  if(LIVRES)return LIVRES;
+  const out=[]; for(const u of liens().pk){out.push(await resoudre(u))}
+  return LIVRES=out;
+}
+function dateDe(iso){const [y,m,d]=iso.split('-').map(Number);return new Date(y,m-1,d)}
+async function livrePour(d){const L=await livres();return L.find(b=>b.nom.includes(String(d.getFullYear())))||L[0]}
+const base=b=>`/drives/${b.drive}/items/${b.id}/workbook`;
+async function feuillePour(d){
+  const b=await livrePour(d);
+  if(!FEUILLES[b.id])FEUILLES[b.id]=(await gjson(base(b)+'/worksheets?$select=id,name')).value||[];
+  const mois=MOIS[d.getMonth()], an=String(d.getFullYear());
+  const cands=FEUILLES[b.id].filter(s=>s.name.toLowerCase().includes(mois));
+  const s=cands.find(x=>x.name.includes(an))||cands[0];
+  if(!s)throw new Error('Onglet « '+mois+' » introuvable dans '+b.nom);
+  return {b,s};
+}
+function colNum(l){let n=0;for(const c of l)n=n*26+(c.charCodeAt(0)-64);return n-1}
+function colLettre(n){let s='';n++;while(n){const m=(n-1)%26;s=String.fromCharCode(65+m)+s;n=Math.floor((n-1)/26)}return s}
+async function grille(b,s,frais){
+  const k=b.id+'|'+s.id;
+  if(!frais&&GRILLES[k]&&Date.now()-GRILLES[k].t<60000)return GRILLES[k];
+  const r=await gjson(base(b)+`/worksheets/${encodeURIComponent(s.id)}/usedRange(valuesOnly=true)?$select=address,values`);
+  const m=(r.address.split('!').pop()).match(/^\$?([A-Z]+)\$?(\d+)/);
+  return GRILLES[k]={t:Date.now(),v:r.values||[],c0:colNum(m[1]),r0:+m[2]};
+}
+function estDate(v,d){
+  if(typeof v==='number'&&v>20000){const x=new Date(Math.round((v-25569)*864e5));
+    return x.getUTCDate()===d.getDate()&&x.getUTCMonth()===d.getMonth()}
+  const s=String(v||'').trim().toLowerCase();
+  let m=s.match(/^(\d{1,2})[\/\-](\d{1,2})(?:[\/\-]\d{2,4})?$/); if(m)return +m[1]===d.getDate()&&+m[2]===d.getMonth()+1;
+  m=s.match(/^(\d{1,2})[-\s\/\.]+/); return !!m&&+m[1]===d.getDate();
+}
+function reperer(g,d){   // ligne d'en-tête (dates) + colonne du jour
+  for(let r=0;r<Math.min(6,g.v.length);r++){
+    const i=g.v[r].findIndex(v=>estDate(v,d)); if(i>0)return {rh:r,col:i};
+  }
+  return null;
+}
+function places(g,rh){
+  const out=[], vus=new Set();
+  for(let r=rh+1;r<Math.min(g.v.length,rh+46);r++){
+    const p=String(g.v[r][0]==null?'':g.v[r][0]).trim(); if(!p||NON_PLACE.has(p.toUpperCase())||vus.has(p))continue;
+    vus.add(p); out.push({p,r});
+  }
+  return out;
+}
+function nomCellule(v){let n=String(v==null?'':v).trim(); if(!n||/^(none|nan)$/i.test(n))return '';
+  return n.replace(/\s+\d+\/\d.*/,'').replace(/\s+(elec|pmr|le \d+).*/i,'').trim()||n}
+function libelle(p){const u=p.toUpperCase(); if(u.startsWith('ELEC'))return p.replace(/\D/g,'')+' ⚡';
+  if(/^(22|23)$/.test(p))return p+' PMR'; return p}
+function ecritures(){try{return JSON.parse(memo('cbs-rec-pkw')||'{}')}catch(e){return {}}}
+function sauverEcritures(o){memo('cbs-rec-pkw',JSON.stringify(o))}
+
+let PLAN=[];
+async function chargerParking(frais){
+  const box=$('#pk'); if(!DATA)return;
+  box.innerHTML='<summary>🅿 Parking du jour : chargement…</summary>';
+  try{
+    const d=dateDe(DATA.jour); const {b,s}=await feuillePour(d); const g=await grille(b,s,frais);
+    const rep=reperer(g,d); if(!rep)throw new Error('colonne du '+d.toLocaleDateString('fr-FR')+' introuvable dans « '+s.name+' »');
+    const mine=ecritures();
+    PLAN=places(g,rep.rh).map(x=>({p:x.p,nom:nomCellule(g.v[x.r][rep.col])}));
+    const libres=PLAN.filter(x=>!x.nom).length;
+    box.innerHTML=`<summary>🅿 Parking du jour : <b>${libres}</b> place(s) libre(s) sur ${PLAN.length}<small> · classeur en direct</small></summary>`+
+      `<p class=pkaide>Appuyez sur une place <b>libre</b> pour y inscrire ce client dans le classeur, pour toutes les nuits de son séjour.</p>`+
+      '<div class=pkg>'+PLAN.map(x=>{const a=Object.values(mine).find(w=>w.place===x.p&&x.nom&&w.nom===x.nom);
+        return `<div class="pl${x.nom?'':' libre'}${a?' ecrit':''}" data-n="${esc(x.p.replace(/\D/g,'')||x.p)}" data-p="${esc(x.p)}"><b>${esc(libelle(x.p))}</b><span>${esc(x.nom||'Libre')}</span></div>`}).join('')+'</div>';
+    if(document.body.classList.contains('focus'))box.open=true;
+    box.querySelectorAll('.pl').forEach(pl=>pl.addEventListener('click',()=>clicPlace(pl)));
+    const c=$('.c.sel'); if(c)surligner(c);
+  }catch(e){box.innerHTML='<summary>🅿 Parking : '+esc(e.status===403?'accès refusé au classeur':e.message)+'</summary>'}
+}
+function surligner(c){document.querySelectorAll('#pk .pl').forEach(x=>x.classList.toggle('moi',!!c.dataset.pl&&x.dataset.n===c.dataset.pl))}
+function ficheDe(c){try{const i=JSON.parse(c.querySelector('.dem').dataset.i);return {i,f:FICHES[i.res+'|'+i.ch]}}catch(e){return {}}}
+function nuitsDe(f){const out=[];let d=dateDe(f.arr);const fin=dateDe(f.dep);while(d<fin){out.push(new Date(d));d=new Date(d.getFullYear(),d.getMonth(),d.getDate()+1)}return out}
+const jj=d=>d.toLocaleDateString('fr-FR',{weekday:'short',day:'2-digit',month:'2-digit'});
+
+async function clicPlace(pl){
+  const c=$('.c.sel'); const p=pl.dataset.p;
+  if(!c){annulable('Ouvrez d’abord la fiche du client (appui sur son nom)',null);return}
+  const {i,f}=ficheDe(c); if(!f){annulable('Fiche introuvable dans les données du jour',null);return}
+  const mine=ecritures(), deja=mine[f.res];
+  if(pl.classList.contains('ecrit')&&deja&&deja.place===p){
+    if(await confirmer(`Retirer ${f.nom_pk} de la place ${libelle(p)} dans le classeur ?`,'Retirer'))await effacer(f.res);
+    return;
+  }
+  if(!pl.classList.contains('libre')){annulable('Place '+libelle(p)+' occupée ce soir',null);return}
+  if(!f.arr||!f.dep){annulable('Dates du séjour inconnues',null);return}
+  const n=nuitsDe(f);
+  if(deja&&!(await confirmer(`${f.nom_pk} est déjà inscrit place ${libelle(deja.place)}. Le déplacer place ${libelle(p)} ?`,'Déplacer')))return;
+  if(!deja&&!(await confirmer(`Inscrire <b>${esc(f.nom_pk)}</b> place <b>${esc(libelle(p))}</b> dans le classeur parking<br>pour ${n.length} nuit(s) : ${n.map(jj).join(', ')} ?`,'Inscrire')))return;
+  etat('Écriture dans le classeur parking…');
+  try{
+    // 1) vérifier TOUTES les nuits avant d'écrire quoi que ce soit
+    const cibles=[], conflits=[];
+    for(const d of n){
+      const {b,s}=await feuillePour(d); const g=await grille(b,s,true); const rep=reperer(g,d);
+      if(!rep)throw new Error('colonne du '+jj(d)+' introuvable dans « '+s.name+' »');
+      const lig=places(g,rep.rh).find(x=>x.p===p); if(!lig)throw new Error('place '+p+' introuvable dans « '+s.name+' »');
+      const occ=nomCellule(g.v[lig.r][rep.col]);
+      const moiDeja=deja&&deja.cells.some(w=>w.jour===jourISO(d)&&w.place===p);
+      if(occ&&!(moiDeja&&occ===f.nom_pk))conflits.push(jj(d)+' ('+occ+')');
+      cibles.push({b:{drive:b.drive,id:b.id},s:s.id,sn:s.name,addr:colLettre(g.c0+rep.col)+(g.r0+lig.r),jour:jourISO(d),place:p});
+    }
+    if(conflits.length){etat('');annulable('Place '+libelle(p)+' déjà prise : '+conflits.join(', '),null);return}
+    // 2) si déplacement : retirer l'ancienne inscription
+    if(deja)await effacer(f.res,true);
+    // 3) écrire
+    for(const x of cibles){
+      await graph(base(x.b)+`/worksheets/${encodeURIComponent(x.s)}/range(address='${x.addr}')`,
+        {method:'PATCH',body:JSON.stringify({values:[[f.nom_pk]]})});
+    }
+    const o=ecritures(); o[f.res]={nom:f.nom_pk,place:p,cells:cibles,quand:Date.now()}; sauverEcritures(o);
+    Object.keys(GRILLES).forEach(k=>delete GRILLES[k]);
+    etat('');
+    rappelHotsoft(c,i,`Parking place ${libelle(p)} inscrit dans le classeur (${n.length} nuit(s)) : l’ajouter dans Hotsoft`);
+    c.dataset.pl=p.replace(/\D/g,'')||p;
+    majLigneParking(c,'Place '+libelle(p)+' (inscrit dans le classeur)');
+    await chargerParking(true);
+    annulable(`✓ ${f.nom_pk} inscrit place ${libelle(p)} (${n.length} nuit(s))`,()=>effacer(f.res));
+  }catch(e){etat('✖ Écriture impossible : '+(e.status===423?'classeur verrouillé (ouvert sans enregistrement automatique ?)':e.message),true)}
+}
+async function effacer(res,silence){
+  const o=ecritures(), w=o[res]; if(!w)return;
+  etat('Retrait dans le classeur parking…');
+  let gardees=0;
+  for(const x of w.cells){
+    try{
+      const r=await gjson(base(x.b)+`/worksheets/${encodeURIComponent(x.s)}/range(address='${x.addr}')?$select=values`);
+      const v=nomCellule(r.values&&r.values[0]&&r.values[0][0]);
+      if(v===w.nom)await graph(base(x.b)+`/worksheets/${encodeURIComponent(x.s)}/range(address='${x.addr}')`,
+        {method:'PATCH',body:JSON.stringify({values:[['']]})});
+      else if(v)gardees++;
+    }catch(e){gardees++}
+  }
+  document.querySelectorAll('.c').forEach(c=>{const {i}=ficheDe(c);if(i&&i.res===res)majLigneParking(c,'')});
+  delete o[res]; sauverEcritures(o); Object.keys(GRILLES).forEach(k=>delete GRILLES[k]);
+  // retirer le rappel Hotsoft correspondant
+  Object.values(CARTES).forEach(x=>{if(x.i.res===res){ecrireDem(x.cle,lireDem(x.cle).filter(d=>!d.t.startsWith('Parking place '+libelle(w.place)+' inscrit')));majCarte(x)}});
+  etat(gardees?'⚠ '+gardees+' case(s) modifiée(s) entre-temps : laissée(s) telle(s) quelle(s).':'',!!gardees);
+  await chargerParking(true);
+  if(!silence)annulable('Place '+libelle(w.place)+' libérée pour '+w.nom,null);
+}
+function majLigneParking(c,texte){
+  c.querySelectorAll('dt').forEach(dt=>{if(dt.textContent==='Parking'){const dd=dt.nextElementSibling;
+    if(!dd.dataset.orig)dd.dataset.orig=dd.textContent; dd.textContent=texte||dd.dataset.orig; dd.classList.toggle('fort',!!texte||/^Place/.test(dd.textContent))}});
+}
+function confirmer(html,ok){
+  return new Promise(res=>{
+    const m=$('#modal'); m.querySelector('p').innerHTML=html; m.querySelector('.ok').textContent=ok||'OK';
+    m.classList.add('on');
+    m.querySelector('.ok').onclick=()=>{m.classList.remove('on');res(true)};
+    m.querySelector('.non').onclick=()=>{m.classList.remove('on');res(false)};
+  });
+}
+
+/* ---------------- Fiches : plein écran, recherche, arrivées traitées, demandes ---------------- */
+let POS=0, PK_OUVERT=false;
+function ouvrirFiche(c){POS=window.scrollY;
+  const pk=$('#pk'); if(pk){PK_OUVERT=pk.open;pk.open=true}
+  document.querySelectorAll('.c.sel').forEach(x=>x.classList.remove('sel'));
+  c.classList.add('sel');document.body.classList.add('focus');surligner(c);window.scrollTo(0,0)}
+function fermerFiche(){const pk=$('#pk');
+  if(pk){pk.open=PK_OUVERT;pk.querySelectorAll('.pl.moi').forEach(x=>x.classList.remove('moi'))}
+  document.body.classList.remove('focus');document.querySelectorAll('.c.sel').forEach(x=>x.classList.remove('sel'));
+  window.scrollTo(0,POS)}
+function majTraites(){
+  const n=document.querySelectorAll('.c.traite').length, z=$('#traites');
+  z.style.display=n?'block':'none';
+  z.querySelector('span').textContent=n+' arrivée(s) traitée(s) masquée(s).';
+  z.querySelector('button').textContent=document.body.classList.contains('voir-traites')?'Les masquer':'Les afficher';
+}
+const CARTES={};
+function lireDem(cle){const v=memo(cle);if(!v)return [];try{const a=JSON.parse(v);return Array.isArray(a)?a:[]}catch(e){return []}}
+function ecrireDem(cle,a){if(a.length)memo(cle,JSON.stringify(a));else oubli(cle)}
+function majReporter(){
+  const z=$('#areporter'), l=[];
+  Object.values(CARTES).forEach(x=>{const a=lireDem(x.cle);if(a.length)l.push({x,a})});
+  if(!l.length){z.style.display='none';z.innerHTML='';return}
+  z.style.display='block';
+  z.innerHTML='<b>📝 Demandes à reporter dans Hotsoft ('+l.reduce((n,e)=>n+e.a.length,0)+')</b>'+
+    l.map(e=>`<div class=ar data-c="${esc(e.x.cle)}"><span class=arch>${esc(e.x.i.ch)}</span> <span><b>${esc(e.x.i.nom)}</b> : ${e.a.map(d=>esc(d.t)).join(' · ')}</span></div>`).join('');
+  z.querySelectorAll('.ar').forEach(r=>r.onclick=()=>{const c=CARTES[r.dataset.c].carte;
+    if(c.classList.contains('traite'))document.body.classList.add('voir-traites');
+    c.scrollIntoView({behavior:'smooth',block:'center'});c.classList.add('flash');setTimeout(()=>c.classList.remove('flash'),1500)});
+}
+function majCarte(x){
+  const box=x.carte.querySelector('.notees'), a=lireDem(x.cle);
+  if(!a.length){box.innerHTML='';box.style.display='none';majReporter();return}
+  box.style.display='block';
+  box.innerHTML='<div class=nt>📝 À reporter dans Hotsoft</div>'+a.map((d,k)=>
+    `<div class=nl><span>${esc(d.t)} <small>(${esc(d.h)})</small></span><button type=button data-k="${k}">✓ Reporté</button></div>`).join('');
+  box.querySelectorAll('button').forEach(bt=>bt.onclick=()=>{
+    const a2=lireDem(x.cle), [suppr]=a2.splice(+bt.dataset.k,1); ecrireDem(x.cle,a2); majCarte(x);
+    annulable(x.i.nom+' : reporté – '+suppr.t.slice(0,40),()=>{const a3=lireDem(x.cle);a3.splice(+bt.dataset.k,0,suppr);ecrireDem(x.cle,a3);majCarte(x)});
+  });
+  majReporter();
+}
+function rappelHotsoft(c,i,texte){
+  const x=CARTES['cbs-dem-'+i.res+'-'+i.ch]; if(!x)return;
+  const a=lireDem(x.cle).filter(d=>!d.t.startsWith('Parking place ')); a.push({t:texte,h:new Date().toTimeString().slice(0,5)});
+  ecrireDem(x.cle,a); majCarte(x);
+}
+function formulaire(b,i,act,x){
+  const ouvert=act.nextElementSibling&&act.nextElementSibling.classList.contains('form');
+  if(ouvert){act.nextElementSibling.remove();return}
+  const soirs=i.soirs.map(s=>`<option>${esc(s)}</option>`).join('');
+  const f=document.createElement('div'); f.className='form';
+  f.innerHTML=
+   (i.pdj?`<div class=opt data-k=pdj><label><input type=checkbox>☕ Petit-déjeuner</label><div class=det>
+      <span>Adultes (13 ans et +) <input type=number min=0 value="${esc(i.pax||2)}" data-f=ad></span>
+      <span>Enfants (- 13 ans) <input type=number min=0 value=0 data-f=enf></span>
+      <span>Matins <select data-f=mat><option>tout le séjour</option>${soirs.replace(/<option>/g,'<option>lendemain du ')}</select></span></div></div>`:'')+
+   `<div class=opt data-k=table><label><input type=checkbox>🍽 Table au restaurant</label><div class=det>
+      <span>Soir <select data-f=soir>${soirs}</select></span>
+      <span>Heure <input type=time step=900 value="19:30" data-f=h></span>
+      <span>Couverts <input type=number min=1 value="${esc(i.pax||2)}" data-f=cv></span></div></div>`+
+   `<div class=opt data-k=bebe><label><input type=checkbox>👶 Lit bébé</label></div>`+
+   `<div class=opt data-k=animal><label><input type=checkbox>🐾 Animal</label><div class=det>
+      <span>Type et taille <input type=text placeholder="ex. petit chien" data-f=type></span></div></div>`+
+   `<textarea placeholder="Remarque (facultatif)"></textarea>
+    <p class=astuce>🅿 Parking : appuyez directement sur une place libre du plan, en dessous.</p>
+    <div class=msg></div><div class=btns><button type=button class=env>Enregistrer la demande</button><button type=button class=ann>Annuler</button></div>`;
+  act.after(f);
+  f.querySelectorAll('.opt>label input').forEach(c=>c.onchange=()=>c.closest('.opt').classList.toggle('on',c.checked));
+  f.querySelector('.ann').onclick=()=>f.remove();
+  f.querySelector('.env').onclick=()=>{
+    const v=(o,k)=>{const e=o.querySelector('[data-f='+k+']');return e?(e.type==='checkbox'?e.checked:e.value.trim()):''};
+    const h=new Date().toTimeString().slice(0,5), nv=[];
+    f.querySelectorAll('.opt').forEach(o=>{
+      if(!o.querySelector('label input').checked)return;
+      const k=o.dataset.k; let t='';
+      if(k==='pdj'){const e=+v(o,'enf')||0;t=`Petit-déj. : ${v(o,'ad')} ad.${e?' + '+e+' enf.':''} (${v(o,'mat')})`}
+      if(k==='table')t=`Table : ${v(o,'soir')} à ${v(o,'h').replace(':','h')} · ${v(o,'cv')} couv.`;
+      if(k==='bebe')t='Lit bébé';
+      if(k==='animal')t='Animal'+(v(o,'type')?' : '+v(o,'type'):'');
+      nv.push({t,h});
+    });
+    const rq=f.querySelector('textarea').value.trim();
+    if(rq)nv.push({t:'Remarque : '+rq,h});
+    if(!nv.length){f.querySelector('.msg').textContent='Cochez au moins une demande.';return}
+    ecrireDem(x.cle,lireDem(x.cle).concat(nv)); f.remove(); majCarte(x);
+  };
+}
+function initCartes(){
+  Object.keys(CARTES).forEach(k=>delete CARTES[k]);
+  document.querySelectorAll('.c').forEach(c=>c.addEventListener('click',ev=>{
+    if(document.body.classList.contains('focus'))return;
+    if(ev.target.closest('button,a,input,select,textarea,label,.form,.notees'))return;
+    ouvrirFiche(c);
+  }));
+  document.querySelectorAll('.c').forEach(c=>{
+    const b=c.querySelector('.dem'); if(!b)return;
+    const i=JSON.parse(b.dataset.i), act=b.parentNode, cle='cbs-dem-'+i.res+'-'+i.ch;
+    const box=document.createElement('div'); box.className='notees'; act.before(box);
+    const x={i,cle,carte:c}; CARTES[cle]=x; majCarte(x);
+    b.onclick=()=>formulaire(b,i,act,x);
+    const w=ecritures()[i.res]; if(w){c.dataset.pl=w.place.replace(/\D/g,'')||w.place;majLigneParking(c,'Place '+libelle(w.place)+' (inscrit dans le classeur)')}
+    const fa=c.querySelector('.fait'), ct='cbs-traite-'+i.res+'-'+i.ch;
+    const maj=()=>{const t=!!memo(ct);c.classList.toggle('traite',t);fa.textContent=t?'↺ Remettre':'✓ Arrivée traitée';majTraites()};
+    fa.addEventListener('click',ev=>{ev.preventDefault();if(memo(ct)){oubli(ct);maj()}else{memo(ct,'1');maj();
+      if(document.body.classList.contains('focus'))fermerFiche();annulable(i.nom+' : arrivée traitée',()=>{oubli(ct);maj()})}});
+    maj();
+  });
+  majReporter(); majTraites();
+}
+
+/* ---------------- Démarrage ---------------- */
+async function demarrer(){
+  $('#retour button').onclick=fermerFiche;
+  $('#traites button').onclick=()=>{document.body.classList.toggle('voir-traites');majTraites()};
+  $('#q').oninput=e=>{const v=e.target.value.toLowerCase().trim();
+    document.querySelectorAll('.c').forEach(c=>c.style.display=!v||c.dataset.q.includes(v)?'':'none')};
+  $('#btn-connexion').onclick=connexion;
+  $('#btn-reglages').onclick=()=>reglages(false);
+  $('#rg-ok').onclick=()=>reglages(true);
+  $('#rg-annuler').onclick=()=>{if(liens().dossier)charger();};
+  $('#btn-maj').onclick=()=>charger();
+  $('#btn-deco').onclick=deconnexion;
+  $('#zc').onclick=()=>{if(ZENCHEF)window.open(ZENCHEF,'_blank','noopener')};
+  try{await initAuth()}catch(e){ecran('connexion');$('#cx-msg').textContent='Connexion impossible : '+e.message;return}
+  if(!COMPTE){ecran('connexion');return}
+  charger();
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&DATA&&!document.body.classList.contains('focus'))chargerParking(true)});
+demarrer();
+
+</script></body></html>
